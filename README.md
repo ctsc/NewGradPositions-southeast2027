@@ -1,6 +1,6 @@
 # Atlanta Tech Internships 🚀
 
-> 🤖 **Auto-updated every 6 hours** | Last updated: September 14, 2026 at 04:53 PM EST
+> 🤖 **Auto-updated every 6 hours** | Last updated: September 14, 2026 at 11:40 PM EST
 >
 > Catered to Georgia / Southeast ⭐ Leave a star on the repo if you enjoy this project :)
 >
@@ -16,25 +16,25 @@ Use this repo to discover and track **May 2027 new-grad / early-career full-time
 
 | Category | Open Roles |
 |----------|-----------|
-| 💼 [Entry-Level (Southeast)](#-entry-level-roles) | 223 |
-| 💼 [Entry-Level Roles in GA](#-entry-level-roles-in-ga) | 52 |
-| 🔥 [Entry-Level Big Tech](#-entry-level-big-tech-in-the-southeast) | 50 |
-| 💻 [Entry-Level Software Engineering](#-entry-level-software-engineering) | 100 |
+| 💼 [Entry-Level (Southeast)](#-entry-level-roles) | 221 |
+| 💼 [Entry-Level Roles in GA](#-entry-level-roles-in-ga) | 51 |
+| 🔥 [Entry-Level Big Tech](#-entry-level-big-tech-in-the-southeast) | 48 |
+| 💻 [Entry-Level Software Engineering](#-entry-level-software-engineering) | 105 |
 | 📊 [Entry-Level Data Engineering](#-entry-level-data-engineering) | 5 |
 | 🛠️ [Entry-Level Product Engineering](#-entry-level-product-engineering) | 3 |
-| 📱 [Entry-Level Product / Project Management](#-entry-level-product--project-management) | 71 |
-| 🤖 [Entry-Level ML / AI](#-entry-level-ml--ai) | 4 |
+| 📱 [Entry-Level Product / Project Management](#-entry-level-product--project-management) | 66 |
+| 🤖 [Entry-Level ML / AI](#-entry-level-ml--ai) | 2 |
 | 🔹 [Entry-Level Other](#-entry-level-other) | 40 |
 | 💻 [Software Engineering Internships](#-software-engineering) | 60 |
 | 📊 [Data Engineering Internships](#-data-engineering) | 0 |
 | 🛠️ [Product Engineering Internships](#-product-engineering) | 0 |
-| 📱 [Product / Project Management Internships](#-product--project-management) | 12 |
+| 📱 [Product / Project Management Internships](#-product--project-management) | 13 |
 | 🤖 [ML / AI Internships](#-ml--ai) | 13 |
 | 🔹 [Other Internships](#-other) | 130 |
 | 🔥 [Big Tech Internships](#-big-tech-in-the-southeast) | 35 |
-| 🍑 [Internships in GA](#-roles-open-in-ga) | 72 |
+| 🍑 [Internships in GA](#-roles-open-in-ga) | 73 |
 | 🎓 Graduate-Friendly Internships | 5 |
-| **Total Internships** | **215** |
+| **Total Internships** | **216** |
 
 ---
 
@@ -51,9 +51,6 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 | **Gusto** | Gusto Pro Core, Junior Account Manager | New Grad | Atlanta, GA - Remote, Denver, CO - Hybrid, Phoenix, AZ - Remote | [Apply](https://job-boards.greenhouse.io/gusto/jobs/8100353) | today |
 | 🔥 **Samsara** | (New Grad) Account Development Representative II - Atlanta | SWE II | Atlanta, Georgia, United States | [Apply](https://www.samsara.com/company/careers/roles/8094373?gh_jid=8094373) | today |
 | 🔥 **Anduril** | Systems Engineer, Launched Effects | New Grad | Atlanta, Georgia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5214985007?gh_jid=5214985007) | today |
-| **FanDuel** | Product Manager (All Levels) | New Grad | Atlanta, Georgia, United States, New York City | [Apply](https://www.fanduel.careers/open-positions?gh_jid=8160810) | today |
-| **FanDuel** | Product Manager, Search & AI | New Grad | Atlanta, Georgia, United States, New York City | [Apply](https://www.fanduel.careers/open-positions?gh_jid=8139716) | today |
-| 🔥 **Workday** | Sr. Software Engineer (Distributed Systems) | New Grad | USA, GA, Atlanta | [Apply](https://workday.wd5.myworkdayjobs.com/Workday/job/USA-GA-Atlanta/Sr-Software-Engineer--Distributed-Systems-_JR-0108061) | today |
 | 🔥 **Morgan Stanley** | Technical Project Manager - Parametric | New Grad | Alpharetta, Georgia, United States of America | [Apply](https://ms.wd5.myworkdayjobs.com/External/job/Alpharetta-Georgia-United-States-of-America/Technical-Project-Manager---Parametric_PT-JR039876) | today |
 | 🔥 **Morgan Stanley** | Mainframe CICS Systems Engineer | New Grad | Alpharetta, Georgia, United States of America | [Apply](https://ms.wd5.myworkdayjobs.com/External/job/Alpharetta-Georgia-United-States-of-America/Mainframe-CICS-Systems-Engineer_PT-JR041713) | today |
 | 🔥 **Home Depot** | Quality Assurance Engineer | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Quality-Assurance-Engineer_Req192318) | today |
@@ -63,9 +60,13 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 | 🔥 **Home Depot** | Store Planning Project Manager | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Store-Planning-Project-Manager_Req190732) | today |
 | 🔥 **Home Depot** | Online Data Engineer | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Online-Data-Engineer_Req188841) | today |
 | **Leidos** | Associate Project Manager | New Grad | Atlanta, GA | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Atlanta-GA/Associate-Project-Manager_R-00190602) | today |
-| **Equifax** | Rotational Finance Associate | New Grad | USA - Georgia - Atlanta - Midtown 30309 | [Apply](https://equifax.wd5.myworkdayjobs.com/UR_External/job/USA---Georgia---Atlanta---Midtown-30309/Rotational-Finance-Associate_J00178743) | today |
 | **Stord** | Sr Controls & Automation Engineer | New Grad | HQ - Atlanta, GA | [Apply](https://stord.wd503.myworkdayjobs.com/Stord_External_Career/job/HQ---Atlanta-GA/Sr-Controls---Automation-Engineer_JR102513) | today |
 | **FullStory** | AI Automation Engineer | New Grad | Atlanta | [Apply](https://www.fullstory.com/careers/jobs/95f96318-76e8-46b7-8dd9-a74379582e6f?ashby_jid=95f96318-76e8-46b7-8dd9-a74379582e6f) | today |
+| **New Relic** | Manager, Software Engineering | New Grad | Atlanta, Georgia, USA | [Apply](https://job-boards.greenhouse.io/newrelic/jobs/5388904008) | today |
+| **Axon** | Technical Program Manager I | SWE I | Atlanta, Georgia, United States | [Apply](https://job-boards.greenhouse.io/axon/jobs/7906827003) | today |
+| **Cox** | Sr Software Engineer | New Grad | Atlanta GA | [Apply](https://cox.wd1.myworkdayjobs.com/Cox_External_Career_Site_1/job/Atlanta-GA/Sr-Software-Engineer_R202681106) | today |
+| **FanDuel** | Product Manager (All Levels) 🔒 | New Grad | Atlanta, Georgia, United States, New York City | 🔒 Closed | today |
+| **FanDuel** | Product Manager, Search & AI 🔒 | New Grad | Atlanta, Georgia, United States, New York City | 🔒 Closed | today |
 | **Autostore** | Entry Level Software Engineer | New Grad | Atlanta, GA | [Apply](https://autostore.wd3.myworkdayjobs.com/autostore/job/Atlanta-GA-USA/Entry-Level-Software-Engineer_JR102691?utm_source=Simplify&ref=Simplify) | 2d ago |
 | **Synchrony** | VP, Cloud Product Manager | New Grad | LocationAlpharetta, GA | [Apply](https://www.synchronycareers.com/job/alpharetta/vp-cloud-product-manager/49398/100512421328) | 3d ago |
 | **Zebra Technologies** | Software Engineer 1 | New Grad | Kennesaw, GA | [Apply](https://zebra.wd501.myworkdayjobs.com/Zebra_careers/job/Kennesaw-Georgia/Software-Engineer--I_JR103242-1?utm_source=Simplify&ref=Simplify) | 4d ago |
@@ -110,32 +111,30 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 | 🔥 **Scale AI** | Technical Program Manager (Cyber), Public Sector | New Grad | Columbia, MD, Washington, DC | [Apply](https://job-boards.greenhouse.io/scaleai/jobs/4732222005) | today |
 | 🔥 **Databricks** | Sr. Solutions Engineer - Digital Native Business, Named Accounts | New Grad | Florida, Remote - Massachusetts, Remote - New York and 3 more | [Apply](https://databricks.com/company/careers/open-positions/job?gh_jid=8646516002) | today |
 | 🔥 **Samsara** | (New Grad) Account Development Representative II - Atlanta | SWE II | Atlanta, Georgia, United States | [Apply](https://www.samsara.com/company/careers/roles/8094373?gh_jid=8094373) | today |
-| 🔥 **Anduril** | Mission Operations Product Manager, Group 5 Mission Autonomy | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5217951007?gh_jid=5217951007) | today |
-| 🔥 **Anduril** | Product Manager, Connected Warfare | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5231701007?gh_jid=5231701007) | today |
 | 🔥 **Anduril** | Program Manager, Connected Warfare (Active Clearance) | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5210969007?gh_jid=5210969007) | today |
 | 🔥 **Anduril** | Program Manager, JIATF | New Grad | Irvine, California, United States, Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5216093007?gh_jid=5216093007) | today |
 | 🔥 **Anduril** | Project Manager, Manufacturing | New Grad | Morrisville, North Carolina, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5211748007?gh_jid=5211748007) | today |
 | 🔥 **Anduril** | Software Engineer, Air & Missile Defense | New Grad | Huntsville, Alabama, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5203040007?gh_jid=5203040007) | today |
 | 🔥 **Anduril** | Systems Engineer, Launched Effects | New Grad | Atlanta, Georgia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5214985007?gh_jid=5214985007) | today |
-| 🔥 **Epic Games** | Machine Learning Engineer, Memory | New Grad | Cary,North Carolina,United States | [Apply](https://epicgames.com/careers/jobs/6134271004?gh_jid=6134271004) | today |
-| 🔥 **PayPal** | Sr Software Engineer - Cloud Infrastructure and Devops | SWE I | Austin, Texas, United States of America | [Apply](https://paypal.wd1.myworkdayjobs.com/jobs/job/Austin-Texas-United-States-of-America/Sr-Software-Engineer---Cloud-Infrastructure-and-Devops_R0136772-1) | today |
 | 🔥 **Cisco** | Solutions Engineer - Charlotte, NC | New Grad | Remote - North Carolina, USA | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/Remote---North-Carolina-USA/Solutions-Engineer_2016949) | today |
 | 🔥 **Cisco** | OpenStack Platform Engineer | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/OpenStack-Platform-Engineer_2024061) | today |
 | 🔥 **Cisco** | Solution Test Engineer | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Solution-Test-Engineer_2021232) | today |
-| 🔥 **Workday** | Sr. Software Engineer (Distributed Systems) | New Grad | USA, GA, Atlanta | [Apply](https://workday.wd5.myworkdayjobs.com/Workday/job/USA-GA-Atlanta/Sr-Software-Engineer--Distributed-Systems-_JR-0108061) | today |
 | 🔥 **eBay** | Cobrand Card Program Manager | New Grad | Austin | [Apply](https://ebay.wd5.myworkdayjobs.com/apply/job/Austin/Cobrand-Card-Program-Manager_R0074970) | today |
 | 🔥 **Morgan Stanley** | Technical Project Manager - Parametric | New Grad | Alpharetta, Georgia, United States of America | [Apply](https://ms.wd5.myworkdayjobs.com/External/job/Alpharetta-Georgia-United-States-of-America/Technical-Project-Manager---Parametric_PT-JR039876) | today |
 | 🔥 **Morgan Stanley** | Mainframe CICS Systems Engineer | New Grad | Alpharetta, Georgia, United States of America | [Apply](https://ms.wd5.myworkdayjobs.com/External/job/Alpharetta-Georgia-United-States-of-America/Mainframe-CICS-Systems-Engineer_PT-JR041713) | today |
 | 🔥 **Boeing** | Electrical Test Engineer (Associate) | New Grad | USA - Huntsville, AL | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Huntsville-AL/Electrical-Test-Engineer--Associate-_JR2026515396-1) | today |
 | 🔥 **General Motors** | Agentic Data Engineer | New Grad | Austin, Texas, United States of America | [Apply](https://generalmotors.wd5.myworkdayjobs.com/Careers_GM/job/Austin-Texas-United-States-of-America/Agentic-Data-Engineer_JR-202616159) | today |
 | 🔥 **The Walt Disney Company** | Sr Technical Project Manager | New Grad | Orlando, FL, USA | [Apply](https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Orlando-FL-USA/Sr-Technical-Project-Manager_10154369) | today |
-| 🔥 **The Walt Disney Company** | Sr Machine Learning Engineer | New Grad | Orlando, FL, USA | [Apply](https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Orlando-FL-USA/Sr-Machine-Learning-Engineer_10157609-1) | today |
 | 🔥 **Home Depot** | Quality Assurance Engineer | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Quality-Assurance-Engineer_Req192318) | today |
 | 🔥 **Home Depot** | ISE Project Manager, Off-Shelf Merchandising | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/ISE-Project-Manager--Off-Shelf-Merchandising_Req184345-1) | today |
 | 🔥 **Home Depot** | Online Sr Data Engineer (SEO) - Onsite | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Online-Sr-Data-Engineer--SEO-_Req186983) | today |
 | 🔥 **Home Depot** | Online Data Engineer Manager | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Online-Data-Engineer-Manager_Req174407) | today |
 | 🔥 **Home Depot** | Store Planning Project Manager | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Store-Planning-Project-Manager_Req190732) | today |
 | 🔥 **Home Depot** | Online Data Engineer | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Online-Data-Engineer_Req188841) | today |
+| 🔥 **MongoDB** | Software Engineer 3, Networking & Observability | New Grad | Alberta, British Columbia, Ontario and 1 more | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8119843) | today |
+| 🔥 **Anduril** | Program Manager, Open Architecture | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5218856007?gh_jid=5218856007) | today |
+| 🔥 **Anduril** | Software Engineer, Strategic Defense | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5234789007?gh_jid=5234789007) | today |
+| 🔥 **Boeing** | Associate Systems Engineer | New Grad | USA - Huntsville, AL | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Huntsville-AL/Associate-Systems-Engineer_JR2026498638-1) | today |
 | 🔥 **eBay** | MTS 1 Sr Software Engineer, Full-stack | New Grad | Austin | [Apply](https://ebay.wd5.myworkdayjobs.com/apply/job/Austin/MTS-1-Sr-Software-Engineer--Full-stack_R0074891) | 1d ago |
 | 🔥 **Boeing** | Entry Level Procurement Analyst | New Grad | USA - Dallas, TX | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Dallas-TX/Entry-Level-Procurement-Analyst_JR2026523224-2) | 1d ago |
 | 🔥 **Home Depot** | Associate Product Manager | New Grad | GLOBAL CUSTOM COMMERCE, BLINDS OFFICE, HOUSTON - 2140 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/GLOBAL-CUSTOM-COMMERCEBLINDS-OFFICE-HOUSTON---2140/Associate-Product-Manager_Req193142) | 4d ago |
@@ -170,31 +169,24 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 | **xAI** | Site Reliability Engineer, Data Center - Memphis | New Grad | Southaven, MS, Memphis, TN | [Apply](https://job-boards.greenhouse.io/xai/jobs/5211587007) | today |
 | **xAI** | Site Reliability Engineer - Memphis | New Grad | Southaven, MS, Memphis, TN | [Apply](https://job-boards.greenhouse.io/xai/jobs/5229153007) | today |
 | **xAI** | Software Engineer, Data Center - Memphis | New Grad | Southaven, MS, Memphis, TN | [Apply](https://job-boards.greenhouse.io/xai/jobs/5209858007) | today |
-| 🔥 **PayPal** | Sr Software Engineer - Cloud Infrastructure and Devops | SWE I | Austin, Texas, United States of America | [Apply](https://paypal.wd1.myworkdayjobs.com/jobs/job/Austin-Texas-United-States-of-America/Sr-Software-Engineer---Cloud-Infrastructure-and-Devops_R0136772-1) | today |
 | 🔥 **Cisco** | Solutions Engineer - Charlotte, NC | New Grad | Remote - North Carolina, USA | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/Remote---North-Carolina-USA/Solutions-Engineer_2016949) | today |
 | 🔥 **Cisco** | OpenStack Platform Engineer | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/OpenStack-Platform-Engineer_2024061) | today |
 | 🔥 **Cisco** | Solution Test Engineer | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Solution-Test-Engineer_2021232) | today |
-| 🔥 **Workday** | Sr. Software Engineer (Distributed Systems) | New Grad | USA, GA, Atlanta | [Apply](https://workday.wd5.myworkdayjobs.com/Workday/job/USA-GA-Atlanta/Sr-Software-Engineer--Distributed-Systems-_JR-0108061) | today |
 | 🔥 **Morgan Stanley** | Mainframe CICS Systems Engineer | New Grad | Alpharetta, Georgia, United States of America | [Apply](https://ms.wd5.myworkdayjobs.com/External/job/Alpharetta-Georgia-United-States-of-America/Mainframe-CICS-Systems-Engineer_PT-JR041713) | today |
 | 🔥 **Boeing** | Electrical Test Engineer (Associate) | New Grad | USA - Huntsville, AL | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Huntsville-AL/Electrical-Test-Engineer--Associate-_JR2026515396-1) | today |
 | **RTX** | Systems Engineer | New Grad | US-AL-HUNTSVILLE-401 ~ 401 Jan Davis Dr NW ~ JAN DAVIS 401 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-401--401-Jan-Davis-Dr-NW--JAN-DAVIS-401/Systems-Engineer_01868422) | today |
 | **Blue Origin** | Sr Vehicle Systems Engineer - New Glenn Stage 2 | New Grad | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Sr-Vehicle-Systems-Engineer---New-Glenn-Stage-2_R61659-1) | today |
 | **Blue Origin** | Fluid Systems Engineer ll - RCS | New Grad | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Fluid-Systems-Engineer-ll---RCS_R71269) | today |
-| **Blue Origin** | Test Engineer I (TX) - Early Career (2026 Starts) | SWE I | Van Horn, TX | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Van-Horn-TX/Test-Engineer-I--TX----Early-Career--2026-Starts-_R70057) | today |
 | **Blue Origin** | Sr. Technical Project Manager, Ground System Test Engineering and Development | New Grad | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Sr-Technical-Project-Manager--Ground-System-Test-Engineering-and-Development_R67109) | today |
 | 🔥 **Home Depot** | Quality Assurance Engineer | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Quality-Assurance-Engineer_Req192318) | today |
 | **Samsung** | Quality Assurance Engineer: Facilities Services | New Grad | 12100 Samsung Blvd, Austin, TX and 1 more | [Apply](https://sec.wd3.myworkdayjobs.com/Samsung_Careers/job/12100-Samsung-Blvd-Austin-TX-USA/Quality-Assurance-Engineer--Facilities-Services_R117666) | today |
-| **Motorola Solutions** | Software Engineer | New Grad | Allen, TX (TX139) | [Apply](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Allen-TX-TX139/Software-Engineer_R67011) | today |
 | **Leidos** | Flight Vehicles Systems Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Flight-Vehicles-Systems-Engineer_R-00187708-1) | today |
 | **Leidos** | Associate Test Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Associate-Test-Engineer_R-00191461) | today |
-| **Leidos** | Embedded Software Engineer - Kinetic Effects | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Embedded-Software-Engineer---Kinetic-Effects_R-00189072) | today |
 | **Leidos** | Software Systems Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Software-Systems-Engineer_R-00190364) | today |
 | **Leidos** | RADAR Integration and Test Engineer | SWE I | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/RADAR-Integration-and-Test-Engineer_R-00191008) | today |
 | **Leidos** | Jr Systems Engineer | New Grad | North Charleston, SC | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/North-Charleston-SC/Jr-Systems-Engineer_R-00190329) | today |
-| **Leidos** | Software Test Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Software-Test-Engineer_R-00189063) | today |
 | **Leidos** | Sr Systems Engineer (Linux/Automation) | New Grad | Orlando, FL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Orlando-FL/Sr-Systems-Engineer--Linux-Automation-_R-00190742) | today |
 | **Leidos** | Materials Test Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Materials-Test-Engineer_R-00188714) | today |
-| **Leidos** | Software Test Engineer - Kinetic Effects | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Software-Test-Engineer---Kinetic-Effects_R-00189053) | today |
 | **Leidos** | Aviation Software Test Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Aviation-Software-Test-Engineer_R-00189204) | today |
 | **Leidos** | EO/IR Integration and Test Engineer | SWE I | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/EO-IR-Integration-and-Test-Engineer_R-00191646) | today |
 | **Leidos** | Avionics Test Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Avionics-Test-Engineer_R-00191656) | today |
@@ -212,6 +204,18 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 | **USAA** | Infrastructure Engineer - Mid LevelSep. 11, 2026San Antonio, TX | New Grad | San Antonio, TX | [Apply](https://www.usaajobs.com/job/san-antonio/infrastructure-engineer-mid-level/1207/100500073280) | today |
 | **FullStory** | AI Automation Engineer | New Grad | Atlanta | [Apply](https://www.fullstory.com/careers/jobs/95f96318-76e8-46b7-8dd9-a74379582e6f?ashby_jid=95f96318-76e8-46b7-8dd9-a74379582e6f) | today |
 | **Deere & Company** | Software Test Engineer II - Hardware in the Loop (HiL) | SWE II | Morrisville, North Carolina, US | [Apply](https://jobs.deere.com/eightfold/job/Morrisville-Software-Test-Engineer-II-Hardware-in-the-Loop-%28HiL%29-Nort/1428975000/) | today |
+| 🔥 **MongoDB** | Software Engineer 3, Networking & Observability | New Grad | Alberta, British Columbia, Ontario and 1 more | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8119843) | today |
+| **New Relic** | Manager, Software Engineering | New Grad | Atlanta, Georgia, USA | [Apply](https://job-boards.greenhouse.io/newrelic/jobs/5388904008) | today |
+| 🔥 **Anduril** | Software Engineer, Strategic Defense | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5234789007?gh_jid=5234789007) | today |
+| 🔥 **Boeing** | Associate Systems Engineer | New Grad | USA - Huntsville, AL | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Huntsville-AL/Associate-Systems-Engineer_JR2026498638-1) | today |
+| **RTX** | Software Engineer II (Onsite) | SWE II | US-AL-HUNTSVILLE-401 ~ 401 Jan Davis Dr NW ~ JAN DAVIS 401 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-401--401-Jan-Davis-Dr-NW--JAN-DAVIS-401/Software-Engineer-II--Onsite-_01870003) | today |
+| **Leidos** | Systems Test Engineer | New Grad | St. Petersburg, FL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/St-Petersburg-FL/Systems-Test-Engineer_R-00187451-1) | today |
+| **Leidos** | Junior Software Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Junior-Software-Engineer_R-00192168) | today |
+| **Leidos** | Systems Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Systems-Engineer_R-00189018) | today |
+| **Leidos** | Software Engineer - Kinetic Effects | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Software-Engineer---Kinetic-Effects_R-00189066) | today |
+| **Cox** | Sr Software Engineer | New Grad | Atlanta GA | [Apply](https://cox.wd1.myworkdayjobs.com/Cox_External_Career_Site_1/job/Atlanta-GA/Sr-Software-Engineer_R202681106) | today |
+| **Stord** | Implementation Engineer | New Grad | DFW2 - Dallas, TX | [Apply](https://stord.wd503.myworkdayjobs.com/Stord_External_Career/job/DFW2---Dallas-TX/Implementation-Engineer_JR102126) | today |
+| **Bosch** | Applied HVAC Solutions Engineer | New Grad | Dallas, TX | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000147347759) | today |
 | 🔥 **eBay** | MTS 1 Sr Software Engineer, Full-stack | New Grad | Austin | [Apply](https://ebay.wd5.myworkdayjobs.com/apply/job/Austin/MTS-1-Sr-Software-Engineer--Full-stack_R0074891) | 1d ago |
 | **Silicon Laboratories** | Software Engineer 1 - RAIL team | New Grad | Austin, TX | [Apply](https://silabs.wd1.myworkdayjobs.com/SiliconlabsCareers/job/Austin/Software-Engineer-I_21011-1?utm_source=Simplify&ref=Simplify) | 1d ago |
 | **Autostore** | Entry Level Software Engineer | New Grad | Atlanta, GA | [Apply](https://autostore.wd3.myworkdayjobs.com/autostore/job/Atlanta-GA-USA/Entry-Level-Software-Engineer_JR102691?utm_source=Simplify&ref=Simplify) | 2d ago |
@@ -294,17 +298,12 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 | 🔥 **Stripe** | People Project Manager | New Grad | Chicago, Atlanta, US-Remote | [Apply](https://stripe.com/jobs/search?gh_jid=8173467) | today |
 | 🔥 **Stripe** | Program Manager, Executive Experiences | New Grad | San Francisco, New York, Seattle and 3 more | [Apply](https://stripe.com/jobs/search?gh_jid=8175629) | today |
 | 🔥 **Scale AI** | Technical Program Manager (Cyber), Public Sector | New Grad | Columbia, MD, Washington, DC | [Apply](https://job-boards.greenhouse.io/scaleai/jobs/4732222005) | today |
-| 🔥 **Anduril** | Mission Operations Product Manager, Group 5 Mission Autonomy | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5217951007?gh_jid=5217951007) | today |
-| 🔥 **Anduril** | Product Manager, Connected Warfare | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5231701007?gh_jid=5231701007) | today |
 | 🔥 **Anduril** | Program Manager, Connected Warfare (Active Clearance) | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5210969007?gh_jid=5210969007) | today |
 | 🔥 **Anduril** | Program Manager, JIATF | New Grad | Irvine, California, United States, Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5216093007?gh_jid=5216093007) | today |
 | 🔥 **Anduril** | Project Manager, Manufacturing | New Grad | Morrisville, North Carolina, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5211748007?gh_jid=5211748007) | today |
-| **FanDuel** | Product Manager (All Levels) | New Grad | Atlanta, Georgia, United States, New York City | [Apply](https://www.fanduel.careers/open-positions?gh_jid=8160810) | today |
-| **FanDuel** | Product Manager, Search & AI | New Grad | Atlanta, Georgia, United States, New York City | [Apply](https://www.fanduel.careers/open-positions?gh_jid=8139716) | today |
 | **xAI** | Program Manager, Harmful Activity | New Grad | Palo Alto, CA, Bastrop, TX, New York, NY | [Apply](https://job-boards.greenhouse.io/xai/jobs/5213773007) | today |
 | **xAI** | Program Manager, Prohibited & Regulated Content | New Grad | Palo Alto, CA, Bastrop, TX, New York, NY | [Apply](https://job-boards.greenhouse.io/xai/jobs/5210378007) | today |
 | **xAI** | Sr. Construction Project Manager, Electrical Infrastructure - Memphis | SWE I | Memphis, TN | [Apply](https://job-boards.greenhouse.io/xai/jobs/5218222007) | today |
-| **Bandwidth** | Product Manager - CLEC Numbers and Inbound | SWE I | Raleigh, NC | [Apply](https://job-boards.greenhouse.io/bandwidth/jobs/8148068) | today |
 | 🔥 **eBay** | Cobrand Card Program Manager | New Grad | Austin | [Apply](https://ebay.wd5.myworkdayjobs.com/apply/job/Austin/Cobrand-Card-Program-Manager_R0074970) | today |
 | 🔥 **Morgan Stanley** | Technical Project Manager - Parametric | New Grad | Alpharetta, Georgia, United States of America | [Apply](https://ms.wd5.myworkdayjobs.com/External/job/Alpharetta-Georgia-United-States-of-America/Technical-Project-Manager---Parametric_PT-JR039876) | today |
 | **RTX** | Operations Program Manager, Mfg Operations (Onsite) | New Grad | US-NH-DURHAM-121 ~ 121 Technology Dr ~ BLDG 125 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-NH-DURHAM-121--121-Technology-Dr--BLDG-125/Operations-Program-Manager--Mfg-Operations--Onsite-_01871539) | today |
@@ -313,7 +312,6 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 | **Blue Origin** | Fabrication Operations Technical Program Manager | New Grad | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Fabrication-Operations-Technical-Program-Manager_R63370) | today |
 | **Blue Origin** | Strategic Infrastructure Sr. Project Manager – Launch & Test Sites | SWE I | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Strategic-Infrastructure-Sr-Project-Manager---Launch---Test-Sites_R67162) | today |
 | **Blue Origin** | Technical Project Manager Sr | New Grad | Huntsville, AL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Huntsville-AL/Technical-Project-Manager-Sr_R71422) | today |
-| **Blue Origin** | Construction Project Manager Sr. | New Grad | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Construction-Project-Manager-Sr_R70231) | today |
 | **Blue Origin** | Technical Project Manager – Rocket Park Site Operations Strategy | New Grad | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Technical-Project-Manager---Rocket-Park-Site-Operations-Strategy_R65082-1) | today |
 | **Blue Origin** | Technical Project Manager - Site Operations Strategy | New Grad | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Technical-Project-Manager---Site-Operations-Strategy_R65080) | today |
 | **Blue Origin** | Technical Project Manager - Sr. | New Grad | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Technical-Project-Manager---Sr_R65076) | today |
@@ -332,25 +330,29 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 | **Leidos** | Special Studies Project Manager | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Special-Studies-Project-Manager_R-00191947) | today |
 | **Leidos** | Manufacturing Program Manager | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Manufacturing-Program-Manager_R-00186422) | today |
 | **Leidos** | Associate Project Manager | New Grad | Atlanta, GA | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Atlanta-GA/Associate-Project-Manager_R-00190602) | today |
-| **Leidos** | Material Project Manager | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Material-Project-Manager_R-00188554) | today |
 | **Leidos** | FUSION Program Manager | New Grad | Charlottesville, VA | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Charlottesville-VA/FUSION-Program-Manager_R-00190701) | today |
 | **Leidos** | FUSION Deputy Program Manager | New Grad | Charlottesville, VA | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Charlottesville-VA/FUSION-Deputy-Program-Manager_R-00190702) | today |
 | **Applied Materials** | Manager, NPC New Product Transition Project Manager | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Manager--NPC-New-Product-Transition-Project-Manager_R2627283) | today |
 | **Applied Materials** | Project Manager - GWI Projects NAM | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Project-Manager---GWI-Projects-NAM_R2624856) | today |
 | **Applied Materials** | Global Supply Chain Transitions Project Manager | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Global-Supply-Chain-Transitions-Project-Manager_R2626560) | today |
-| **Applied Materials** | Materials Project Manager (multiple openings) | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Materials-Project-Manager--multiple-openings-_R2614122) | today |
 | **Applied Materials** | Materials Project Manager New College Grad- Bachelor's (Austin, TX) | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Materials-Project-Manager-New-College-Grad--Bachelor-s--Austin--TX-_R2627788) | today |
 | **Applied Materials** | Technical Project/Program Manager-System PM | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Technical-Project-Program-Manager-System-PM_R2626925) | today |
 | **Applied Materials** | Technical Project/Program Manager- Automation (E4) | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Technical-Project-Program-Manager--Automation--E3-_R2612842) | today |
 | **Applied Materials** | Materials Project Manager | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Materials-Project-Manager_R2620536) | today |
 | **Applied Materials** | MCOS - Program Manager - B4 | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/MCOS---Program-Manager_R2622784) | today |
 | **Applied Materials** | Technical Endpoint Program Manager | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Technical-Endpoint-Program-Manager_R2626121) | today |
-| **Applied Materials** | Material Project Manager | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Material-Project-Manager_R2628319) | today |
 | **Applied Materials** | Program Manager, Materials Planning | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Part-Transition-and-Repair-Project-Planner_R2622038) | today |
 | **Hewlett Packard Enterprise** | PLM Program Manager Graduate | New Grad | Spring, Texas, United States of America | [Apply](https://hpe.wd5.myworkdayjobs.com/acjobsite/job/Spring-Texas-United-States-of-America/PLM-Program-Manager-Graduate_1213445) | today |
 | **NCR Voyix** | Project Manager for Service Delivery - Atlanta, GA | New Grad | TEXAS VIRTUAL, USA | [Apply](https://ncr.wd1.myworkdayjobs.com/ext_us/job/TEXAS-VIRTUAL-USA/Project-Manager-for-Service-Delivery---Atlanta--GA_R0157711) | today |
 | **Bosch** | Purchasing Project Manager | New Grad | Blaj, Alba | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000149312909) | today |
 | **Bosch** | Technical Project Manager – Special Machinery & Automation | New Grad | Charleston, SC | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000146545849) | today |
+| 🔥 **Anduril** | Program Manager, Open Architecture | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5218856007?gh_jid=5218856007) | today |
+| **Axon** | Technical Program Manager I | SWE I | Atlanta, Georgia, United States | [Apply](https://job-boards.greenhouse.io/axon/jobs/7906827003) | today |
+| **Blue Origin** | Construction Project Manager Sr. | New Grad | Central Texas | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Central-Texas/Construction-Project-Manager-Sr_R70131) | today |
+| **Applied Materials** | Technical Project/Program Manager | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Technical-Project-Program-Manager_R2620486) | today |
+| **FanDuel** | Product Manager (All Levels) 🔒 | New Grad | Atlanta, Georgia, United States, New York City | 🔒 Closed | today |
+| **FanDuel** | Product Manager, Search & AI 🔒 | New Grad | Atlanta, Georgia, United States, New York City | 🔒 Closed | today |
+| **Bandwidth** | Product Manager - CLEC Numbers and Inbound 🔒 | SWE I | Raleigh, NC | 🔒 Closed | today |
 | **Synchrony** | VP, Cloud Product Manager | New Grad | LocationAlpharetta, GA | [Apply](https://www.synchronycareers.com/job/alpharetta/vp-cloud-product-manager/49398/100512421328) | 3d ago |
 | 🔥 **Home Depot** | Associate Product Manager | New Grad | GLOBAL CUSTOM COMMERCE, BLINDS OFFICE, HOUSTON - 2140 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/GLOBAL-CUSTOM-COMMERCEBLINDS-OFFICE-HOUSTON---2140/Associate-Product-Manager_Req193142) | 4d ago |
 | **PrizePicks** | Product Manager II - MarTech | SWE II | Atlanta, GA preferred, Remote | [Apply](http://prizepicks.com/position?gh_jid=7984304003) | 5d ago |
@@ -369,8 +371,6 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 
 | Company | Role | Seniority | Location | Apply | Posted |
 |---------|------|-----------|----------|-------|--------|
-| 🔥 **Epic Games** | Machine Learning Engineer, Memory | New Grad | Cary,North Carolina,United States | [Apply](https://epicgames.com/careers/jobs/6134271004?gh_jid=6134271004) | today |
-| 🔥 **The Walt Disney Company** | Sr Machine Learning Engineer | New Grad | Orlando, FL, USA | [Apply](https://disney.wd5.myworkdayjobs.com/disneycareerdc/job/Orlando-FL-USA/Sr-Machine-Learning-Engineer_10157609-1) | today |
 | **Expedia Group** | Enterprise AI Engineer II | SWE II | Austin Domain 11 - HomeAway | [Apply](https://expedia.wd108.myworkdayjobs.com/private/job/Austin-Domain-11---HomeAway/Enterprise-AI-Engineer-II_R-109164) | 5d ago |
 | **Cox** | Machine Learning Engineer II, GenAI Evaluation Framework | SWE II | Atlanta GA | [Apply](https://cox.wd1.myworkdayjobs.com/Cox_External_Career_Site_1/job/Atlanta-GA/Machine-Learning-Engineer-II--GenAI-Evaluation-Framework_R202682290) | 5d ago |
 
@@ -384,14 +384,14 @@ Full-time new-grad and early-career CS / engineering roles (SWE, platform, data,
 | 🔥 **Samsara** | (New Grad) Account Development Representative II - Atlanta | SWE II | Atlanta, Georgia, United States | [Apply](https://www.samsara.com/company/careers/roles/8094373?gh_jid=8094373) | today |
 | **Relativity Space** | Launch Fluids Engineer I | SWE I | Cape Canaveral, Florida, United States | [Apply](https://boards.greenhouse.io/relativity/jobs/8693679002?gh_jid=8693679002) | today |
 | **Relativity Space** | Launch Operations Engineer I - Launch Operations | SWE I | Cape Canaveral, Florida, United States | [Apply](https://boards.greenhouse.io/relativity/jobs/8734961002?gh_jid=8734961002) | today |
-| **RTX** | Electrical Components Engineer II | SWE II | US-AL-HUNTSVILLE-401 ~ 401 Jan Davis Dr NW ~ JAN DAVIS 401 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-401--401-Jan-Davis-Dr-NW--JAN-DAVIS-401/Electrical-Components-Engineer-II_01868883) | today |
 | **Applied Materials** | Manufacturing Quality Engineer II - (E2) | SWE II | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Manufacturing-Quality-Engineer-II----E2-_R2621899) | today |
 | **Applied Materials** | Global Supply Chain Rotational Program, Volume Buyer I, New College Grad- Bachelor's (Austin, TX) | SWE I | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Global-Supply-Chain-Rotational-Program--Volume-Buyer-I--New-College-Grad--Bachelor-s--Austin--TX-_R2626608) | today |
 | **Applied Materials** | Global Supply Chain Rotational Program, New College Grad- Master's (Austin, TX) | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Global-Supply-Chain-Rotational-Program--New-College-Grad--Master-s--Austin--TX-_R2627023) | today |
-| **Equifax** | Rotational Finance Associate | New Grad | USA - Georgia - Atlanta - Midtown 30309 | [Apply](https://equifax.wd5.myworkdayjobs.com/UR_External/job/USA---Georgia---Atlanta---Midtown-30309/Rotational-Finance-Associate_J00178743) | today |
 | **Bosch** | Rotational Development Program – Finance - Electrified Motion | New Grad | Charleston, SC | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000149078404) | today |
 | **USAA** | General Lines Account Manager II (Entry level)Sep. 11, 2026San Antonio, TX | SWE II | San Antonio, TX | [Apply](https://www.usaajobs.com/job/san-antonio/general-lines-account-manager-ii-entry-level/1207/98529910016) | today |
 | **USAA** | Life, Annuity, and Service Specialist - Entry LevelSep. 10, 2026San Antonio, TX | New Grad | San Antonio, TX | [Apply](https://www.usaajobs.com/job/san-antonio/life-annuity-and-service-specialist-entry-level/1207/98861215728) | today |
+| **Flexport** | Area Manager - New Grad | New Grad | Dallas Warehouse | [Apply](https://job-boards.greenhouse.io/flexport/jobs/8128438) | today |
+| **RTX** | Electrical Components Engineer II | SWE II | US-AL-HUNTSVILLE-315 ~ 315 Bob Heath Dr ~ BOB HEATH | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-315--315-Bob-Heath-Dr--BOB-HEATH/Electrical-Components-Engineer-II_01873130-1) | today |
 | 🔥 **Boeing** | Entry Level Procurement Analyst | New Grad | USA - Dallas, TX | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Dallas-TX/Entry-Level-Procurement-Analyst_JR2026523224-2) | 1d ago |
 | **Applied Materials** | Industrial Engineer I, New College Grad- Bachelor's (Austin, TX) | SWE I | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Industrial-Engineer-I--New-College-Grad--Bachelor-s--Austin--TX-_R2626688) | 1d ago |
 | **Leidos** | Enterprise Voice Engineer II | SWE II | Tampa, FL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Tampa-FL/Enterprise-Voice-Engineer-II_R-00190783) | 4d ago |
@@ -431,6 +431,7 @@ Spring 2027 / Summer 2027 tech internships (software, data, ML/AI, product & pro
 
 | Company | Role | Level | Location | Season | Apply | Posted |
 |---------|------|-------|----------|--------|-------|--------|
+| **OpenGov** | Product Intern | — | Atlanta, GA | S27 | [Apply](https://jobs.ashbyhq.com/opengov/2581c459-07f2-4bd8-9cbd-1d242beaac66/application?embed=true&utm_source=Simplify&ref=Simplify) | today |
 | **Cox** | Corporate Strategy Intern | — | Atlanta GA | S27 | [Apply](https://cox.wd1.myworkdayjobs.com/Cox_External_Career_Site_1/job/Atlanta-GA/Corporate-Strategy-Intern_R202682423) | 1d ago |
 | **OpenGov** | Software Engineer Intern | — | Atlanta, GA | S27 | [Apply](https://jobs.ashbyhq.com/opengov/d036cfd6-5a01-41ed-af73-78fc32854849/application?embed=true&utm_source=Simplify&ref=Simplify) | 1d ago |
 | **Intuit** | Mobile Software Engineer Intern - iOS | — | Charlotte, NC, NYC and 6 more | S27 | [Apply](https://jobs.intuit.com/job/mountain-view/summer-2027-mobile-software-engineering-intern-ios/27595/100620927568?utm_source=Simplify&ref=Simplify) | 1d ago |
@@ -557,7 +558,8 @@ Spring 2027 / Summer 2027 tech internships (software, data, ML/AI, product & pro
 
 | Company | Role | Level | Location | Season | Apply | Posted |
 |---------|------|-------|----------|--------|-------|--------|
-| **Motorola Solutions** | Android Platform Software Engineering Intern - Summer 2027 🌍 | — | Plantation, FL | S27 | [Apply](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Plantation-FL/Android-Platform-Software-Engineering-Intern---Summer-2027_R68363) | 1d ago |
+| **RTX** | Systems Engineering Intern (Onsite) | — | US-AL-HUNTSVILLE-401 ~ 401 Jan Davis Dr NW ~ JAN DAVIS 401 | S27 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-401--401-Jan-Davis-Dr-NW--JAN-DAVIS-401/Systems-Engineering-Intern--Onsite-_01871921) | today |
+| **Johnson & Johnson** | Co-Op Automation Engineer | — | Wilson, North Carolina, United States of America | S27 | [Apply](https://jj.wd5.myworkdayjobs.com/JJ/job/Wilson-North-Carolina-United-States-of-America/Co-Op-Automation-Engineer_R-096697-1) | today |
 | **OpenGov** | Software Engineer Intern | — | Atlanta, GA | S27 | [Apply](https://jobs.ashbyhq.com/opengov/d036cfd6-5a01-41ed-af73-78fc32854849/application?embed=true&utm_source=Simplify&ref=Simplify) | 1d ago |
 | **Intuit** | Mobile Software Engineer Intern - iOS | — | Charlotte, NC, NYC and 6 more | S27 | [Apply](https://jobs.intuit.com/job/mountain-view/summer-2027-mobile-software-engineering-intern-ios/27595/100620927568?utm_source=Simplify&ref=Simplify) | 1d ago |
 | **Intuit** | Mobile Software Engineer Intern - Android | — | Charlotte, NC, NYC and 6 more | S27 | [Apply](https://jobs.intuit.com/job/mountain-view/summer-2027-mobile-software-engineering-intern-android/27595/100620927552?utm_source=Simplify&ref=Simplify) | 1d ago |
@@ -570,9 +572,9 @@ Spring 2027 / Summer 2027 tech internships (software, data, ML/AI, product & pro
 | **Enact Mortgage Insurance** | Software Engineer Intern | — | Raleigh, NC | S27 | [Apply](https://gnw.wd1.myworkdayjobs.com/enact_mi/job/Raleigh-North-Carolina/Software-Engineering-Intern_REQ-260367?utm_source=Simplify&ref=Simplify) | 1d ago |
 | **CoStar Group** | Technology Intern - Multiple Teams | — | Nashville, TN | S27 | [Apply](https://costar.wd1.myworkdayjobs.com/Costar_Campus/job/US-TN-Nashville/Technology-Intern---Nashville--TN--Summer-2027-_R39670?utm_source=Simplify&ref=Simplify) | 1d ago |
 | **Booz Allen** | Software Engineer Intern - Summer 2027 | — | Fayetteville, NC | S27 | [Apply](https://bah.wd1.myworkdayjobs.com/bah_jobs/job/Fayetteville-NC/University---Summer-2027--Software-Engineer-Intern_R0249225?utm_source=Simplify&ref=Simplify) | 3d ago |
-| **Charles Schwab** | Software Engineering Intern - Technology | — | Austin, TX, Westlake and 9 more | S27 | [Apply](https://career-schwab.icims.com/jobs/126228/job?mobile=true&needsRedirect=false&utm_source=Simplify&ref=Simplify) | 3d ago |
 | **Motorola** | Software Engineering Intern | — | Plantation, FL | S27 | [Apply](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Plantation-FL/XMLNAME-2027-Software-Engineering-Summer-Internship_R68125?utm_source=Simplify&ref=Simplify) | 3d ago |
 | **Motorola** | Digital Signal Processing Software Engineering Intern - Digital Signal Processing | — | Plantation, FL | S27 | [Apply](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Plantation-FL/DSP--Digital-Signal-Processing--Software-Engineering-Intern---Summer-2027_R68734?utm_source=Simplify&ref=Simplify) | 3d ago |
+| **Charles Schwab** | Software Engineering Intern - Technology 🔒 | — | Austin, TX, Westlake and 9 more | S27 | 🔒 Closed | 3d ago |
 | **Tanium** | Software Engineer Intern - Summer 2027 | — | Emeryville, CA, Durham and 1 more | S27 | [Apply](https://job-boards.greenhouse.io/tanium/jobs/8181017?utm_source=Simplify&ref=Simplify) | 4d ago |
 | **RF-SMART** | Software Developer Intern - Product Engineering | — | Jacksonville, FL | S27 | [Apply](https://job-boards.greenhouse.io/rfsmart/jobs/5407206008?utm_source=Simplify&ref=Simplify) | 4d ago |
 | **Booz Allen** | Systems Engineer Intern - Summer Games | — | Huntsville, AL | S27 | [Apply](https://bah.wd1.myworkdayjobs.com/bah_jobs/job/Huntsville-AL/University---2027-Summer-Games-Systems-Engineer-Intern---Huntsville--AL_R0249188?utm_source=Simplify&ref=Simplify) | 4d ago |
@@ -640,6 +642,7 @@ No listings yet. Check back soon!
 
 | Company | Role | Level | Location | Season | Apply | Posted |
 |---------|------|-------|----------|--------|-------|--------|
+| **OpenGov** | Product Intern | — | Atlanta, GA | S27 | [Apply](https://jobs.ashbyhq.com/opengov/2581c459-07f2-4bd8-9cbd-1d242beaac66/application?embed=true&utm_source=Simplify&ref=Simplify) | today |
 | **USAA** | P&C Product Management Analyst InternSep. 12, 2026San Antonio, TX | — | San Antonio, TX | S27 | [Apply](https://www.usaajobs.com/job/san-antonio/p-and-c-product-management-analyst-intern/1207/100529909824) | 3d ago |
 | **USAA** | Product Management Analyst Intern - Property and Casualty | — | San Antonio, TX | S27 | [Apply](https://usaa.wd1.myworkdayjobs.com/en-US/USAAJOBSWD/job/San-Antonio-Home-Office-I/P-C-Product-Management-Analyst-Intern_R0120949?utm_source=Simplify&ref=Simplify) | 3d ago |
 | **USAA** | Digital Technical Product Management InternSep. 10, 2026San Antonio, TX | — | San Antonio, TX | S27 | [Apply](https://www.usaajobs.com/job/san-antonio/digital-technical-product-management-intern/1207/100434045840) | 5d ago |
