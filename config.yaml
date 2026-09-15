@@ -1290,21 +1290,27 @@ smartrecruiters_boards:
 scrape_sources:
 - company: Google
   url: https://www.google.com/about/careers/applications/jobs/results/?q=intern+software+engineer
+  entry_level_url: https://www.google.com/about/careers/applications/jobs/results/?q=new+grad+software+engineer
   is_faang_plus: true
 - company: Microsoft
   url: https://careers.microsoft.com/us/en/search-results?keywords=intern%20software
+  entry_level_url: https://careers.microsoft.com/us/en/search-results?keywords=new%20grad%20software
   is_faang_plus: true
 - company: Amazon
   url: https://amazon.jobs/en/search?base_query=intern+software
+  entry_level_url: https://amazon.jobs/en/search?base_query=new+grad+software
   is_faang_plus: true
 - company: Apple
   url: https://jobs.apple.com/en-us/search
+  entry_level_url: https://jobs.apple.com/en-us/search?search=software+engineer+early+career
   is_faang_plus: true
 - company: Meta
   url: https://www.metacareers.com/jobs?q=intern+software+engineer
+  entry_level_url: https://www.metacareers.com/jobs?q=university+grad+software+engineer
   is_faang_plus: true
 - company: UPS
   url: https://www.jobs-ups.com/
+  entry_level_url: https://www.jobs-ups.com/search-jobs/software%20engineer
   is_faang_plus: true
 - company: Southern Company
   url: https://southerncompany.jobs/
@@ -1515,6 +1521,7 @@ scrape_sources:
   is_faang_plus: false
 - company: Delta Air Lines
   url: https://www.delta.com/us/en/careers/overview
+  entry_level_url: https://delta.avature.net/en_US/careers/SearchJobs/?3_60_3=363
   is_faang_plus: false
 - company: DraftKings
   url: https://careers.draftkings.com/jobs/
@@ -1731,6 +1738,7 @@ scrape_sources:
   is_faang_plus: false
 - company: Home Depot
   url: https://careers.homedepot.com/job-search-results/?keyword=software
+  entry_level_url: https://careers.homedepot.com/job-search-results/?keyword=software+engineer
   is_faang_plus: true
 - company: Equifax
   url: https://careers.equifax.com/en/jobs/?search=software
@@ -1770,6 +1778,7 @@ scrape_sources:
   is_faang_plus: false
 - company: Capital One
   url: https://www.capitalonecareers.com/
+  entry_level_url: https://www.capitalonecareers.com/search-jobs/new%20grad%20software
   is_faang_plus: true
 - company: Stord
   url: https://www.stord.com/careers
@@ -1855,6 +1864,1182 @@ scrape_sources:
 - company: Arista Networks
   url: https://careers.smartrecruiters.com/AristaNetworks/?search=intern
   is_faang_plus: false
+- company: Broadcom
+  url: https://broadcom.wd1.myworkdayjobs.com/External_Career
+  entry_level_url: https://broadcom.wd1.myworkdayjobs.com/External_Career?q=software%20engineer
+  is_faang_plus: false
+- company: AMD
+  url: https://careers.amd.com/careers-home/jobs?keywords=intern%20software
+  entry_level_url: https://careers.amd.com/careers-home/jobs?keywords=software%20engineer
+  is_faang_plus: false
+- company: Texas Instruments
+  url: https://careers.ti.com/search-jobs/intern%20software
+  entry_level_url: https://careers.ti.com/search-jobs/software%20engineer
+  is_faang_plus: false
+- company: Booking Holdings
+  url: https://jobs.booking.com/careers?query=intern%20software
+  entry_level_url: https://jobs.booking.com/careers?query=software%20engineer
+  is_faang_plus: false
+- company: Charter Communications
+  url: https://jobs.spectrum.com/search-jobs/intern%20technology
+  entry_level_url: https://jobs.spectrum.com/search-jobs/software%20engineer
+  is_faang_plus: false
+- company: GE Vernova
+  url: https://careers.gevernova.com/global/en/search-results?keywords=intern%20software
+  entry_level_url: https://careers.gevernova.com/global/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: Caterpillar
+  url: https://cat.wd5.myworkdayjobs.com/CaterpillarCareers
+  entry_level_url: https://cat.wd5.myworkdayjobs.com/CaterpillarCareers?q=software%20engineer
+  is_faang_plus: false
+- company: Schneider Electric
+  url: https://careers.se.com/jobs?keywords=intern%20software
+  entry_level_url: https://careers.se.com/jobs?keywords=software%20engineer
+  is_faang_plus: false
+- company: ABB
+  url: https://careers.abb/global/en/search-results?keywords=intern%20software
+  entry_level_url: https://careers.abb/global/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: Eaton
+  url: https://eaton.eightfold.ai/careers
+  entry_level_url: https://eaton.eightfold.ai/careers?query=software%20engineer
+  is_faang_plus: false
+- company: 3M
+  url: https://3m.wd1.myworkdayjobs.com/en-US/Search
+  entry_level_url: https://3m.wd1.myworkdayjobs.com/en-US/Search?q=software%20engineer
+  is_faang_plus: false
+- company: Dow
+  url: https://corporate.dow.com/en-us/careers/jobs.html
+  entry_level_url: https://corporate.dow.com/en-us/careers/jobs.html
+  is_faang_plus: false
+- company: DuPont
+  url: https://careers.dupont.com/us/en/search-results?keywords=intern%20software
+  entry_level_url: https://careers.dupont.com/us/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: BASF
+  url: https://www.basf.com/us/en/careers.html
+  entry_level_url: https://www.basf.com/us/en/careers.html
+  is_faang_plus: false
+- company: Johnson Controls
+  url: https://jobs.johnsoncontrols.com/
+  entry_level_url: https://jobs.johnsoncontrols.com/
+  is_faang_plus: false
+- company: Carrier Global
+  url: https://jobs.carrier.com/
+  entry_level_url: https://jobs.carrier.com/
+  is_faang_plus: false
+- company: Trane Technologies
+  url: https://careers.tranetechnologies.com/global/en/search-results?keywords=intern%20software
+  entry_level_url: https://careers.tranetechnologies.com/global/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: HCA Healthcare
+  url: https://careers.hcahealthcare.com/search/
+  entry_level_url: https://careers.hcahealthcare.com/search/
+  is_faang_plus: false
+- company: Pfizer
+  url: https://www.pfizer.com/about/careers
+  entry_level_url: https://www.pfizer.com/about/careers
+  is_faang_plus: false
+- company: Amgen
+  url: https://careers.amgen.com/en/search-jobs/intern%20software
+  entry_level_url: https://careers.amgen.com/en/search-jobs/software%20engineer
+  is_faang_plus: false
+- company: GSK
+  url: https://jobs.gsk.com/en-gb/jobs?keywords=intern%20software
+  entry_level_url: https://jobs.gsk.com/en-gb/jobs?keywords=software%20engineer
+  is_faang_plus: false
+- company: AstraZeneca
+  url: https://careers.astrazeneca.com/search-jobs/intern%20software
+  entry_level_url: https://careers.astrazeneca.com/search-jobs/software%20engineer
+  is_faang_plus: false
+- company: Novartis
+  url: https://www.novartis.com/careers/career-search?search=intern%20software
+  entry_level_url: https://www.novartis.com/careers/career-search?search=software%20engineer
+  is_faang_plus: false
+- company: Novo Nordisk
+  url: https://www.novonordisk.com/careers.html
+  entry_level_url: https://www.novonordisk.com/careers.html
+  is_faang_plus: false
+- company: Abbott
+  url: https://www.jobs.abbott/us/en/search-results?keywords=intern%20software
+  entry_level_url: https://www.jobs.abbott/us/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: Thermo Fisher Scientific
+  url: https://jobs.thermofisher.com/global/en/search-results?keywords=intern%20software
+  entry_level_url: https://jobs.thermofisher.com/global/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: Danaher
+  url: https://jobs.danaher.com/global/en/search-results?keywords=intern%20software
+  entry_level_url: https://jobs.danaher.com/global/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: Eli Lilly
+  url: https://careers.lilly.com/us/en/search-results?keywords=intern%20software
+  entry_level_url: https://careers.lilly.com/us/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: "Deere & Company"
+  url: https://jobs.deere.com/search/?q=intern+software
+  entry_level_url: https://jobs.deere.com/search/?q=software+engineer
+  is_faang_plus: false
+- company: Roper Technologies
+  url: https://www.ropertech.com/about/
+  entry_level_url: https://www.ropertech.com/about/
+  is_faang_plus: false
+- company: Bristol Myers Squibb
+  url: https://careers.bms.com/
+  entry_level_url: https://careers.bms.com/
+  is_faang_plus: false
+- company: Roche
+  url: https://careers.roche.com/global/en/search-results?keywords=intern%20software
+  entry_level_url: https://careers.roche.com/global/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: Stryker
+  url: https://careers.stryker.com/
+  entry_level_url: https://careers.stryker.com/
+  is_faang_plus: false
+- company: Boston Scientific
+  url: https://jobs.bostonscientific.com/search-jobs/intern%20software
+  entry_level_url: https://jobs.bostonscientific.com/search-jobs/software%20engineer
+  is_faang_plus: false
+- company: Marriott International
+  url: https://careers.marriott.com/
+  entry_level_url: https://careers.marriott.com/
+  is_faang_plus: false
+- company: Hilton
+  url: https://jobs.hilton.com/
+  entry_level_url: https://jobs.hilton.com/
+  is_faang_plus: false
+- company: "McDonald's"
+  url: https://careers.mcdonalds.com/
+  entry_level_url: https://careers.mcdonalds.com/
+  is_faang_plus: false
+- company: PepsiCo
+  url: https://www.pepsicojobs.com/main/jobs?keywords=intern%20software
+  entry_level_url: https://www.pepsicojobs.com/main/jobs?keywords=software%20engineer
+  is_faang_plus: false
+- company: Nike
+  url: https://jobs.nike.com/search/?q=intern+software
+  entry_level_url: https://jobs.nike.com/search/?q=software+engineer
+  is_faang_plus: false
+- company: Starbucks
+  url: https://careers.starbucks.com/
+  entry_level_url: https://careers.starbucks.com/
+  is_faang_plus: false
+- company: Synopsys
+  url: https://careers.synopsys.com/search-jobs/intern%20software
+  entry_level_url: https://careers.synopsys.com/search-jobs/software%20engineer
+  is_faang_plus: false
+- company: Lam Research
+  url: https://careers.lamresearch.com/search?keywords=intern%20software
+  entry_level_url: https://careers.lamresearch.com/search?keywords=software%20engineer
+  is_faang_plus: false
+- company: KLA
+  url: https://kla.wd1.myworkdayjobs.com/Search?q=intern%20software
+  entry_level_url: https://kla.wd1.myworkdayjobs.com/Search?q=software%20engineer
+  is_faang_plus: false
+- company: Arm
+  url: https://careers.arm.com/
+  entry_level_url: https://careers.arm.com/
+  is_faang_plus: false
+- company: Akamai
+  url: https://www.akamai.com/careers
+  entry_level_url: https://jobs.akamai.com/en/sites/CX_1/jobs
+  is_faang_plus: false
+- company: Fortinet
+  url: https://www.fortinet.com/corporate/careers
+  entry_level_url: https://www.fortinet.com/corporate/careers
+  is_faang_plus: false
+- company: F5
+  url: https://www.f5.com/company/careers
+  entry_level_url: https://www.f5.com/company/careers
+  is_faang_plus: false
+- company: Juniper Networks
+  url: https://careers.juniper.net/careers/search?keywords=intern%20software
+  entry_level_url: https://careers.juniper.net/careers/search?keywords=software%20engineer
+  is_faang_plus: false
+- company: NetApp
+  url: https://careers.netapp.com/search?keywords=intern%20software
+  entry_level_url: https://careers.netapp.com/search?keywords=software%20engineer
+  is_faang_plus: false
+- company: HPE
+  url: https://careers.hpe.com/us/en/search-results?keywords=intern%20software
+  entry_level_url: https://careers.hpe.com/us/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: HP Inc.
+  url: https://jobs.hp.com/
+  entry_level_url: https://jobs.hp.com/
+  is_faang_plus: false
+- company: Lenovo
+  url: https://jobs.lenovo.com/en_US/careers/SearchJobs/?keyword=intern%20software
+  entry_level_url: https://jobs.lenovo.com/en_US/careers/SearchJobs/?keyword=software%20engineer
+  is_faang_plus: false
+- company: Nokia
+  url: https://jobs.nokia.com/
+  entry_level_url: https://jobs.nokia.com/
+  is_faang_plus: false
+- company: Ericsson
+  url: https://jobs.ericsson.com/
+  entry_level_url: https://jobs.ericsson.com/
+  is_faang_plus: false
+- company: Goldman Sachs
+  url: https://www.goldmansachs.com/careers/
+  entry_level_url: https://www.goldmansachs.com/careers/
+  is_faang_plus: true
+- company: Charles Schwab
+  url: https://www.schwabjobs.com/search/?q=intern+software
+  entry_level_url: https://www.schwabjobs.com/search/?q=software+engineer
+  is_faang_plus: false
+- company: Ameris Bancorp
+  url: https://www.amerisbank.com/Personal
+  entry_level_url: https://www.amerisbank.com/Personal
+  is_faang_plus: false
+- company: FIS
+  url: https://careers.fisglobal.com/us/en/search-results?keywords=intern%20software
+  entry_level_url: https://careers.fisglobal.com/us/en/search-results?keywords=software%20engineer
+  is_faang_plus: false
+- company: Worldpay
+  url: https://jobs.worldpay.com/jobs
+  entry_level_url: https://jobs.worldpay.com/jobs?keywords=software
+  is_faang_plus: false
+- company: Jack Henry
+  url: https://careers.jackhenry.com/
+  entry_level_url: https://careers.jackhenry.com/
+  is_faang_plus: false
+- company: ACI Worldwide
+  url: https://www.aciworldwide.com/careers
+  entry_level_url: https://www.aciworldwide.com/careers
+  is_faang_plus: false
+- company: Qualtrics
+  url: https://www.qualtrics.com/careers/
+  entry_level_url: https://www.qualtrics.com/careers/
+  is_faang_plus: false
+- company: ServiceTitan
+  url: https://www.servicetitan.com/careers
+  entry_level_url: https://www.servicetitan.com/careers
+  is_faang_plus: false
+- company: Procore
+  url: https://careers.procore.com/
+  entry_level_url: https://careers.procore.com/
+  is_faang_plus: false
+- company: Trimble
+  url: https://careers.trimble.com/
+  entry_level_url: https://trimble.wd1.myworkdayjobs.com/en-US/TrimbleCareers
+  is_faang_plus: false
+- company: PTC
+  url: https://www.ptc.com/en/about/careers
+  entry_level_url: https://www.ptc.com/en/about/careers
+  is_faang_plus: false
+- company: UiPath
+  url: https://www.uipath.com/company/careers
+  entry_level_url: https://www.uipath.com/company/careers
+  is_faang_plus: false
+- company: Appian
+  url: https://appian.com/careers.html
+  entry_level_url: https://appian.com/careers.html
+  is_faang_plus: false
+- company: Genesys
+  url: https://www.genesys.com/careers
+  entry_level_url: https://www.genesys.com/careers
+  is_faang_plus: false
+- company: NICE
+  url: https://www.nice.com/careers
+  entry_level_url: https://www.nice.com/careers
+  is_faang_plus: false
+- company: Five9
+  url: https://www.five9.com/about/careers
+  entry_level_url: https://www.five9.com/about/careers
+  is_faang_plus: false
+- company: RingCentral
+  url: https://www.ringcentral.com/company/careers.html
+  entry_level_url: https://www.ringcentral.com/company/careers.html
+  is_faang_plus: false
+- company: DocuSign
+  url: https://careers.docusign.com/
+  entry_level_url: https://careers.docusign.com/
+  is_faang_plus: true
+- company: CoreWeave
+  url: https://www.coreweave.com/careers
+  entry_level_url: https://www.coreweave.com/careers
+  is_faang_plus: false
+- company: Pure Storage
+  url: https://www.purestorage.com/company/careers.html
+  entry_level_url: https://www.purestorage.com/company/careers.html
+  is_faang_plus: false
+- company: Nutanix
+  url: https://careers.nutanix.com/en/jobs/
+  entry_level_url: https://careers.nutanix.com/en/jobs/?search=software+engineer
+  is_faang_plus: false
+- company: DigitalOcean
+  url: https://www.digitalocean.com/careers
+  entry_level_url: https://www.digitalocean.com/careers
+  is_faang_plus: false
+- company: GoDaddy
+  url: https://careers.godaddy.com/
+  entry_level_url: https://careers.godaddy.com/
+  is_faang_plus: false
+- company: Ford Motor Company
+  url: https://www.careers.ford.com/
+  entry_level_url: https://www.careers.ford.com/en/search-jobs
+  is_faang_plus: false
+- company: Capgemini
+  url: https://www.capgemini.com/careers/
+  entry_level_url: https://www.capgemini.com/careers/
+  is_faang_plus: false
+- company: HCLTech
+  url: https://www.hcltech.com/careers
+  entry_level_url: https://www.hcltech.com/careers
+  is_faang_plus: false
+- company: EPAM Systems
+  url: https://www.epam.com/careers/job-listings.html
+  entry_level_url: https://www.epam.com/careers/job-listings.html
+  is_faang_plus: false
+- company: Globant
+  url: https://www.globant.com/careers
+  entry_level_url: https://www.globant.com/careers
+  is_faang_plus: false
+- company: ZS
+  url: https://www.zs.com/careers
+  entry_level_url: https://www.zs.com/careers
+  is_faang_plus: false
+- company: Gartner
+  url: https://jobs.gartner.com/
+  entry_level_url: https://jobs.gartner.com/
+  is_faang_plus: false
+- company: Katalon
+  url: https://careers.katalon.com/
+  entry_level_url: https://careers.katalon.com/
+  is_faang_plus: false
+- company: Aptos
+  url: https://www.aptos.com/careers
+  entry_level_url: https://www.aptos.com/careers
+  is_faang_plus: false
+- company: KMS Technology
+  url: https://kms-technology.com/careers/
+  entry_level_url: https://kms-technology.com/careers/
+  is_faang_plus: false
+- company: Crunchtime
+  url: https://www.crunchtime.com/careers/
+  entry_level_url: https://www.crunchtime.com/careers/
+  is_faang_plus: false
+- company: LeaseQuery
+  url: https://leasequery.com/careers/
+  entry_level_url: https://leasequery.com/careers/
+  is_faang_plus: false
+- company: Acoustic
+  url: https://careers.acoustic.com/
+  entry_level_url: https://careers.acoustic.com/
+  is_faang_plus: false
+- company: Terminus
+  url: https://terminus.com/careers/
+  entry_level_url: https://terminus.com/careers/
+  is_faang_plus: false
+- company: Sparq
+  url: https://www.teamsparq.com/careers
+  entry_level_url: https://www.teamsparq.com/careers
+  is_faang_plus: false
+- company: Porsche Cars North America
+  url: https://jobs.porsche.com/
+  entry_level_url: https://jobs.porsche.com/
+  is_faang_plus: false
+- company: "Mercedes-Benz R&D North America"
+  url: https://jobs.mercedes-benz.com/
+  entry_level_url: https://jobs.mercedes-benz.com/
+  is_faang_plus: false
+- company: Georgia Power
+  url: https://southerncompany.jobs/
+  entry_level_url: https://southerncompany.jobs/
+  is_faang_plus: false
+- company: Newmark
+  url: https://www.nmrk.com/about/careers
+  entry_level_url: https://www.nmrk.com/about/careers
+  is_faang_plus: false
+- company: Primerica
+  url: https://primerica.wd1.myworkdayjobs.com/en-US/PRI
+  entry_level_url: https://primerica.wd1.myworkdayjobs.com/en-US/PRI?q=software
+  is_faang_plus: false
+- company: Vestis
+  url: https://www.vestis.com/careers/
+  entry_level_url: https://www.vestis.com/careers/
+  is_faang_plus: false
+- company: Acuity Brands
+  url: https://www.acuitybrands.com/careers
+  entry_level_url: https://www.acuitybrands.com/careers
+  is_faang_plus: false
+- company: PulteGroup
+  url: https://www.pultegroupinc.com/careers
+  entry_level_url: https://www.pultegroupinc.com/careers
+  is_faang_plus: false
+- company: Newell Brands
+  url: https://careers.newellbrands.com/
+  entry_level_url: https://careers.newellbrands.com/
+  is_faang_plus: false
+- company: WestRock
+  url: https://www.westrock.com/careers
+  entry_level_url: https://www.westrock.com/careers
+  is_faang_plus: false
+- company: Novelis
+  url: https://www.novelis.com/careers/
+  entry_level_url: https://www.novelis.com/careers/
+  is_faang_plus: false
+- company: "Floor & Decor"
+  url: https://careers.flooranddecor.com/
+  entry_level_url: https://careers.flooranddecor.com/
+  is_faang_plus: false
+- company: "Carter's"
+  url: https://careers.carters.com/
+  entry_level_url: https://careers.carters.com/
+  is_faang_plus: false
+- company: Ameris Bank
+  url: https://www.amerisbank.com/Personal
+  entry_level_url: https://www.amerisbank.com/Personal
+  is_faang_plus: false
+- company: OneDigital
+  url: https://www.onedigital.com/careers/
+  entry_level_url: https://www.onedigital.com/careers/
+  is_faang_plus: false
+- company: Aderant
+  url: https://www.aderant.com/company/careers/
+  entry_level_url: https://www.aderant.com/company/careers/
+  is_faang_plus: false
+- company: CarNow
+  url: https://www.carnow.com/careers/
+  entry_level_url: https://www.carnow.com/careers/
+  is_faang_plus: false
+- company: Bayer
+  url: https://jobs.bayer.com/
+  entry_level_url: https://jobs.bayer.com/
+  is_faang_plus: false
+- company: GXO Logistics
+  url: https://jobs.gxo.com/
+  entry_level_url: https://jobs.gxo.com/
+  is_faang_plus: false
+- company: Mondelez International
+  url: https://careers.mondelezinternational.com/
+  entry_level_url: https://careers.mondelezinternational.com/
+  is_faang_plus: false
+- company: The Trade Desk
+  url: https://careers.thetradedesk.com/
+  entry_level_url: https://careers.thetradedesk.com/
+  is_faang_plus: false
+- company: AppLovin
+  url: https://www.applovin.com/careers/
+  entry_level_url: https://www.applovin.com/careers/
+  is_faang_plus: false
+- company: Ciena
+  url: https://ciena.wd5.myworkdayjobs.com/en-US/Careers
+  entry_level_url: https://ciena.wd5.myworkdayjobs.com/en-US/Careers?q=software
+  is_faang_plus: false
+- company: TransUnion
+  url: https://transunion.wd5.myworkdayjobs.com/TransUnion
+  entry_level_url: https://transunion.wd5.myworkdayjobs.com/TransUnion?q=software
+  is_faang_plus: false
+- company: RELX
+  url: https://www.relx.com/careers
+  entry_level_url: https://www.relx.com/careers
+  is_faang_plus: false
+- company: Verisk
+  url: https://www.verisk.com/careers/
+  entry_level_url: https://www.verisk.com/careers/
+  is_faang_plus: false
+- company: Aon
+  url: https://www.aon.com/careers/
+  entry_level_url: https://www.aon.com/careers/
+  is_faang_plus: false
+- company: Marsh McLennan
+  url: https://careers.marshmclennan.com/
+  entry_level_url: https://careers.marshmclennan.com/
+  is_faang_plus: false
+- company: AIG
+  url: https://aig.wd1.myworkdayjobs.com/aig
+  entry_level_url: https://aig.wd1.myworkdayjobs.com/early_careers
+  is_faang_plus: false
+- company: Travelers
+  url: https://careers.travelers.com/
+  entry_level_url: https://careers.travelers.com/
+  is_faang_plus: false
+- company: Allstate
+  url: https://www.allstate.com/careers
+  entry_level_url: https://www.allstate.com/careers
+  is_faang_plus: false
+- company: Northern Trust
+  url: https://www.northerntrust.com/united-states/about-us/careers
+  entry_level_url: https://www.northerntrust.com/united-states/about-us/careers
+  is_faang_plus: false
+- company: PNC Financial Services
+  url: https://careers.pnc.com/
+  entry_level_url: https://careers.pnc.com/
+  is_faang_plus: false
+- company: U.S. Bancorp
+  url: https://careers.usbank.com/
+  entry_level_url: https://careers.usbank.com/
+  is_faang_plus: false
+- company: Fifth Third Bancorp
+  url: https://fifththird.wd5.myworkdayjobs.com/53careers
+  entry_level_url: https://fifththird.wd5.myworkdayjobs.com/53careers?q=software
+  is_faang_plus: false
+- company: Citizens Financial Group
+  url: https://jobs.citizensbank.com/
+  entry_level_url: https://jobs.citizensbank.com/
+  is_faang_plus: false
+- company: Cboe Global Markets
+  url: https://www.cboe.com/about/careers/
+  entry_level_url: https://www.cboe.com/about/careers/
+  is_faang_plus: false
+- company: CME Group
+  url: https://www.cmegroup.com/careers.html
+  entry_level_url: https://www.cmegroup.com/careers.html
+  is_faang_plus: false
+- company: BlackLine
+  url: https://careers.blackline.com/
+  entry_level_url: https://careers.blackline.com/
+  is_faang_plus: false
+- company: nCino
+  url: https://www.ncino.com/company/careers/
+  entry_level_url: https://www.ncino.com/company/careers/
+  is_faang_plus: false
+- company: Temenos
+  url: https://careers.temenos.com/
+  entry_level_url: https://careers.temenos.com/
+  is_faang_plus: false
+- company: Guidewire Software
+  url: https://www.guidewire.com/careers
+  entry_level_url: https://www.guidewire.com/careers
+  is_faang_plus: false
+- company: IQVIA
+  url: https://jobs.iqvia.com/
+  entry_level_url: https://jobs.iqvia.com/
+  is_faang_plus: false
+- company: Ansys
+  url: https://www.ansys.com/careers
+  entry_level_url: https://www.ansys.com/careers
+  is_faang_plus: false
+- company: Dassault Systèmes
+  url: https://www.3ds.com/careers
+  entry_level_url: https://www.3ds.com/careers
+  is_faang_plus: false
+- company: Hexagon
+  url: https://hexagon.com/company/careers
+  entry_level_url: https://hexagon.com/company/careers
+  is_faang_plus: false
+- company: Bentley Systems
+  url: https://www.bentley.com/careers/
+  entry_level_url: https://www.bentley.com/careers/
+  is_faang_plus: false
+- company: Dataminr
+  url: https://www.dataminr.com/careers
+  entry_level_url: https://www.dataminr.com/careers
+  is_faang_plus: false
+- company: Tanium
+  url: https://www.tanium.com/careers/
+  entry_level_url: https://www.tanium.com/careers/
+  is_faang_plus: false
+- company: Veritas Technologies
+  url: https://www.veritas.com/company/careers.html
+  entry_level_url: https://www.veritas.com/company/careers.html
+  is_faang_plus: false
+- company: Trellix
+  url: https://careers.trellix.com/
+  entry_level_url: https://careers.trellix.com/
+  is_faang_plus: false
+- company: Proofpoint
+  url: https://www.proofpoint.com/us/company/careers
+  entry_level_url: https://www.proofpoint.com/us/company/careers
+  is_faang_plus: false
+- company: Mandiant
+  url: https://www.google.com/about/careers/applications/jobs/results/?q=Mandiant
+  entry_level_url: https://www.google.com/about/careers/applications/jobs/results/?q=Mandiant%20software
+  is_faang_plus: false
+- company: CyberArk
+  url: https://careers.cyberark.com/
+  entry_level_url: https://careers.cyberark.com/
+  is_faang_plus: false
+- company: Check Point Software
+  url: https://careers.checkpoint.com/index.php
+  entry_level_url: https://careers.checkpoint.com/index.php
+  is_faang_plus: false
+- company: Varonis
+  url: https://careers.varonis.com/
+  entry_level_url: https://careers.varonis.com/
+  is_faang_plus: false
+- company: Rapid7
+  url: https://careers.rapid7.com/
+  entry_level_url: https://careers.rapid7.com/
+  is_faang_plus: false
+- company: Qualys
+  url: https://www.qualys.com/company/careers/
+  entry_level_url: https://www.qualys.com/company/careers/
+  is_faang_plus: false
+- company: Tenable
+  url: https://careers.tenable.com/
+  entry_level_url: https://careers.tenable.com/
+  is_faang_plus: false
+- company: Redis
+  url: https://redis.io/careers/
+  entry_level_url: https://redis.io/careers/
+  is_faang_plus: false
+- company: Cloudera
+  url: https://www.cloudera.com/careers.html
+  entry_level_url: https://www.cloudera.com/careers.html
+  is_faang_plus: false
+- company: Teradata
+  url: https://careers.teradata.com/
+  entry_level_url: https://careers.teradata.com/
+  is_faang_plus: false
+- company: SAS
+  url: https://www.sas.com/en_us/careers.html
+  entry_level_url: https://www.sas.com/en_us/careers.html
+  is_faang_plus: false
+- company: DataRobot
+  url: https://www.datarobot.com/careers/
+  entry_level_url: https://www.datarobot.com/careers/
+  is_faang_plus: false
+- company: Alteryx
+  url: https://www.alteryx.com/careers
+  entry_level_url: https://www.alteryx.com/careers
+  is_faang_plus: false
+- company: Domino Data Lab
+  url: https://careers.dominodatalab.com/
+  entry_level_url: https://careers.dominodatalab.com/
+  is_faang_plus: false
+- company: Automation Anywhere
+  url: https://www.automationanywhere.com/company/careers
+  entry_level_url: https://www.automationanywhere.com/company/careers
+  is_faang_plus: false
+- company: Sprinklr
+  url: https://www.sprinklr.com/careers/
+  entry_level_url: https://www.sprinklr.com/careers/
+  is_faang_plus: false
+- company: Smartsheet
+  url: https://www.smartsheet.com/careers
+  entry_level_url: https://www.smartsheet.com/careers
+  is_faang_plus: false
+- company: Wrike
+  url: https://careers.wrike.com/
+  entry_level_url: https://careers.wrike.com/
+  is_faang_plus: false
+- company: Roku
+  url: https://www.roku.com/jobs
+  entry_level_url: https://www.roku.com/jobs
+  is_faang_plus: false
+- company: Unity Software
+  url: https://careers.unity.com/
+  entry_level_url: https://careers.unity.com/
+  is_faang_plus: false
+- company: Take-Two Interactive
+  url: https://www.take2games.com/careers/
+  entry_level_url: https://www.take2games.com/careers/
+  is_faang_plus: false
+- company: Bumble
+  url: https://careers.bumble.com/
+  entry_level_url: https://careers.bumble.com/
+  is_faang_plus: false
+- company: Match Group
+  url: https://www.mtch.com/careers
+  entry_level_url: https://www.mtch.com/careers
+  is_faang_plus: false
+- company: Yelp
+  url: https://careers.yelp.com/
+  entry_level_url: https://careers.yelp.com/
+  is_faang_plus: false
+- company: Zillow
+  url: https://www.zillowgroup.com/careers/
+  entry_level_url: https://www.zillowgroup.com/careers/
+  is_faang_plus: false
+- company: Redfin
+  url: https://careers.redfin.com/
+  entry_level_url: https://careers.redfin.com/
+  is_faang_plus: false
+- company: Carvana
+  url: https://www.carvana.com/jobs
+  entry_level_url: https://www.carvana.com/jobs
+  is_faang_plus: false
+- company: Stellantis
+  url: https://careers.stellantis.com/
+  entry_level_url: https://careers.stellantis.com/
+  is_faang_plus: false
+- company: Volvo Group
+  url: https://www.volvogroup.com/en/careers.html
+  entry_level_url: https://www.volvogroup.com/en/careers.html
+  is_faang_plus: false
+- company: PACCAR
+  url: https://www.paccar.com/careers
+  entry_level_url: https://www.paccar.com/careers
+  is_faang_plus: false
+- company: Cummins
+  url: https://cummins.jobs/
+  entry_level_url: https://cummins.jobs/
+  is_faang_plus: false
+- company: Komatsu
+  url: https://www.komatsu.com/en/careers/
+  entry_level_url: https://www.komatsu.com/en/careers/
+  is_faang_plus: false
+- company: CNH Industrial
+  url: https://www.cnhindustrial.com/en-us/careers
+  entry_level_url: https://www.cnhindustrial.com/en-us/careers
+  is_faang_plus: false
+- company: Mercedes-Benz USA
+  url: https://jobs.mercedes-benz.com/
+  entry_level_url: https://jobs.mercedes-benz.com/
+  is_faang_plus: false
+- company: BMW Manufacturing
+  url: https://www.bmwgroup.jobs/us/en/locations/location-spartanburg.html
+  entry_level_url: https://www.bmwgroup.jobs/us/en/locations/location-spartanburg.html
+  is_faang_plus: false
+- company: Toyota North America
+  url: https://toyota.wd503.myworkdayjobs.com/en-US/tmna
+  entry_level_url: https://toyota.wd503.myworkdayjobs.com/en-US/tmna?q=software
+  is_faang_plus: false
+- company: Honda North America
+  url: https://careers.honda.com/
+  entry_level_url: https://careers.honda.com/
+  is_faang_plus: false
+- company: Nissan North America
+  url: https://www.nissanmotor.jobs/americas/
+  entry_level_url: https://alliance.wd3.myworkdayjobs.com/nissanjobs
+  is_faang_plus: false
+- company: Hyundai Motor America
+  url: https://www.hyundaiusa.com/us/en/careers
+  entry_level_url: https://www.hyundaiusa.com/us/en/careers
+  is_faang_plus: false
+- company: American Airlines
+  url: https://jobs.aa.com/search/
+  entry_level_url: https://jobs.aa.com/search/
+  is_faang_plus: false
+- company: Southwest Airlines
+  url: https://careers.southwestair.com/
+  entry_level_url: https://careers.southwestair.com/
+  is_faang_plus: false
+- company: United Airlines
+  url: https://careers.united.com/
+  entry_level_url: https://careers.united.com/
+  is_faang_plus: false
+- company: JetBlue
+  url: https://careers.jetblue.com/
+  entry_level_url: https://careers.jetblue.com/
+  is_faang_plus: false
+- company: LTIMindtree
+  url: https://www.ltimindtree.com/careers/
+  entry_level_url: https://www.ltimindtree.com/careers/
+  is_faang_plus: false
+- company: Forrester
+  url: https://www.forrester.com/careers/
+  entry_level_url: https://www.forrester.com/careers/
+  is_faang_plus: false
+- company: "Bain & Company"
+  url: https://www.bain.com/careers/
+  entry_level_url: https://www.bain.com/careers/
+  is_faang_plus: false
+- company: Korn Ferry
+  url: https://www.kornferry.com/careers
+  entry_level_url: https://www.kornferry.com/careers
+  is_faang_plus: false
+- company: Insperity
+  url: https://careers.insperity.com/
+  entry_level_url: https://careers.insperity.com/
+  is_faang_plus: false
+- company: Paycom
+  url: https://www.paycom.com/careers/
+  entry_level_url: https://www.paycom.com/careers/
+  is_faang_plus: false
+- company: Paylocity
+  url: https://www.paylocity.com/careers/
+  entry_level_url: https://www.paylocity.com/careers/
+  is_faang_plus: false
+- company: Dayforce
+  url: https://careers.dayforce.com/
+  entry_level_url: https://careers.dayforce.com/
+  is_faang_plus: false
+- company: UKG
+  url: https://careers.ukg.com/
+  entry_level_url: https://careers.ukg.com/
+  is_faang_plus: false
+- company: Workhuman
+  url: https://www.workhuman.com/company/careers/
+  entry_level_url: https://www.workhuman.com/company/careers/
+  is_faang_plus: false
+- company: Paycor
+  url: https://www.paycor.com/careers/
+  entry_level_url: https://www.paycor.com/careers/
+  is_faang_plus: false
+- company: TriNet
+  url: https://www.trinet.com/about-us/careers
+  entry_level_url: https://www.trinet.com/about-us/careers
+  is_faang_plus: false
+- company: Robert Half
+  url: https://careers.roberthalf.com/
+  entry_level_url: https://careers.roberthalf.com/
+  is_faang_plus: false
+- company: ManpowerGroup
+  url: https://www.manpowergroup.com/careers
+  entry_level_url: https://www.manpowergroup.com/careers
+  is_faang_plus: false
+- company: Randstad
+  url: https://www.randstadusa.com/jobs/
+  entry_level_url: https://www.randstadusa.com/jobs/
+  is_faang_plus: false
+- company: TEKsystems
+  url: https://careers.teksystems.com/
+  entry_level_url: https://careers.teksystems.com/
+  is_faang_plus: false
+- company: Insight Global
+  url: https://careers.insightglobal.com/
+  entry_level_url: https://careers.insightglobal.com/
+  is_faang_plus: false
+- company: T5 Data Centers
+  url: https://t5datacenters.com/careers/
+  entry_level_url: https://t5datacenters.com/careers/
+  is_faang_plus: false
+- company: QTS Data Centers
+  url: https://careers.qtsdatacenters.com/
+  entry_level_url: https://careers.qtsdatacenters.com/
+  is_faang_plus: false
+- company: Equinix
+  url: https://careers.equinix.com/
+  entry_level_url: https://careers.equinix.com/
+  is_faang_plus: false
+- company: Digital Realty
+  url: https://hdep.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs
+  entry_level_url: https://hdep.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX/jobs?keyword=software
+  is_faang_plus: false
+- company: Crown Castle
+  url: https://www.crowncastle.com/careers
+  entry_level_url: https://www.crowncastle.com/careers
+  is_faang_plus: false
+- company: American Tower
+  url: https://careers.americantower.com/
+  entry_level_url: https://careers.americantower.com/
+  is_faang_plus: false
+- company: Iron Mountain
+  url: https://jobs.ironmountain.com/
+  entry_level_url: https://jobs.ironmountain.com/
+  is_faang_plus: false
+- company: Weyerhaeuser
+  url: https://www.weyerhaeuser.com/careers/
+  entry_level_url: https://www.weyerhaeuser.com/careers/
+  is_faang_plus: false
+- company: Kyriba
+  url: https://www.kyriba.com/company/careers/
+  entry_level_url: https://www.kyriba.com/company/careers/
+  is_faang_plus: false
+- company: OneStream
+  url: https://www.onestream.com/careers/
+  entry_level_url: https://www.onestream.com/careers/
+  is_faang_plus: false
+- company: Planful
+  url: https://planful.com/jobs/
+  entry_level_url: https://job-boards.greenhouse.io/hostanalytics
+  is_faang_plus: false
+- company: Splunk
+  url: https://www.splunk.com/en_us/careers.html
+  entry_level_url: https://www.splunk.com/en_us/careers.html
+  is_faang_plus: false
+- company: Nintendo
+  url: https://careers.nintendo.com/
+  entry_level_url: https://careers.nintendo.com/
+  is_faang_plus: false
+- company: Craneware
+  url: https://careers.craneware.com/
+  entry_level_url: https://careers.craneware.com/
+  is_faang_plus: false
+- company: Medallia
+  url: https://www.medallia.com/careers/
+  entry_level_url: https://www.medallia.com/careers/
+  is_faang_plus: false
+- company: Couchbase
+  url: https://www.couchbase.com/careers/
+  entry_level_url: https://www.couchbase.com/careers/
+  is_faang_plus: false
+- company: Dynatrace
+  url: https://careers.dynatrace.com/
+  entry_level_url: https://careers.dynatrace.com/
+  is_faang_plus: false
+- company: Braze
+  url: https://www.braze.com/company/careers
+  entry_level_url: https://www.braze.com/company/careers
+  is_faang_plus: false
+- company: Valve
+  url: https://www.valvesoftware.com/en/jobs
+  entry_level_url: https://www.valvesoftware.com/en/jobs
+  is_faang_plus: false
+- company: Ubisoft
+  url: https://www.ubisoft.com/en-us/company/careers
+  entry_level_url: https://www.ubisoft.com/en-us/company/careers
+  is_faang_plus: false
+- company: X Corp
+  url: https://careers.x.com/
+  entry_level_url: https://careers.x.com/
+  is_faang_plus: false
+- company: LinkedIn
+  url: https://careers.linkedin.com/
+  entry_level_url: https://careers.linkedin.com/
+  is_faang_plus: false
+- company: Grubhub
+  url: https://careers.grubhub.com/
+  entry_level_url: https://careers.grubhub.com/
+  is_faang_plus: false
+- company: AutoTrader
+  url: https://www.autotrader.com/careers
+  entry_level_url: https://www.autotrader.com/careers
+  is_faang_plus: false
+- company: TrueCar
+  url: https://www.truecar.com/about/careers/
+  entry_level_url: https://www.truecar.com/about/careers/
+  is_faang_plus: false
+- company: Manheim
+  url: https://jobs.coxautoinc.com/
+  entry_level_url: https://jobs.coxautoinc.com/
+  is_faang_plus: false
+- company: Kelley Blue Book
+  url: https://jobs.coxautoinc.com/
+  entry_level_url: https://jobs.coxautoinc.com/
+  is_faang_plus: false
+- company: Volkswagen Group of America
+  url: https://www.vw.com/en.html
+  entry_level_url: https://www.vw.com/en.html
+  is_faang_plus: false
+- company: Audi of America
+  url: https://www.audiusa.com/us/web/en/company.html
+  entry_level_url: https://www.audiusa.com/us/web/en/company.html
+  is_faang_plus: false
+- company: Kia America
+  url: https://careers.kiaamerica.com/
+  entry_level_url: https://careers.kiaamerica.com/
+  is_faang_plus: false
+- company: Volvo Cars USA
+  url: https://www.volvocars.com/intl/v/joined-the-team
+  entry_level_url: https://jobs.volvocars.com/
+  is_faang_plus: false
+- company: Evonik
+  url: https://careers.evonik.com/
+  entry_level_url: https://careers.evonik.com/
+  is_faang_plus: false
+- company: Air Products
+  url: https://airproducts.wd5.myworkdayjobs.com/AP0001
+  entry_level_url: https://airproducts.wd5.myworkdayjobs.com/AP0001?q=software
+  is_faang_plus: false
+- company: Linde
+  url: https://www.lindecareers.com/en/search-jobs
+  entry_level_url: https://www.lindecareers.com/en/search-jobs
+  is_faang_plus: false
+- company: Saint-Gobain
+  url: https://www.saint-gobain-northamerica.com/careers/
+  entry_level_url: https://www.saint-gobain-northamerica.com/careers/
+  is_faang_plus: false
+- company: Hitachi
+  url: https://careers.hitachi.com/
+  entry_level_url: https://careers.hitachi.com/
+  is_faang_plus: false
+- company: Mitsubishi Electric
+  url: https://www.mitsubishielectric.com/en/careers/
+  entry_level_url: https://www.mitsubishielectric.com/en/careers/
+  is_faang_plus: false
+- company: Mitsubishi Heavy Industries
+  url: https://mhicareers.com/
+  entry_level_url: https://mhicareers.com/
+  is_faang_plus: false
+- company: Daikin
+  url: https://www.daikin.com/careers
+  entry_level_url: https://www.daikin.com/careers
+  is_faang_plus: false
+- company: Vertiv
+  url: https://www.vertiv.com/en-us/about/careers/
+  entry_level_url: https://www.vertiv.com/en-us/about/careers/
+  is_faang_plus: false
+- company: Corning
+  url: https://corningjobs.corning.com/
+  entry_level_url: https://corningjobs.corning.com/
+  is_faang_plus: false
+- company: PPG Industries
+  url: https://careers.ppg.com/
+  entry_level_url: https://careers.ppg.com/
+  is_faang_plus: false
+- company: Sherwin-Williams
+  url: https://careers.sherwin-williams.com/
+  entry_level_url: https://careers.sherwin-williams.com/
+  is_faang_plus: false
+- company: International Paper
+  url: https://www.internationalpaper.com/careers
+  entry_level_url: https://www.internationalpaper.com/careers
+  is_faang_plus: false
+- company: Atlanta Gas Light
+  url: https://southerncompany.jobs/
+  entry_level_url: https://southerncompany.jobs/
+  is_faang_plus: false
+- company: Penske Logistics
+  url: https://www.gopenske.com/careers
+  entry_level_url: https://www.gopenske.com/careers
+  is_faang_plus: false
+- company: Ryder System
+  url: https://ryder.com/careers
+  entry_level_url: https://ryder.com/careers
+  is_faang_plus: false
+- company: XPO
+  url: https://jobs.xpo.com/
+  entry_level_url: https://jobs.xpo.com/
+  is_faang_plus: false
+- company: J.B. Hunt Transport Services
+  url: https://www.jbhunt.com/careers
+  entry_level_url: https://www.jbhunt.com/careers
+  is_faang_plus: false
+- company: C.H. Robinson
+  url: https://www.chrobinson.com/en-us/about-us/careers/
+  entry_level_url: https://www.chrobinson.com/en-us/about-us/careers/
+  is_faang_plus: false
+- company: Expeditors International
+  url: https://www.expeditors.com/careers
+  entry_level_url: https://www.expeditors.com/careers
+  is_faang_plus: false
+- company: Kuehne+Nagel
+  url: https://jobs.kuehne-nagel.com/
+  entry_level_url: https://jobs.kuehne-nagel.com/
+  is_faang_plus: false
+- company: DHL
+  url: https://careers.dhl.com/
+  entry_level_url: https://careers.dhl.com/
+  is_faang_plus: false
+- company: Maersk
+  url: https://www.maersk.com/careers
+  entry_level_url: https://www.maersk.com/careers
+  is_faang_plus: false
+- company: Schneider National
+  url: https://schneiderjobs.com/
+  entry_level_url: https://schneiderjobs.com/
+  is_faang_plus: false
+- company: Old Dominion Freight Line
+  url: https://www.odfl.com/us/en/careers.html
+  entry_level_url: https://www.odfl.com/us/en/careers.html
+  is_faang_plus: false
+- company: Saia
+  url: https://www.saia.com/careers
+  entry_level_url: https://www.saia.com/careers
+  is_faang_plus: false
+- company: Werner Enterprises
+  url: https://careers.wernerenterprises.com/
+  entry_level_url: https://careers.wernerenterprises.com/
+  is_faang_plus: false
+- company: Knight-Swift Transportation
+  url: https://www.knighttrans.com/careers/
+  entry_level_url: https://www.knighttrans.com/careers/
+  is_faang_plus: false
+- company: RXO
+  url: https://jobs.rxo.com/
+  entry_level_url: https://jobs.rxo.com/
+  is_faang_plus: false
+- company: ArcBest
+  url: https://arcb.com/careers
+  entry_level_url: https://arcb.com/careers
+  is_faang_plus: false
+- company: Walgreens Boots Alliance
+  url: https://jobs.walgreens.com/
+  entry_level_url: https://jobs.walgreens.com/
+  is_faang_plus: false
+- company: Walgreens
+  url: https://jobs.walgreens.com/
+  entry_level_url: https://jobs.walgreens.com/
+  is_faang_plus: false
+- company: Publix
+  url: https://corporate.publix.com/careers
+  entry_level_url: https://corporate.publix.com/careers
+  is_faang_plus: false
+- company: Ahold Delhaize USA
+  url: https://careers.aholddelhaize.com/
+  entry_level_url: https://careers.aholddelhaize.com/
+  is_faang_plus: false
+- company: Dollar General
+  url: https://careers.dollargeneral.com/
+  entry_level_url: https://careers.dollargeneral.com/
+  is_faang_plus: false
+- company: Dollar Tree
+  url: https://careers.dollartree.com/
+  entry_level_url: https://careers.dollartree.com/
+  is_faang_plus: false
+- company: Tractor Supply
+  url: https://corporate.tractorsupply.com/careers/
+  entry_level_url: https://corporate.tractorsupply.com/careers/
+  is_faang_plus: false
+- company: AutoZone
+  url: https://careers.autozone.com/
+  entry_level_url: https://careers.autozone.com/
+  is_faang_plus: false
+- company: "O'Reilly Automotive"
+  url: https://corporate.oreillyauto.com/careers/
+  entry_level_url: https://corporate.oreillyauto.com/careers/
+  is_faang_plus: false
+- company: Advance Auto Parts
+  url: https://jobs.advanceautoparts.com/us/en
+  entry_level_url: https://jobs.advanceautoparts.com/us/en
+  is_faang_plus: false
+- company: The Container Store
+  url: https://www.containerstore.com/careers/
+  entry_level_url: https://www.containerstore.com/careers/
+  is_faang_plus: false
+- company: Williams-Sonoma
+  url: https://www.williams-sonomainc.com/careers
+  entry_level_url: https://www.williams-sonomainc.com/careers
+  is_faang_plus: false
+- company: RH
+  url: https://rh.com/us/en/
+  entry_level_url: https://rh.com/us/en/
+  is_faang_plus: false
+- company: Nordstrom
+  url: https://careers.nordstrom.com/
+  entry_level_url: https://careers.nordstrom.com/
+  is_faang_plus: false
+- company: "Macy's"
+  url: https://www.macysjobs.com/
+  entry_level_url: https://www.macysjobs.com/
+  is_faang_plus: false
+- company: Tapestry
+  url: https://careers.tapestry.com/
+  entry_level_url: https://careers.tapestry.com/
+  is_faang_plus: false
+- company: Adidas
+  url: https://careers.adidas-group.com/jobs
+  entry_level_url: https://careers.adidas-group.com/jobs
+  is_faang_plus: false
+- company: Puma
+  url: https://about.puma.com/en/careers
+  entry_level_url: https://about.puma.com/en/careers
+  is_faang_plus: false
+- company: Levi Strauss
+  url: https://www.levistrauss.com/work-with-us/
+  entry_level_url: https://www.levistrauss.com/work-with-us/
+  is_faang_plus: false
+- company: VF Corporation
+  url: https://www.vfc.com/careers
+  entry_level_url: https://www.vfc.com/careers
+  is_faang_plus: false
+- company: Under Armour
+  url: https://careers.underarmour.com/
+  entry_level_url: https://careers.underarmour.com/
+  is_faang_plus: false
+- company: Lululemon
+  url: https://careers.lululemon.com/en_US/careers
+  entry_level_url: https://careers.lululemon.com/en_US/careers
+  is_faang_plus: false
+- company: Keurig Dr Pepper
+  url: https://careers.keurigdrpepper.com/
+  entry_level_url: https://careers.keurigdrpepper.com/
+  is_faang_plus: false
+- company: Kraft Heinz
+  url: https://careers.kraftheinz.com/
+  entry_level_url: https://careers.kraftheinz.com/
+  is_faang_plus: false
+- company: General Mills
+  url: https://careers.generalmills.com/
+  entry_level_url: https://careers.generalmills.com/
+  is_faang_plus: false
+- company: Kellanova
+  url: https://jobs.kellanova.com/
+  entry_level_url: https://jobs.kellanova.com/
+  is_faang_plus: false
+- company: Mars
+  url: https://careers.mars.com/
+  entry_level_url: https://careers.mars.com/
+  is_faang_plus: false
+- company: "Yum! Brands"
+  url: https://www.yum.com/wps/portal/yumbrands/Yumbrands/careers/
+  entry_level_url: https://www.yum.com/wps/portal/yumbrands/Yumbrands/careers/
+  is_faang_plus: false
 github_monitors:
 - repo: SimplifyJobs/Summer2027-Internships
   branch: dev
@@ -1897,10 +3082,15 @@ filters:
   - brand marketing
   - influencer marketing
   - events marketing
+  - marketing intern
   - executive assistant
   - revenue accountant
   - people team
   - hr operations
+  - hr intern
+  - human resources
+  - finance intern
+  - financial analyst
   - real estate
   - insurance agent
   - vice president
@@ -1908,6 +3098,8 @@ filters:
   - internal audit
   - hardware engineer
   - electrical engineer
+  - mechanical engineer
+  - manufacturing engineer
   - robotics
   - firmware
   - fpga
@@ -1916,15 +3108,23 @@ filters:
   - embedded systems
   - cybersecurity
   - information security
-  - security engineer
   - network engineer
   - soc analyst
+  - security operations
   - help desk
+  - desktop support
+  - service desk
   - it support
   - it intern
+  - information technology intern
+  - it technician
+  - it specialist
+  - it analyst
+  - sysadmin
+  - systems administrator
+  - network administrator
   - data analyst
   - business intelligence
-  - data engineer
   - analytics intern
   - quant
   - quantitative
@@ -1932,6 +3132,10 @@ filters:
     swe:
     - software engineer
     - software developer
+    - software engineering
+    - software intern
+    - swe
+    - sde
     - backend
     - frontend
     - full stack
@@ -1948,9 +3152,17 @@ filters:
     - cloud engineer
     - cloud computing
     - systems engineer
-    - technology intern
-    - technology operations
     - solutions engineer
+    - sdet
+    - qa automation
+    - test automation
+    - automation engineer
+    - quality assurance engineer
+    - test engineer
+    - application security
+    - product security
+    - forward deployed
+    - implementation engineer
     product_engineer:
     - product engineer
     - product engineering
@@ -1959,10 +3171,22 @@ filters:
     - product management
     - associate product manager
     - apm
+    - pm intern
+    - product intern
+    - project manager
+    - project management
+    - technical project manager
+    - program manager
+    - technical program manager
+    - tpm
+    - associate project manager
     ml_ai:
     - machine learning
     - ml engineer
+    - ml intern
+    - ml internship
     - ai engineer
+    - ai intern
     - ai/ml
     - deep learning
     - nlp
@@ -1972,7 +3196,11 @@ filters:
     - data scientist
     - research engineer
     - research scientist
-    data_science: []
+    data_science:
+    - data engineer
+    - analytics engineer
+    - data engineering
+    - data science
     hardware: []
   exclude_companies:
   - Revature
@@ -1981,7 +3209,7 @@ filters:
   - TCS
   - Cognizant
 entry_level_filters:
-  max_posting_age_days: 14
+  max_posting_age_days: 45
   keywords_include:
   - new grad
   - new graduate
@@ -1991,21 +3219,46 @@ entry_level_filters:
   - junior
   - early career
   - university grad
+  - class of 2027
   - 0-2 years
   - 0-1 years
+  - associate software engineer
+  - rotational
   - software engineer
   - software developer
+  - software engineering
   - swe
   - backend
   - frontend
   - full stack
   - fullstack
+  - platform engineer
+  - infrastructure engineer
   - cloud engineer
+  - devops
+  - sre
+  - site reliability
+  - systems engineer
+  - solutions engineer
+  - mobile engineer
+  - ios engineer
+  - android engineer
+  - sdet
+  - qa automation
+  - test automation
+  - automation engineer
+  - quality assurance engineer
+  - test engineer
+  - application security
+  - product security
+  - forward deployed
+  - implementation engineer
   - ai engineer
   - machine learning engineer
   - ml engineer
-  - devops
-  - sre
+  - data engineer
+  - analytics engineer
+  - data engineering
   - engineer i
   - engineer ii
   - swe i
@@ -2015,6 +3268,10 @@ entry_level_filters:
   - product engineer
   - product manager
   - associate product manager
+  - project manager
+  - program manager
+  - technical program manager
+  - tpm
   keywords_exclude:
   - senior
   - staff
@@ -2033,20 +3290,35 @@ entry_level_filters:
   - l6
   - hardware engineer
   - electrical engineer
+  - mechanical engineer
+  - manufacturing engineer
   - robotics
   - firmware
   - fpga
   - asic
   - cybersecurity
   - information security
-  - security engineer
   - network engineer
   - soc analyst
+  - security operations
   - help desk
+  - desktop support
+  - service desk
   - it support
+  - it technician
+  - it specialist
+  - it analyst
+  - sysadmin
+  - systems administrator
+  - network administrator
+  - finance intern
+  - financial analyst
+  - marketing intern
+  - human resources
+  - hr intern
+  - hr operations
   - data analyst
   - business intelligence
-  - data engineer
   - quant
   - quantitative
 ai:
@@ -2054,13 +3326,17 @@ ai:
   max_tokens: 1024
   enrichment_prompt: "Analyze this job listing and extract structured metadata.\n\
     Return JSON only, no markdown, no explanation.\n\nCategory rules:\n- swe: software\
-    \ engineering (backend, frontend, fullstack, cloud, devops, mobile, etc.)\n- product_engineer:\
+    \ engineering (backend, frontend, fullstack, cloud, devops, platform, SRE, mobile,\
+    \ solutions, SDET/QA automation, application/product security)\n- product_engineer:\
     \ product engineer / product engineering roles\n- pm: product manager / product\
-    \ management / APM\n- ml_ai: ML engineer, AI engineer, LLM, deep learning, NLP,\
+    \ management / APM / project manager / technical project manager / program manager\
+    \ / TPM\n- ml_ai: ML engineer, AI engineer, LLM, deep learning, NLP,\
     \ CV, research engineer;\n  also \"data scientist\" ONLY when the role is ML/AI\
-    \ modeling (not BI/analytics)\n- other: anything else that is still a valid tech\
-    \ internship\nReject (set is_internship false) for: hardware, electrical, robotics,\
-    \ cybersecurity, IT support,\ndata analyst / BI / analytics-only, quant trading.\n\
+    \ modeling (not BI/analytics)\n- data_science: data engineer / analytics engineer\
+    \ / data engineering\n- other: anything else that is still a valid tech\
+    \ internship\nReject (set is_internship false) for: hardware, electrical, mechanical,\
+    \ manufacturing, robotics, cybersecurity, IT support / help desk / SOC,\nfinance,\
+    \ marketing, HR, data analyst / BI / analytics-only, quant trading.\n\
     \nIf a job description is provided, use it to determine:\n- remote_friendly: true\
     \ if the description mentions remote work, hybrid, or work-from-home options\n\
     - open_to_international: true if the description does NOT require US citizenship/permanent\
@@ -2069,7 +3345,7 @@ ai:
     - tech_stack: extract specific technologies mentioned in the description\n\n{\n\
     \  \"is_internship\": true/false,\n  \"season\": \"spring_2027|summer_2027|none\"\
     ,\n  \"start_date\": \"YYYY-MM-DD or YYYY-MM or null\",\n  \"end_date\": \"YYYY-MM-DD\
-    \ or YYYY-MM or null\",\n  \"category\": \"swe|ml_ai|pm|product_engineer|other\"\
+    \ or YYYY-MM or null\",\n  \"category\": \"swe|ml_ai|pm|product_engineer|data_science|other\"\
     ,\n  \"locations\": [\"city, state abbreviation\"],\n  \"is_georgia\": true/false,\n\
     \  \"sponsorship\": \"sponsors|no_sponsorship|us_citizenship|unknown\",\n  \"\
     requires_advanced_degree\": true/false,\n  \"graduate_friendly\": true/false,\n\
@@ -2079,11 +3355,13 @@ ai:
   entry_level_enrichment_prompt: "Analyze this job listing and determine if it is\
     \ an entry-level/new-grad full-time tech position.\nThis is NOT an internship\
     \ — we are looking for full-time roles suitable for new grads\nor early-career\
-    \ software / product / AI engineers (SWE / SWE I / SWE II / Engineer I-II,\nProduct\
-    \ Engineer, Product Manager, AI/ML, roughly 0-2 years).\nReject mid-level, senior,\
-    \ staff, or roles requiring more than 2 years of experience.\nReject hardware,\
-    \ electrical, robotics, cybersecurity, IT support, data analyst/BI, quant.\nReturn\
-    \ JSON only, no markdown, no explanation.\n\nIf a job description is provided,\
+    \ software / product / AI / data engineers (SWE / SWE I / SWE II / Engineer I-II,\n\
+    Product Engineer, Product Manager, Project/Program Manager / TPM, AI/ML, data\
+    \ engineer, SDET/QA automation, solutions, application security — roughly 0-2 years).\n\
+    Reject mid-level, senior, staff, or roles requiring more than 2 years of experience.\n\
+    Reject hardware, electrical, mechanical, manufacturing, robotics, cybersecurity\
+    \ / SOC / IT support / help desk, finance, marketing, HR, data analyst/BI, quant.\n\
+    Return JSON only, no markdown, no explanation.\n\nIf a job description is provided,\
     \ use it to determine:\n- remote_friendly: true if the description mentions remote\
     \ work, hybrid, or work-from-home options\n- open_to_international: true if the\
     \ description does NOT require US citizenship/permanent residency,\n  or explicitly\
@@ -2093,10 +3371,10 @@ ai:
     \ grad programs), swe1 (Engineer I / SWE I),\n  swe2 (Engineer II / SWE II / 1-2\
     \ YOE), mid (3+ YOE or mid-level), senior (Senior/Staff/Lead)\n- max_years_required:\
     \ maximum years of experience required (number), or null if unspecified\n- category:\
-    \ swe|ml_ai|pm|product_engineer|other\n  (data scientist only as ml_ai when ML/AI\
-    \ modeling; pure analytics → is_entry_level false)\n\n{\n  \"is_entry_level\"\
+    \ swe|ml_ai|pm|product_engineer|data_science|other\n  (data scientist only as ml_ai when ML/AI\
+    \ modeling; pure analytics → is_entry_level false; data engineer → data_science)\n\n{\n  \"is_entry_level\"\
     : true/false,\n  \"is_internship\": false,\n  \"seniority\": \"new_grad|swe1|swe2|mid|senior\"\
-    ,\n  \"max_years_required\": null,\n  \"category\": \"swe|ml_ai|pm|product_engineer|other\"\
+    ,\n  \"max_years_required\": null,\n  \"category\": \"swe|ml_ai|pm|product_engineer|data_science|other\"\
     ,\n  \"locations\": [\"city, state abbreviation\"],\n  \"is_georgia\": true/false,\n\
     \  \"sponsorship\": \"sponsors|no_sponsorship|us_citizenship|unknown\",\n  \"\
     requires_advanced_degree\": true/false,\n  \"remote_friendly\": true/false,\n\

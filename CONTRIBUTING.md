@@ -12,7 +12,7 @@ The easiest way to contribute is through our structured issue form:
    - **Role Title** — The exact title of the position
    - **Application URL** — A direct link to the application page
    - **Location(s)** — Where the internship is located (e.g., "Atlanta, GA / Remote")
-   - **Role Category** — Software Engineering, Product Engineering, Product Management, or ML/AI
+   - **Role Category** — Software Engineering, Product Engineering, Product / Project Management, Data Engineering, or ML/AI
 3. Optionally check any applicable flags (sponsorship, citizenship, remote, advanced degree)
 4. Submit the issue
 
@@ -31,24 +31,35 @@ If everything checks out, the listing is added to the repo and your issue is clo
 
 The repo updates automatically **every 6 hours**. A morning email digest (via Resend) can notify the maintainer of newly added roles. Community submissions are processed when they are opened or labeled.
 
+## Company coverage
+
+Discovery sources in `config.yaml` are **additive**. We never replace the tracked company set with an external ranking.
+
+The Atlanta Top 500 seed (`data/atlanta_top_500.json`, from `data/Atlanta_Top_500_Tech_SWE_Companies_2026.xlsx`) is used only to **append** employers we did not already track (via `scripts/import_atlanta_companies.py`). Body shops in `exclude_companies` are skipped. See [COMPANIES.md](COMPANIES.md) for the live union of all sources.
+
 ## What We're Looking For
 
 **Geography:** Atlanta, Georgia, Southeast US, and Texas. Fully remote roles only count when a Georgia / Southeast / Texas location is also listed. Nationwide-only roles belong on SimplifyJobs, not here.
 
-**Internships (Spring 2027 / Summer 2027):**
-- Software Engineering (SWE, frontend, backend, fullstack, mobile, DevOps, cloud)
+**Entry-level (May 2027 new grads / early career, ~0–2 years) — primary focus:**
+- Software Engineering (SWE, frontend, backend, fullstack, mobile, platform, DevOps, cloud, SRE)
+- Data Engineering / Analytics Engineering
 - Product Engineering
-- Product Management
+- Product Management and Project / Program Management (including TPM)
 - ML / AI (including AI engineering; ML-heavy data scientist roles OK)
+- SDET / QA automation, solutions / forward-deployed, application / product security
 
-**Entry-level:** new grad / SWE I / SWE II / PE / PM / ML-AI (~0–2 years)
+**Internships (Spring 2027 / Summer 2027) — still tracked:**
+- Same tech role families as above
 
 ## What We Don't Track
 
-- Hardware, electrical, robotics, cybersecurity, IT support
+- Hardware, electrical, mechanical, manufacturing, robotics
+- IT support / help desk / SOC / systems administration
+- Cybersecurity ops (application/product security engineering is OK)
 - Data analyst / BI / analytics-only and quant roles
+- Finance, marketing, HR, and other non-tech roles
 - Mid-level / senior / staff full-time roles (3+ years)
-- Non-tech roles (marketing, sales, HR, etc.)
 - Listings from known body shops (Revature, Infosys, Wipro, TCS, Cognizant)
 - Expired seasons (Summer 2026, Fall 2026)
 

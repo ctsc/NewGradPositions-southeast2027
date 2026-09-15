@@ -86,6 +86,24 @@ def _title_matches_exclude(title: str, keywords: list[str]) -> bool:
     return any(kw in title_lower for kw in keywords)
 
 
+def _include_keywords_are_internship(keywords: list[str]) -> bool:
+    """True when include keywords look like the internship discovery track."""
+    markers = {"intern", "internship", "co-op", "coop"}
+    return any(kw.lower() in markers for kw in keywords)
+
+
+def _title_matches_role_categories(
+    title: str, role_categories: dict[str, list[str]]
+) -> bool:
+    """Return True if title matches any configured role-category keyword."""
+    title_lower = title.lower()
+    for keywords in role_categories.values():
+        for keyword in keywords:
+            if keyword.lower() in title_lower:
+                return True
+    return False
+
+
 class BaseATSClient(ABC):
     """Base class for ATS API clients with shared rate limiting and HTTP setup."""
 
@@ -118,11 +136,21 @@ class BaseATSClient(ABC):
         )
 
     def _should_include(self, title: str) -> bool:
-        """Check if a job title passes include/exclude keyword filters."""
+        """Check if a job title passes include/exclude keyword filters.
+
+        For internship discovery (include keywords contain intern/co-op), also
+        require a tech role-category signal so finance/HR/marketing titles drop.
+        """
         if not _title_matches_include(title, self._include_keywords):
             return False
         if _title_matches_exclude(title, self._exclude_keywords):
             return False
+        role_categories = getattr(self.filters, "role_categories", None) or {}
+        if not isinstance(role_categories, dict):
+            role_categories = {}
+        if role_categories and _include_keywords_are_internship(self._include_keywords):
+            if not _title_matches_role_categories(title, role_categories):
+                return False
         return True
 
     def _is_fresh(self, raw_data: dict, source: str = "") -> bool:

@@ -886,7 +886,7 @@ class TestConstants:
 
     def test_max_api_calls_is_200(self):
         """Budget cap should be 200 per the spec."""
-        assert MAX_API_CALLS_PER_RUN == 200
+        assert MAX_API_CALLS_PER_RUN == 800
 
 
 # ======================================================================

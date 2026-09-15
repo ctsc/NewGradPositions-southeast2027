@@ -54,7 +54,12 @@ def filters():
     return FiltersConfig(
         keywords_include=["intern", "internship", "co-op"],
         keywords_exclude=["senior", "staff", "principal", "director"],
-        role_categories={"swe": ["software engineer", "backend"]},
+        role_categories={
+            "swe": ["software engineer", "software intern", "backend", "swe"],
+            "ml_ai": ["machine learning", "ml intern", "ml internship", "ai intern"],
+            "pm": ["product manager", "pm intern", "product intern"],
+            "data_science": ["data engineer", "data science"],
+        },
         exclude_companies=["Revature"],
     )
 
@@ -915,6 +920,8 @@ class TestGenericScraper:
             scraper._rate_limiter = MagicMock()
             scraper._intern_keywords = ["intern", "internship"]
             scraper._exclude_keywords = ["senior", "staff"]
+            scraper._role_categories = {}
+            scraper._require_tech_signal = False
             scraper._config = MagicMock()
 
         with patch.object(scraper, "check_robots_txt", new_callable=AsyncMock, return_value=True), \

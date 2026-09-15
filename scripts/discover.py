@@ -101,21 +101,39 @@ async def _run_smartrecruiters(config: AppConfig) -> list[RawListing]:
     )
 
 
+# Cap concurrent career-page scrapes. Unbounded gather over hundreds of
+# sources exhausts sockets/CPU on Windows and stalls the whole discovery run.
+SCRAPE_CONCURRENCY = 20
+
+
 async def _run_scraping(config: AppConfig) -> list[RawListing]:
     """Scrape all configured career pages."""
     if not config.scrape_sources:
         return []
 
     scraper = GenericScraper()
-    tasks = [scraper.scrape_career_page(source) for source in config.scrape_sources]
+    sem = asyncio.Semaphore(SCRAPE_CONCURRENCY)
+    sources = list(config.scrape_sources)
 
-    results_or_errors = await asyncio.gather(*tasks, return_exceptions=True)
+    async def _one(source):
+        async with sem:
+            return await scraper.scrape_career_page(source)
+
+    logger.info(
+        "Scraping %d career pages (concurrency=%d)",
+        len(sources),
+        SCRAPE_CONCURRENCY,
+    )
+    results_or_errors = await asyncio.gather(
+        *[_one(source) for source in sources],
+        return_exceptions=True,
+    )
 
     listings: list[RawListing] = []
     succeeded = 0
     failed = 0
     for i, result in enumerate(results_or_errors):
-        source = config.scrape_sources[i]
+        source = sources[i]
         if isinstance(result, BaseException):
             logger.error("Scrape %s failed: %s", source.company, result)
             failed += 1

@@ -1,16 +1,20 @@
 # Tracked Companies
 
-> Full list of companies monitored by this repo for internship postings.
+> Full list of companies monitored by this repo for entry-level and internship postings.
 >
 > [Back to main listings](README.md)
 
-We track **467** companies across multiple sources.
+We track **761** companies across multiple sources.
 
 | Source Type | Companies |
 |-----------|-----------|
 | API-tracked (Greenhouse, Lever, Ashby, Workday, SmartRecruiters) | 326 |
-| Web scraping | 141 |
-| **Total** | **467** |
+| Web scraping (scrape-only) | 435 |
+| Dual-tracked (API + scrape) | 48 |
+| **Total unique** | **761** |
+
+Company coverage is **additive**. The Atlanta Top 500 seed
+(`data/atlanta_top_500.json`) only appends employers we did not already track.
 
 ---
 
@@ -22,7 +26,6 @@ These companies are monitored via direct ATS API integrations for reliable, real
 |---------|--------|----------|
 | 1Password | Greenhouse, Lever |  |
 | AbbVie | SmartRecruiters |  |
-| Accenture | Greenhouse, Workday |  |
 | Adobe | Workday | Yes |
 | Adyen | Greenhouse |  |
 | Affirm | Greenhouse |  |
@@ -31,7 +34,6 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Airtable | Greenhouse |  |
 | Akuna Capital | Greenhouse |  |
 | Amplitude | Greenhouse |  |
-| Anduril | Greenhouse | Yes |
 | Anthropic | Greenhouse | Yes |
 | Anyscale | Greenhouse |  |
 | Applied Intuition | Greenhouse |  |
@@ -46,7 +48,6 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Axiom | Lever |  |
 | Axon | Greenhouse |  |
 | BAE Systems | Greenhouse |  |
-| Bakkt | Greenhouse |  |
 | Bandwidth | Greenhouse, Lever |  |
 | Baton | Lever |  |
 | BigCommerce | Workday |  |
@@ -55,7 +56,6 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Blue Origin | Workday |  |
 | Boeing | Workday | Yes |
 | Booking.com | Greenhouse |  |
-| Booz Allen Hamilton | Greenhouse |  |
 | Bosch | SmartRecruiters |  |
 | Boston Consulting Group | Greenhouse |  |
 | Boston Dynamics | Workday |  |
@@ -64,11 +64,7 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Buildkite | Greenhouse |  |
 | Cadence Design Systems | Workday |  |
 | Cal.com | Ashby |  |
-| Calendly | Greenhouse |  |
-| CallRail | Greenhouse |  |
 | Canva | Greenhouse | Yes |
-| Capital One | Workday | Yes |
-| Cardlytics | Greenhouse |  |
 | Carta | Greenhouse |  |
 | Cerner (Oracle Health) | Greenhouse |  |
 | Checkout.com | Greenhouse |  |
@@ -76,13 +72,10 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Chime | Greenhouse |  |
 | Chroma | Ashby |  |
 | CircleCI | Greenhouse |  |
-| Cisco | Workday | Yes |
 | Clay | Ashby |  |
 | Clerk | Lever |  |
 | ClickHouse | Lever |  |
 | ClickUp | Greenhouse |  |
-| Cloudflare | Greenhouse | Yes |
-| Coca-Cola | Workday | Yes |
 | Cockroach Labs | Greenhouse, Lever |  |
 | Cognition AI | Ashby |  |
 | Cohere | Ashby, Greenhouse |  |
@@ -102,7 +95,6 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | dbt Labs | Greenhouse |  |
 | Deel | Greenhouse |  |
 | Dell Technologies | Workday | Yes |
-| Deloitte | Greenhouse |  |
 | Discord | Greenhouse | Yes |
 | DoorDash | Greenhouse | Yes |
 | Drata | Lever |  |
@@ -111,26 +103,19 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Duolingo | Greenhouse | Yes |
 | eBay | Workday | Yes |
 | Elastic | Greenhouse |  |
-| Epic Games | Greenhouse | Yes |
 | Epic Systems | Greenhouse |  |
-| Equifax | Workday |  |
 | Etsy | Greenhouse, Workday |  |
 | Expedia Group | Greenhouse, Workday |  |
 | Experian | SmartRecruiters |  |
 | Faire | Greenhouse |  |
-| FanDuel | Greenhouse |  |
 | Fidelity Investments | Workday |  |
 | Figma | Greenhouse, Lever | Yes |
-| FinQuery | Lever |  |
 | Fireworks AI | Ashby, Greenhouse |  |
-| Fiserv | Workday |  |
 | Five Rings Capital | Greenhouse |  |
 | Flatiron Health | Greenhouse |  |
 | Flexport | Greenhouse |  |
-| Flock Safety | Ashby |  |
 | Fly.io | Greenhouse |  |
 | Frigade | Ashby |  |
-| FullStory | Greenhouse |  |
 | GE Healthcare | Workday |  |
 | General Dynamics | Greenhouse |  |
 | General Motors | Workday | Yes |
@@ -139,7 +124,6 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Grafana Labs | Lever |  |
 | Grammarly | Greenhouse | Yes |
 | Granum | Greenhouse |  |
-| Greenlight | Greenhouse |  |
 | GreenSky | Greenhouse |  |
 | Groq | Greenhouse |  |
 | Gusto | Greenhouse |  |
@@ -148,7 +132,6 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Hermeus | Lever |  |
 | Hewlett Packard Enterprise | Workday |  |
 | Highlight | Ashby |  |
-| Home Depot | Workday | Yes |
 | HubSpot | Greenhouse | Yes |
 | Hugging Face | Greenhouse |  |
 | IMC Trading | Greenhouse | Yes |
@@ -172,15 +155,11 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | LangChain | Ashby |  |
 | LaunchDarkly | Greenhouse |  |
 | Lawrence Livermore National Laboratory | SmartRecruiters |  |
-| Leidos | Greenhouse, Workday |  |
 | Linear | Ashby, Greenhouse |  |
-| Lockheed Martin | Greenhouse | Yes |
 | Loom | Greenhouse, Lever |  |
 | Loops | Ashby |  |
 | Lucid Motors | Greenhouse |  |
 | Lyft | Greenhouse | Yes |
-| Mailchimp (Intuit) | Greenhouse | Yes |
-| Manhattan Associates | Workday |  |
 | Marqeta | Greenhouse |  |
 | Marvell | Workday |  |
 | Mastercard | Workday | Yes |
@@ -188,33 +167,26 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | McKinsey & Company | Greenhouse |  |
 | Merck | Workday |  |
 | Mercury | Greenhouse |  |
-| Micron Technology | Workday |  |
 | Miro | Greenhouse |  |
 | Mistral AI | Ashby, Greenhouse |  |
 | Mixpanel | Greenhouse |  |
 | Modal | Ashby, Greenhouse |  |
 | Modern Treasury | Greenhouse |  |
 | monday.com | Greenhouse |  |
-| MongoDB | Greenhouse | Yes |
-| Morgan Stanley | Workday | Yes |
 | MotherDuck | Lever |  |
 | Motorola Solutions | Workday |  |
 | Mux | Lever |  |
 | Nasdaq | Workday |  |
 | Navan | Greenhouse |  |
-| NCR Atleos | Greenhouse, Workday |  |
-| NCR Voyix | Workday |  |
 | Neon | Lever |  |
 | Netflix | Lever | Yes |
 | Netlify | Greenhouse |  |
 | New Relic | Greenhouse |  |
-| Northrop Grumman | Greenhouse | Yes |
 | Notion | Greenhouse, Lever | Yes |
 | Novu | Ashby |  |
 | Nuro | Greenhouse |  |
 | NVIDIA | Workday | Yes |
 | Okta | Greenhouse | Yes |
-| OneTrust | Greenhouse |  |
 | OpenAI | Greenhouse | Yes |
 | OpenPhone | Lever |  |
 | Optimizely | Greenhouse |  |
@@ -228,7 +200,6 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Peach Pilot | Greenhouse |  |
 | Pendo | Greenhouse |  |
 | Perplexity AI | Ashby, Greenhouse |  |
-| Pindrop | Greenhouse |  |
 | Pinecone | Ashby |  |
 | Pinterest | Greenhouse | Yes |
 | Plaid | Greenhouse | Yes |
@@ -236,16 +207,12 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | PlanetScale | Greenhouse, Lever |  |
 | Postman | Greenhouse |  |
 | Prisma | Greenhouse |  |
-| PrizePicks | Greenhouse |  |
 | Procter & Gamble | Workday |  |
 | Pulumi | Greenhouse |  |
-| PwC | Workday |  |
 | QGenda | Greenhouse |  |
 | Qualcomm | Workday | Yes |
 | QuestDB | Lever |  |
-| R1 RCM | Workday |  |
 | Railway | Ashby, Greenhouse |  |
-| Rainforest | Ashby |  |
 | Ramp | Ashby, Greenhouse | Yes |
 | Raytheon | Greenhouse | Yes |
 | Red Hat | Greenhouse |  |
@@ -260,27 +227,21 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Resend | Ashby |  |
 | Retool | Greenhouse, Lever |  |
 | Rippling | Greenhouse | Yes |
-| Roadie | Greenhouse |  |
 | Robinhood | Greenhouse | Yes |
 | Roblox | Greenhouse |  |
 | RTX | Workday |  |
 | Rubicon Technologies | Greenhouse |  |
 | S&P Global | Workday |  |
-| SAIC | Greenhouse |  |
 | SailPoint | Workday |  |
-| Salesforce | Workday | Yes |
-| Salesloft | Greenhouse |  |
 | Samsara | Greenhouse | Yes |
 | Samsung | Workday |  |
 | Sandisk | SmartRecruiters |  |
 | Sanity | Greenhouse, Lever |  |
 | Scale AI | Greenhouse | Yes |
 | Segment | Greenhouse |  |
-| Sema4.ai | Ashby |  |
 | SendGrid | Greenhouse |  |
 | SentinelOne | Greenhouse |  |
 | Sentry | Greenhouse |  |
-| Sharecare | Workday |  |
 | Shield AI | Greenhouse |  |
 | Shopify | Lever | Yes |
 | Sierra | Ashby |  |
@@ -296,11 +257,9 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Spotify | Greenhouse | Yes |
 | Squarespace | Greenhouse |  |
 | State Street | Workday |  |
-| Stord | Workday |  |
 | Stripe | Greenhouse | Yes |
 | Stytch | Lever |  |
 | Supabase | Greenhouse, Lever |  |
-| T-Mobile | Workday |  |
 | Tailscale | Lever |  |
 | Temporal | Lever |  |
 | Tempus AI | Greenhouse |  |
@@ -322,9 +281,7 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Veeva Systems | Greenhouse |  |
 | Vercel | Ashby, Greenhouse, Lever |  |
 | Verkada | Greenhouse |  |
-| Verusen | Greenhouse |  |
 | Virtu Financial | Greenhouse |  |
-| Visa | SmartRecruiters | Yes |
 | VMware | Workday | Yes |
 | Warp | Ashby, Greenhouse |  |
 | WarpStream | Lever |  |
@@ -337,7 +294,6 @@ These companies are monitored via direct ATS API integrations for reliable, real
 | Whatnot | Ashby |  |
 | Wise | Greenhouse |  |
 | Wish | Greenhouse |  |
-| Workday | Workday | Yes |
 | WorkOS | Lever |  |
 | WP Engine | Workday |  |
 | xAI | Greenhouse |  |
@@ -351,151 +307,445 @@ These companies are monitored via direct ATS API integrations for reliable, real
 
 ## Web-Scraped Companies
 
-These companies require web scraping of careers pages (no clean public JSON ATS API, or dual-tracked with ATS).
+These companies are monitored via web scraping (no clean public JSON ATS API, or dual-tracked).
 
 | Company | Big Tech |
 |---------|----------|
+| 3M |  |
+| ABB |  |
+| Abbott |  |
+| ACI Worldwide |  |
+| Acoustic |  |
 | Activision Blizzard |  |
+| Acuity Brands |  |
+| Aderant |  |
+| Adidas |  |
 | ADP |  |
+| Advance Auto Parts |  |
 | Aflac |  |
 | AGCO Corporation |  |
+| Ahold Delhaize USA |  |
+| AIG |  |
+| Air Products |  |
+| Akamai |  |
+| Allstate |  |
+| Alteryx |  |
 | Amazon | Yes |
+| AMD | Yes |
+| American Airlines |  |
 | American Express |  |
+| American Tower |  |
+| Ameris Bancorp |  |
+| Ameris Bank |  |
+| Amgen |  |
+| Ansys |  |
 | Anthem (Elevance Health) |  |
+| Aon |  |
+| Appian |  |
 | Apple | Yes |
+| AppLovin |  |
 | Aptean |  |
+| Aptos |  |
+| ArcBest |  |
 | Arista Networks |  |
+| Arm |  |
+| AstraZeneca |  |
 | AT&T |  |
+| Atlanta Gas Light |  |
+| Audi of America |  |
+| Automation Anywhere |  |
+| AutoTrader |  |
+| AutoZone |  |
+| Bain & Company |  |
 | Bank of America |  |
+| BASF |  |
+| Bayer |  |
+| Bentley Systems |  |
 | Best Buy |  |
 | BitPay |  |
+| BlackLine |  |
 | Bloomberg | Yes |
+| BMW Manufacturing |  |
+| Booking Holdings |  |
+| Boston Scientific |  |
+| Braze |  |
 | Brightree |  |
+| Bristol Myers Squibb |  |
+| Broadcom |  |
+| Bumble |  |
+| C.H. Robinson |  |
 | CACI International |  |
+| Capgemini |  |
+| CarNow |  |
+| Carrier Global |  |
+| Carter's |  |
+| Carvana |  |
+| Caterpillar |  |
+| Cboe Global Markets |  |
 | CDC |  |
+| Charles Schwab |  |
 | Chart Industries |  |
+| Charter Communications |  |
+| Check Point Software |  |
 | Chevron |  |
 | Chick-fil-A |  |
 | Children's Healthcare of Atlanta |  |
+| Ciena |  |
 | Cigna |  |
 | Citadel | Yes |
 | Citigroup |  |
+| Citizens Financial Group |  |
+| Cloudera |  |
+| CME Group |  |
+| CNH Industrial |  |
 | Comcast |  |
 | CoreCard |  |
+| CoreWeave |  |
+| Corning |  |
 | CORPAY (FleetCor) |  |
 | Costco |  |
 | Cotiviti |  |
+| Couchbase |  |
 | Cox Automotive |  |
 | Cox Communications |  |
 | Cox Enterprises |  |
 | Cox Media Group |  |
+| Craneware |  |
+| Crown Castle |  |
+| Crunchtime |  |
 | CSX |  |
+| Cummins |  |
 | CVS Health |  |
+| CyberArk |  |
+| Daikin |  |
+| Danaher |  |
+| Dassault Systèmes |  |
+| Dataminr |  |
+| DataRobot |  |
+| Dayforce |  |
 | DE Shaw | Yes |
+| Deere & Company |  |
 | Delta Air Lines | Yes |
+| DHL |  |
+| Digital Realty |  |
+| DigitalOcean |  |
+| DocuSign | Yes |
+| Dollar General |  |
+| Dollar Tree |  |
+| Domino Data Lab |  |
+| Dow |  |
 | DraftKings |  |
+| DuPont |  |
+| Dynatrace |  |
+| Eaton |  |
 | Electronic Arts | Yes |
+| Eli Lilly |  |
 | Emerson |  |
 | Emory Healthcare |  |
+| EPAM Systems |  |
+| Equinix |  |
+| Ericsson |  |
+| Evonik |  |
+| Expeditors International |  |
 | ExxonMobil |  |
 | EY |  |
+| F5 |  |
 | Federal Reserve Bank of Atlanta |  |
 | FedEx |  |
+| Fifth Third Bancorp |  |
+| FIS |  |
+| Five9 |  |
+| Floor & Decor |  |
+| Ford Motor Company |  |
+| Forrester |  |
+| Fortinet |  |
+| Gartner |  |
 | GDIT |  |
 | GE Aerospace |  |
+| GE Vernova |  |
 | General Dynamics Mission Systems |  |
+| General Mills |  |
+| Genesys |  |
 | Genuine Parts Company |  |
+| Georgia Power |  |
 | Georgia Tech Research Institute |  |
 | Georgia-Pacific |  |
 | Global Payments |  |
+| Globant |  |
+| GoDaddy |  |
+| Goldman Sachs | Yes |
 | Google | Yes |
 | Gray Television |  |
 | Greenway Health |  |
+| Grubhub |  |
+| GSK |  |
+| Guidewire Software |  |
 | Gulfstream Aerospace |  |
+| GXO Logistics |  |
+| HCA Healthcare |  |
+| HCLTech |  |
+| Hexagon |  |
 | Hi-Rez Studios |  |
+| Hilton |  |
+| Hitachi |  |
+| Honda North America |  |
 | Honeywell |  |
+| HP Inc. |  |
+| HPE |  |
 | Hudson River Trading | Yes |
 | Humana |  |
 | Hyland Software |  |
 | Hyundai Metaplant America |  |
+| Hyundai Motor America |  |
 | IBM | Yes |
 | InComm Payments |  |
 | Infor |  |
 | Ingenico |  |
+| Insight Global |  |
+| Insperity |  |
 | Inspire Brands |  |
 | Intercontinental Exchange |  |
+| International Paper |  |
 | Invesco |  |
+| IQVIA |  |
+| Iron Mountain |  |
+| J.B. Hunt Transport Services |  |
+| Jack Henry |  |
 | Jane Street | Yes |
+| JetBlue |  |
+| Johnson Controls |  |
 | JPMorgan Chase | Yes |
+| Juniper Networks |  |
 | Kaiser Permanente of Georgia |  |
+| Katalon |  |
+| Kellanova |  |
+| Kelley Blue Book |  |
+| Keurig Dr Pepper |  |
+| Kia America |  |
+| KLA |  |
+| KMS Technology |  |
+| Knight-Swift Transportation |  |
+| Komatsu |  |
+| Korn Ferry |  |
 | KPMG |  |
+| Kraft Heinz |  |
 | Kroger |  |
+| Kuehne+Nagel |  |
+| Kyriba |  |
+| Lam Research |  |
+| LeaseQuery |  |
+| Lenovo |  |
+| Levi Strauss |  |
 | LexisNexis Risk Solutions |  |
 | LG Electronics USA |  |
+| Linde |  |
+| LinkedIn |  |
 | Lockheed Martin (Marietta) |  |
 | Lowe's |  |
+| LTIMindtree |  |
+| Lululemon |  |
+| Macy's |  |
+| Maersk |  |
+| Mandiant |  |
+| Manheim |  |
+| ManpowerGroup |  |
+| Marriott International |  |
+| Mars |  |
+| Marsh McLennan |  |
+| Match Group |  |
+| McDonald's |  |
+| Medallia |  |
 | Medtronic |  |
+| Mercedes-Benz R&D North America |  |
+| Mercedes-Benz USA |  |
 | Meta | Yes |
 | Microsoft | Yes |
+| Mitsubishi Electric |  |
+| Mitsubishi Heavy Industries |  |
 | Mohawk Industries |  |
+| Mondelez International |  |
+| nCino |  |
 | NCR |  |
+| NetApp |  |
+| Newell Brands |  |
+| Newmark |  |
 | NextEra Energy |  |
+| NICE |  |
+| Nike |  |
+| Nintendo |  |
+| Nissan North America |  |
+| Nokia |  |
+| Nordstrom |  |
 | Norfolk Southern |  |
+| Northern Trust |  |
+| Novartis |  |
+| Novelis |  |
+| Novo Nordisk |  |
+| Nutanix |  |
+| O'Reilly Automotive |  |
 | Occupier |  |
+| Old Dominion Freight Line |  |
 | Omnissa |  |
+| OneDigital |  |
+| OneStream |  |
 | Optum |  |
 | Oracle | Yes |
+| PACCAR |  |
 | Panasonic |  |
 | Panasonic Automotive |  |
 | Paramount |  |
 | ParkMobile |  |
 | Parsons Corporation |  |
+| Paycom |  |
+| Paycor |  |
+| Paylocity |  |
 | PDI Technologies |  |
 | Pegasystems |  |
+| Penske Logistics |  |
+| PepsiCo |  |
 | Peraton |  |
+| Pfizer |  |
+| Planful |  |
+| PNC Financial Services |  |
+| Porsche Cars North America |  |
+| PPG Industries |  |
 | PrimeRevenue |  |
+| Primerica |  |
 | Priority Technology Holdings |  |
+| Procore |  |
 | Profisee |  |
 | Progressive |  |
+| Proofpoint |  |
+| PTC |  |
+| Publix |  |
+| PulteGroup |  |
+| Puma |  |
+| Pure Storage |  |
+| QTS Data Centers |  |
+| Qualtrics |  |
+| Qualys |  |
+| Randstad |  |
+| Rapid7 |  |
+| Redfin |  |
+| Redis |  |
 | Regions Financial |  |
+| RELX |  |
 | Repay Holdings |  |
+| RH |  |
+| RingCentral |  |
 | Riot Games |  |
 | Rivian |  |
+| Robert Half |  |
+| Roche |  |
 | Rockwell Automation |  |
+| Roku |  |
 | Rollins Inc |  |
+| Roper Technologies |  |
+| RXO |  |
+| Ryder System |  |
 | Sage Software |  |
+| Saia |  |
+| Saint-Gobain |  |
 | SAP |  |
+| SAS |  |
+| Schneider Electric |  |
+| Schneider National |  |
 | Secureworks |  |
 | ServiceNow | Yes |
+| ServiceTitan |  |
+| Sherwin-Williams |  |
 | Siemens |  |
 | SK Battery America |  |
 | Slalom |  |
+| Smartsheet |  |
 | SoftWear Automation |  |
 | Southern Company |  |
+| Southwest Airlines |  |
 | Southwire |  |
 | SpaceX | Yes |
+| Sparq |  |
+| Splunk |  |
+| Sprinklr |  |
+| Starbucks |  |
 | State Farm |  |
+| Stellantis |  |
+| Stryker |  |
 | SunTrust (Truist) |  |
 | Synchrony |  |
+| Synopsys |  |
 | Synovus |  |
+| T5 Data Centers |  |
+| Take-Two Interactive |  |
+| Tanium |  |
+| Tapestry |  |
 | Target |  |
+| TEKsystems |  |
+| Temenos |  |
+| Tenable |  |
+| Teradata |  |
+| Terminus |  |
 | Tesla | Yes |
+| Texas Instruments |  |
+| The Container Store |  |
+| The Trade Desk |  |
 | The Weather Company |  |
+| Thermo Fisher Scientific |  |
 | Thyssenkrupp Elevator Americas |  |
+| Toyota North America |  |
+| Tractor Supply |  |
+| Trane Technologies |  |
+| TransUnion |  |
+| Travelers |  |
+| Trellix |  |
+| Trimble |  |
+| TriNet |  |
+| TrueCar |  |
 | Truist |  |
 | Truist Financial |  |
 | Two Sigma | Yes |
+| U.S. Bancorp |  |
+| Ubisoft |  |
+| UiPath |  |
+| UKG |  |
+| Under Armour |  |
+| United Airlines |  |
 | UnitedHealth Group |  |
+| Unity Software |  |
 | UPS | Yes |
 | USAA |  |
+| Valve |  |
+| Varonis |  |
 | Verifone |  |
+| Verisk |  |
+| Veritas Technologies |  |
 | Verizon |  |
+| Vertiv |  |
+| Vestis |  |
+| VF Corporation |  |
+| Volkswagen Group of America |  |
+| Volvo Cars USA |  |
+| Volvo Group |  |
+| Walgreens |  |
+| Walgreens Boots Alliance |  |
 | Walmart |  |
 | Warner Bros. Discovery |  |
 | Wattch |  |
 | Waystar |  |
 | Wells Fargo |  |
+| Werner Enterprises |  |
+| WestRock |  |
+| Weyerhaeuser |  |
+| Williams-Sonoma |  |
+| Workhuman |  |
+| Worldpay |  |
+| Wrike |  |
+| X Corp |  |
+| XPO |  |
 | XPO Logistics |  |
+| Yelp |  |
+| Yum! Brands |  |
+| Zillow |  |
+| ZS |  |
 
 ### Also scraped (dual-tracked with ATS API)
 
@@ -549,3 +799,7 @@ These companies require web scraping of careers pages (no clean public JSON ATS 
 | Verusen | Greenhouse + Scrape |
 | Visa | SmartRecruiters + Scrape |
 | Workday | Workday + Scrape |
+
+---
+
+*Auto-generated from `config.yaml` — 761 unique companies.*

@@ -371,8 +371,27 @@ class TestMapCategory:
         assert _is_dropped_domain_title("Hardware Engineer Intern") is True
         assert _is_dropped_domain_title("Cybersecurity Intern") is True
         assert _is_dropped_domain_title("Data Analyst Intern") is True
+        assert _is_dropped_domain_title("Finance Intern") is True
+        assert _is_dropped_domain_title("IT Support Specialist") is True
+        assert _is_dropped_domain_title("Help Desk Intern") is True
         assert _is_dropped_domain_title("Software Engineer Intern") is False
         assert _is_dropped_domain_title("Product Manager Intern") is False
+        assert _is_dropped_domain_title("Data Engineer I") is False
+        assert _is_dropped_domain_title("Application Security Engineer") is False
+
+    def test_title_has_tech_signal(self):
+        from scripts.validate import _title_has_tech_signal
+
+        cats = {
+            "swe": ["software engineer", "platform engineer"],
+            "pm": ["product manager", "project manager"],
+            "data_science": ["data engineer"],
+        }
+        assert _title_has_tech_signal("Software Engineer Intern", cats) is True
+        assert _title_has_tech_signal("Project Manager Intern", cats) is True
+        assert _title_has_tech_signal("Data Engineer Intern", cats) is True
+        assert _title_has_tech_signal("Finance Intern", cats) is False
+        assert _title_has_tech_signal("Marketing Intern", cats) is False
 
     def test_unknown_defaults_to_other(self):
         """Unknown category strings default to OTHER."""
@@ -904,7 +923,7 @@ class TestValidateAll:
 
     def test_rejects_low_confidence(self, tmp_path):
         """Rejects listings with confidence below 0.7 threshold."""
-        raw_dict = _make_raw_listing_dict(company="MaybeCo", title="Intern?")
+        raw_dict = _make_raw_listing_dict(company="MaybeCo", title="Software Intern?")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
 
         mock_enrich = MagicMock(
@@ -952,8 +971,8 @@ class TestValidateAll:
     def test_handles_enrichment_errors_gracefully(self, tmp_path):
         """Continues processing when enrichment raises an exception."""
         raw_dicts = [
-            _make_raw_listing_dict(company="ErrorCo", title="Intern", url="https://example.com/1"),
-            _make_raw_listing_dict(company="GoodCo", title="Intern", url="https://example.com/2",
+            _make_raw_listing_dict(company="ErrorCo", title="Software Intern", url="https://example.com/1"),
+            _make_raw_listing_dict(company="GoodCo", title="Software Intern", url="https://example.com/2",
                                    location="NYC"),
         ]
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", raw_dicts)
@@ -983,7 +1002,7 @@ class TestValidateAll:
 
     def test_handles_enrichment_returning_none(self, tmp_path):
         """Skips listing when enrichment returns None."""
-        raw_dict = _make_raw_listing_dict(company="NoneCo", title="Intern")
+        raw_dict = _make_raw_listing_dict(company="NoneCo", title="Software Intern")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
 
         mock_enrich = MagicMock(return_value=None)
@@ -1002,9 +1021,9 @@ class TestValidateAll:
         """Removes duplicate listings (same content hash) within one validation run."""
         # Two raw listings that will produce the same content hash
         raw_dicts = [
-            _make_raw_listing_dict(company="Dupe", title="Intern", location="SF",
+            _make_raw_listing_dict(company="Dupe", title="Software Intern", location="SF",
                                    url="https://example.com/1"),
-            _make_raw_listing_dict(company="Dupe", title="Intern", location="SF",
+            _make_raw_listing_dict(company="Dupe", title="Software Intern", location="SF",
                                    url="https://example.com/2"),
         ]
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", raw_dicts)
@@ -1045,7 +1064,7 @@ class TestValidateAll:
 
         # New listing from discovery
         raw_dict = _make_raw_listing_dict(
-            company="NewCo", title="New Intern", location="NYC",
+            company="NewCo", title="New Software Intern", location="NYC",
             url="https://example.com/new",
         )
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
@@ -1084,7 +1103,7 @@ class TestValidateAll:
 
     def test_enrich_called_without_await(self, tmp_path):
         """Verifies enrich_listing is called as a sync function (not awaited)."""
-        raw_dict = _make_raw_listing_dict(company="SyncTest", title="Intern")
+        raw_dict = _make_raw_listing_dict(company="SyncTest", title="Software Intern")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
 
         mock_enrich = MagicMock(return_value=_make_valid_metadata())
@@ -1105,7 +1124,7 @@ class TestValidateAll:
 
     def test_confidence_at_exactly_070_is_accepted(self, tmp_path):
         """Listings with confidence exactly at 0.7 are rejected (< 0.7 check)."""
-        raw_dict = _make_raw_listing_dict(company="BorderCo", title="Intern")
+        raw_dict = _make_raw_listing_dict(company="BorderCo", title="Software Intern")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
 
         # confidence = 0.7 passes the < 0.7 check
@@ -1125,7 +1144,7 @@ class TestValidateAll:
 
     def test_confidence_at_069_is_rejected(self, tmp_path):
         """Listings with confidence at 0.69 are rejected."""
-        raw_dict = _make_raw_listing_dict(company="LowCo", title="Intern")
+        raw_dict = _make_raw_listing_dict(company="LowCo", title="Software Intern")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
 
         mock_enrich = MagicMock(

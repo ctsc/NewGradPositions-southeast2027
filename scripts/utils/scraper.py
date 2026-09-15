@@ -65,6 +65,8 @@ class GenericScraper:
         self,
         keywords_include: list[str] | None = None,
         keywords_exclude: list[str] | None = None,
+        role_categories: dict[str, list[str]] | None = None,
+        require_tech_signal: bool | None = None,
     ) -> None:
         self._rate_limiter = _DomainRateLimiter(max_per_second=2.0)
         self._config = get_config()
@@ -78,6 +80,17 @@ class GenericScraper:
             self._exclude_keywords = list(keywords_exclude)
         else:
             self._exclude_keywords = self._config.filters.keywords_exclude or []
+        if role_categories is not None:
+            self._role_categories = role_categories
+        else:
+            self._role_categories = self._config.filters.role_categories or {}
+        if require_tech_signal is not None:
+            self._require_tech_signal = require_tech_signal
+        else:
+            markers = {"intern", "internship", "co-op", "coop"}
+            self._require_tech_signal = any(
+                kw.lower() in markers for kw in self._intern_keywords
+            )
 
     # ------------------------------------------------------------------
     # Public API
@@ -213,10 +226,7 @@ class GenericScraper:
             # Combine text + href for keyword matching
             searchable = f"{link_text} {href}".lower()
 
-            if not self._matches_intern_keywords(searchable):
-                continue
-
-            if self._matches_exclude_keywords(searchable):
+            if not self._passes_title_filters(searchable):
                 continue
 
             # Resolve relative URLs
@@ -253,9 +263,7 @@ class GenericScraper:
 
         for container in job_containers:
             text = container.get_text(" ", strip=True).lower()
-            if not self._matches_intern_keywords(text):
-                continue
-            if self._matches_exclude_keywords(text):
+            if not self._passes_title_filters(text):
                 continue
 
             # Find the first link inside this container
@@ -302,6 +310,27 @@ class GenericScraper:
         """Check if text contains any excluded keywords (senior, staff, etc.)."""
         text_lower = text.lower()
         return any(kw in text_lower for kw in self._exclude_keywords)
+
+    def _matches_tech_signal(self, text: str) -> bool:
+        """For internship scrapes, require a role-category tech keyword."""
+        if not self._require_tech_signal or not self._role_categories:
+            return True
+        text_lower = text.lower()
+        for keywords in self._role_categories.values():
+            for keyword in keywords:
+                if keyword.lower() in text_lower:
+                    return True
+        return False
+
+    def _passes_title_filters(self, text: str) -> bool:
+        """Combined include / exclude / tech-signal gate for scraped titles."""
+        if not self._matches_intern_keywords(text):
+            return False
+        if self._matches_exclude_keywords(text):
+            return False
+        if not self._matches_tech_signal(text):
+            return False
+        return True
 
     def _extract_nearby_location(self, anchor) -> str:
         """Try to find a location string near an anchor element.

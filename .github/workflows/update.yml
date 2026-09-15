@@ -13,7 +13,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
 
     steps:
       - uses: actions/checkout@v4
@@ -33,28 +33,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Discover new listings
-        run: python -m scripts.discover
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        continue-on-error: true
-
-      - name: Validate & enrich with Gemini
-        run: python -m scripts.validate
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        continue-on-error: true
-
-      - name: Deduplicate
-        run: python -m scripts.deduplicate
-
-      - name: Check link health
-        run: python -m scripts.check_links
-        continue-on-error: true
-
-      - name: Archive stale listings
-        run: python -m scripts.archive_stale
-
+      # Entry-level full-time discovery runs first so Gemini budget + timeout
+      # prioritize May 2027 new-grad / early-career roles.
       - name: Discover entry-level listings
         run: python -m scripts.el_discover
         env:
@@ -78,6 +58,28 @@ jobs:
       - name: Archive stale entry-level listings
         run: python -c "from scripts.utils.config import PROJECT_ROOT; from scripts.archive_stale import archive_stale; archive_stale(jobs_path=PROJECT_ROOT / 'data' / 'entry_level_jobs.json', archived_path=PROJECT_ROOT / 'data' / 'entry_level_archived.json')"
         continue-on-error: true
+
+      - name: Discover new listings
+        run: python -m scripts.discover
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        continue-on-error: true
+
+      - name: Validate & enrich with Gemini
+        run: python -m scripts.validate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        continue-on-error: true
+
+      - name: Deduplicate
+        run: python -m scripts.deduplicate
+
+      - name: Check link health
+        run: python -m scripts.check_links
+        continue-on-error: true
+
+      - name: Archive stale listings
+        run: python -m scripts.archive_stale
 
       - name: Process community submissions
         if: github.event_name == 'issues'

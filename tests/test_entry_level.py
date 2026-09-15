@@ -291,6 +291,34 @@ class TestEntryLevelDiscovery:
         assert filters.role_categories == {"swe": ["software"]}
         assert filters.exclude_companies == ["Revature"]
 
+    def test_rewrite_intern_scrape_url(self):
+        from scripts.el_discover import rewrite_intern_scrape_url
+
+        google = rewrite_intern_scrape_url(
+            "https://www.google.com/about/careers/applications/jobs/results/?q=intern+software+engineer"
+        )
+        assert "new+grad+software+engineer" in google
+        assert "intern+software" not in google
+
+        amazon = rewrite_intern_scrape_url(
+            "https://amazon.jobs/en/search?base_query=intern+software"
+        )
+        assert "new" in amazon.lower()
+        assert "grad" in amazon.lower()
+
+    def test_resolve_entry_level_scrape_source_prefers_explicit_url(self):
+        from scripts.el_discover import resolve_entry_level_scrape_source
+        from scripts.utils.config import ScrapeSource
+
+        source = ScrapeSource(
+            company="Google",
+            url="https://example.com/?q=intern+software",
+            entry_level_url="https://example.com/?q=new+grad",
+            is_faang_plus=True,
+        )
+        resolved = resolve_entry_level_scrape_source(source)
+        assert resolved.url == "https://example.com/?q=new+grad"
+
 
 
 # ── Config Entry-Level Tests ───────────────────────────────────────────────

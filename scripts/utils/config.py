@@ -81,6 +81,7 @@ class ScrapeSource(BaseModel):
     """A career page that requires web scraping."""
     company: str
     url: str
+    entry_level_url: Optional[str] = None
     is_faang_plus: bool = False
 
 

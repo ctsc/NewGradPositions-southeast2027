@@ -7,9 +7,11 @@ config.yaml to find full-time entry-level positions instead of internships.
 import asyncio
 import json
 import logging
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from scripts.discover import gather_ats_results
 from scripts.utils.ats_clients import (
@@ -19,13 +21,72 @@ from scripts.utils.ats_clients import (
     SmartRecruitersClient,
     WorkdayClient,
 )
-from scripts.utils.config import AppConfig, load_config, PROJECT_ROOT
+from scripts.utils.config import AppConfig, ScrapeSource, load_config, PROJECT_ROOT
 from scripts.utils.models import RawListing
 from scripts.utils.scraper import GenericScraper, monitor_github_repo
 
 logger = logging.getLogger(__name__)
 
 DATA_DIR = PROJECT_ROOT / "data"
+
+# Patterns used to rewrite internship-oriented scrape URLs for full-time search.
+_INTERN_QUERY_REWRITES: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"intern\+software\+engineer", re.I), "new+grad+software+engineer"),
+    (re.compile(r"intern%20software%20engineer", re.I), "new%20grad%20software%20engineer"),
+    (re.compile(r"intern\+software", re.I), "new+grad+software"),
+    (re.compile(r"intern%20software", re.I), "new%20grad%20software"),
+    (re.compile(r"intern\+technology", re.I), "entry+level+software"),
+    (re.compile(r"intern%20technology", re.I), "entry%20level%20software"),
+    (re.compile(r"intern\+tech", re.I), "entry+level+software"),
+    (re.compile(r"q=intern(?![a-z])", re.I), "q=new+grad"),
+    (re.compile(r"keywords=intern(?![a-z])", re.I), "keywords=new%20grad"),
+    (re.compile(r"base_query=intern(?![a-z])", re.I), "base_query=new+grad"),
+    (re.compile(r"search=intern(?![a-z])", re.I), "search=new+grad"),
+]
+
+
+def rewrite_intern_scrape_url(url: str) -> str:
+    """Rewrite intern-biased career search URLs toward new-grad / entry-level."""
+    rewritten = url
+    for pattern, replacement in _INTERN_QUERY_REWRITES:
+        rewritten = pattern.sub(replacement, rewritten)
+
+    # Generic query-param rewrite for remaining `intern` values
+    parsed = urlparse(rewritten)
+    if parsed.query:
+        pairs = []
+        changed = False
+        for key, value in parse_qsl(parsed.query, keep_blank_values=True):
+            lower = value.lower()
+            if lower in {"intern", "internship", "interns"}:
+                pairs.append((key, "new grad"))
+                changed = True
+            elif "intern" in lower and "software" in lower:
+                pairs.append((key, re.sub(r"intern(ship)?", "new grad", value, flags=re.I)))
+                changed = True
+            elif "intern" in lower and "technology" in lower:
+                pairs.append((key, "entry level software"))
+                changed = True
+            else:
+                pairs.append((key, value))
+        if changed:
+            rewritten = urlunparse(parsed._replace(query=urlencode(pairs, doseq=True)))
+
+    return rewritten
+
+
+def resolve_entry_level_scrape_source(source: ScrapeSource) -> ScrapeSource:
+    """Pick entry_level_url when set; otherwise rewrite intern-biased URLs."""
+    if source.entry_level_url:
+        url = source.entry_level_url
+    else:
+        url = rewrite_intern_scrape_url(source.url)
+    return ScrapeSource(
+        company=source.company,
+        url=url,
+        entry_level_url=source.entry_level_url,
+        is_faang_plus=source.is_faang_plus,
+    )
 
 
 class _EntryLevelFilters:
@@ -78,24 +139,41 @@ async def _run_smartrecruiters(config: AppConfig, filters: object) -> list[RawLi
 
 
 async def _run_scraping(config: AppConfig) -> list[RawListing]:
-    """Scrape all configured career pages for entry-level listings."""
+    """Scrape career pages using entry-level URLs / rewritten queries."""
     if not config.scrape_sources:
         return []
+
+    from scripts.discover import SCRAPE_CONCURRENCY
 
     el = config.entry_level_filters
     scraper = GenericScraper(
         keywords_include=el.keywords_include,
         keywords_exclude=el.keywords_exclude,
+        role_categories=config.filters.role_categories,
+        require_tech_signal=False,
     )
-    tasks = [scraper.scrape_career_page(source) for source in config.scrape_sources]
+    sources = [resolve_entry_level_scrape_source(s) for s in config.scrape_sources]
+    sem = asyncio.Semaphore(SCRAPE_CONCURRENCY)
 
-    results_or_errors = await asyncio.gather(*tasks, return_exceptions=True)
+    async def _one(source: ScrapeSource):
+        async with sem:
+            return await scraper.scrape_career_page(source)
+
+    logger.info(
+        "Scraping %d entry-level career pages (concurrency=%d)",
+        len(sources),
+        SCRAPE_CONCURRENCY,
+    )
+    results_or_errors = await asyncio.gather(
+        *[_one(source) for source in sources],
+        return_exceptions=True,
+    )
 
     listings: list[RawListing] = []
     succeeded = 0
     failed = 0
     for i, result in enumerate(results_or_errors):
-        source = config.scrape_sources[i]
+        source = sources[i]
         if isinstance(result, BaseException):
             logger.error("Scrape %s failed: %s", source.company, result)
             failed += 1

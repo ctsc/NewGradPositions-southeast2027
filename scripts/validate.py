@@ -337,9 +337,12 @@ def _map_category(category_str: str) -> RoleCategory:
 
 
 # Domains dropped from the board (title substring match, case-insensitive).
+# Keep application/product security and data engineer out of this list.
 DROPPED_DOMAIN_KEYWORDS: tuple[str, ...] = (
     "hardware engineer",
     "electrical engineer",
+    "mechanical engineer",
+    "manufacturing engineer",
     "robotics",
     "firmware",
     "fpga",
@@ -348,22 +351,35 @@ DROPPED_DOMAIN_KEYWORDS: tuple[str, ...] = (
     "embedded systems",
     "cybersecurity",
     "information security",
-    "security engineer",
     "network engineer",
     "soc analyst",
+    "security operations",
     "help desk",
+    "desktop support",
+    "service desk",
     "it support",
     "it intern",
+    "information technology intern",
+    "it technician",
+    "it specialist",
+    "it analyst",
+    "sysadmin",
+    "systems administrator",
+    "network administrator",
+    "finance intern",
+    "financial analyst",
+    "marketing intern",
+    "human resources",
+    "hr intern",
+    "hr operations",
     "data analyst",
     "business intelligence",
-    "data engineer",
     "analytics intern",
     "quant ",
     "quantitative",
 )
 
 DROPPED_CATEGORIES: set[RoleCategory] = {
-    RoleCategory.DATA_SCIENCE,
     RoleCategory.HARDWARE,
     RoleCategory.QUANT,
 }
@@ -622,6 +638,15 @@ def _infer_category_from_title(
     return "other"
 
 
+def _title_has_tech_signal(
+    title: str, role_categories: dict[str, list[str]]
+) -> bool:
+    """Return True if the title matches a configured tech role category keyword."""
+    if not isinstance(role_categories, dict) or not role_categories:
+        return True
+    return _infer_category_from_title(title, role_categories) != "other"
+
+
 def validate_all() -> list[JobListing]:
     """Main validation entry point.
 
@@ -669,6 +694,7 @@ def validate_all() -> list[JobListing]:
     rejected_not_internship = 0
     rejected_wrong_season = 0
     rejected_dropped_domain = 0
+    rejected_no_tech_signal = 0
     rejected_low_confidence = 0
     errors = 0
 
@@ -698,6 +724,15 @@ def validate_all() -> list[JobListing]:
                     raw.title,
                 )
                 rejected_dropped_domain += 1
+                continue
+
+            if not _title_has_tech_signal(raw.title, role_categories_map):
+                logger.info(
+                    "Rejected (no tech role signal): %s — %s",
+                    raw.company,
+                    raw.title,
+                )
+                rejected_no_tech_signal += 1
                 continue
 
             # Enrich via AI (sync call — Gemini client is synchronous)
@@ -859,12 +894,14 @@ def validate_all() -> list[JobListing]:
     logger.info(
         "Validation complete: %d validated, %d skipped (existing), "
         "%d rejected (not internship), %d rejected (wrong season), "
-        "%d rejected (dropped domain), %d rejected (low confidence), %d errors",
+        "%d rejected (dropped domain), %d rejected (no tech signal), "
+        "%d rejected (low confidence), %d errors",
         len(validated),
         skipped_existing,
         rejected_not_internship,
         rejected_wrong_season,
         rejected_dropped_domain,
+        rejected_no_tech_signal,
         rejected_low_confidence,
         errors,
     )

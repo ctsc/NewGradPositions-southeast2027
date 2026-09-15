@@ -1,0 +1,312 @@
+{
+  "Akamai": {
+    "url": "https://www.akamai.com/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Yum! Brands": {
+    "url": "https://jobs.yum.com/",
+    "status": 200,
+    "info": "https://jobs.yum.com/"
+  },
+  "AIG": {
+    "url": "https://aig.wd1.myworkdayjobs.com/aig",
+    "status": 200,
+    "info": "https://aig.wd1.myworkdayjobs.com/aig"
+  },
+  "nCino": {
+    "url": "https://boards.greenhouse.io/ncino",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Hexagon": {
+    "url": "https://hexagon.com/about/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Alteryx": {
+    "url": "https://www.alteryx.com/about-us/careers",
+    "status": 200,
+    "info": "https://www.alteryx.com/about-us/careers"
+  },
+  "Zillow": {
+    "url": "https://www.zillowgroup.com/careers/",
+    "status": 200,
+    "info": "https://www.zillow.com/careers/"
+  },
+  "BMW Manufacturing": {
+    "url": "https://www.bmwgroup.jobs/us/en/locations/location-spartanburg.html",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Toyota North America": {
+    "url": "https://toyota.wd503.myworkdayjobs.com/TMNA",
+    "status": 200,
+    "info": "https://toyota.wd503.myworkdayjobs.com/TMNA"
+  },
+  "Nissan North America": {
+    "url": "https://www.nissanmotor.jobs/americas/",
+    "status": 200,
+    "info": "https://www.nissanmotor.jobs/americas/"
+  },
+  "American Airlines": {
+    "url": "https://jobs.aa.com/search/",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Gartner": {
+    "url": "https://gartner.wd5.myworkdayjobs.com/Gartner_Careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "KMS Technology": {
+    "url": "https://www.kms-technology.com/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Mercedes-Benz R&D North America": {
+    "url": "https://jobs.lever.co/MBRDNA",
+    "status": 200,
+    "info": "https://jobs.lever.co/MBRDNA"
+  },
+  "Digital Realty": {
+    "url": "https://careers.digitalrealty.com/",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Iron Mountain": {
+    "url": "https://jobs.ironmountain.com/",
+    "status": 200,
+    "info": "https://ironmountain.jobs/"
+  },
+  "Georgia Power": {
+    "url": "https://www.georgiapower.com/company/careers.html",
+    "status": 200,
+    "info": "https://www.georgiapower.com/about/company/careers.html?cid=web_aem_phase-1"
+  },
+  "Newmark": {
+    "url": "https://www.nmrk.com/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Primerica": {
+    "url": "https://primerica.wd1.myworkdayjobs.com/PRI",
+    "status": 200,
+    "info": "https://primerica.wd1.myworkdayjobs.com/PRI"
+  },
+  "PulteGroup": {
+    "url": "https://www.pultegroupinc.com/careers/default.aspx",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Ameris Bank": {
+    "url": "https://www.amerisbank.com/About-Us/Careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Kyriba": {
+    "url": "https://www.kyriba.com/company/careers/",
+    "status": 200,
+    "info": "https://www.kyriba.com/company/careers/"
+  },
+  "Planful": {
+    "url": "https://www.planful.com/company/careers/",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Couchbase": {
+    "url": "https://www.couchbase.com/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "X Corp": {
+    "url": "https://careers.x.com/",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Manheim": {
+    "url": "https://jobs.coxenterprises.com/",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Kelley Blue Book": {
+    "url": "https://jobs.coxenterprises.com/",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "AutoTrader": {
+    "url": "https://jobs.coxenterprises.com/",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Volkswagen Group of America": {
+    "url": "https://www.volkswagengroupofamerica.com/careers",
+    "status": 200,
+    "info": "https://www.volkswagengroupofamerica.com/careers"
+  },
+  "Audi of America": {
+    "url": "https://www.audi.com/en/careers.html",
+    "status": 200,
+    "info": "https://www.audi.com/en/careers-at-audidriven-by-tech-driven-by-people-17124"
+  },
+  "Volvo Cars USA": {
+    "url": "https://jobs.volvocars.com/",
+    "status": 200,
+    "info": "https://jobs.volvocars.com/"
+  },
+  "Linde": {
+    "url": "https://lindecareers.com/",
+    "status": 200,
+    "info": "https://www.lindecareers.com/en/"
+  },
+  "Saint-Gobain": {
+    "url": "https://www.saint-gobain-northamerica.com/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Daikin": {
+    "url": "https://www.daikin.com/careers",
+    "status": 200,
+    "info": "https://www.daikin.com/careers"
+  },
+  "Corning": {
+    "url": "https://corningjobs.corning.com/",
+    "status": 200,
+    "info": "https://corningjobs.corning.com/"
+  },
+  "PPG Industries": {
+    "url": "https://careers.ppg.com/us/en/",
+    "status": 200,
+    "info": "https://careers.ppg.com/us/en/"
+  },
+  "Penske Logistics": {
+    "url": "https://www.gopenske.com/careers/",
+    "status": 200,
+    "info": "https://penske.jobs/"
+  },
+  "Knight-Swift Transportation": {
+    "url": "https://www.knighttrans.com/careers/",
+    "status": 200,
+    "info": "https://www.knighttrans.com/office-careers/"
+  },
+  "RXO": {
+    "url": "https://rxo.wd501.myworkdayjobs.com/rxojobs",
+    "status": 200,
+    "info": "https://rxo.wd501.myworkdayjobs.com/rxojobs"
+  },
+  "RH": {
+    "url": "https://rh.com/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Puma": {
+    "url": "https://about.puma.com/en/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Levi Strauss": {
+    "url": "https://levistraussandco.wd5.myworkdayjobs.com/External",
+    "status": 200,
+    "info": "https://levistraussandco.wd5.myworkdayjobs.com/External"
+  },
+  "Roper Technologies": {
+    "url": "https://www.ropertech.com/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Worldpay": {
+    "url": "https://jobs.globalpayments.com/",
+    "status": 200,
+    "info": "https://jobs.globalpayments.com/"
+  },
+  "Trimble": {
+    "url": "https://careers.trimble.com/",
+    "status": 200,
+    "info": "https://www.trimble.com/en/careers"
+  },
+  "Eaton": {
+    "url": "https://jobs.eaton.com/",
+    "status": 200,
+    "info": "https://eaton.eightfold.ai/careers"
+  },
+  "CME Group": {
+    "url": "https://www.cmegroup.com/careers.html",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "TransUnion": {
+    "url": "https://transunion.wd5.myworkdayjobs.com/TransUnion",
+    "status": 200,
+    "info": "https://transunion.wd5.myworkdayjobs.com/TransUnion"
+  },
+  "Bayer": {
+    "url": "https://jobs.bayer.com/",
+    "status": 200,
+    "info": "https://jobs.bayer.com/"
+  },
+  "Mitsubishi Heavy Industries": {
+    "url": "https://www.mhi.com/company/employment",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Caterpillar": {
+    "url": "https://cat.wd5.myworkdayjobs.com/CaterpillarCareers",
+    "status": 200,
+    "info": "https://cat.wd5.myworkdayjobs.com/CaterpillarCareers"
+  },
+  "HCA Healthcare": {
+    "url": "https://careers.hcahealthcare.com/",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "McDonald's": {
+    "url": "https://mcdonalds.wd5.myworkdayjobs.com/McDonalds",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Ericsson": {
+    "url": "https://jobs.ericsson.com/",
+    "status": 200,
+    "info": "https://jobs.ericsson.com/careers"
+  },
+  "Ameris Bancorp": {
+    "url": "https://www.amerisbank.com/About-Us/Careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Nutanix": {
+    "url": "https://www.nutanix.com/company/careers",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Carvana": {
+    "url": "https://www.carvana.com/jobs",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Cummins": {
+    "url": "https://cummins.jobs/",
+    "status": 200,
+    "info": "https://cummins.jobs/"
+  },
+  "EPAM Systems": {
+    "url": "https://anywhere.epam.com/jobs",
+    "status": 200,
+    "info": "https://careers.epam.com/en/jobs?1789291584="
+  },
+  "Ciena": {
+    "url": "https://ciena.wd5.myworkdayjobs.com/Careers",
+    "status": 200,
+    "info": "https://ciena.wd5.myworkdayjobs.com/Careers"
+  },
+  "Acuity Brands": {
+    "url": "https://acuitybrands.wd1.myworkdayjobs.com/AcuityBrands",
+    "status": "FAIL",
+    "info": "none ok"
+  },
+  "Hitachi": {
+    "url": "https://www.hitachi.com/en/careers/",
+    "status": "FAIL",
+    "info": "none ok"
+  }
+}
