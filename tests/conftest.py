@@ -110,8 +110,8 @@ def full_config_dict():
             "keywords_include": ["intern", "internship"],
             "keywords_exclude": ["senior", "staff"],
             "role_categories": {
-                "swe": ["software engineer", "backend"],
-                "ml_ai": ["machine learning"],
+                "swe": ["software engineer", "backend", "machine learning"],
+                "pm": ["product manager"],
             },
             "exclude_companies": ["Revature"],
         },

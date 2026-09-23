@@ -22,10 +22,13 @@ from scripts.utils.models import (
     RawListing,
 )
 from scripts.validate import (
+    _extract_date_posted,
     _generate_listing_id,
+    _get_existing_urls,
     _infer_category_from_title,
     _is_dropped_category,
     _is_dropped_domain_title,
+    _load_archived_urls_and_hashes,
     _map_category,
     _map_industry,
     _map_sponsorship,
@@ -153,6 +156,7 @@ def _build_entry_level_listing(
         open_to_international=metadata.get("open_to_international", False),
         date_added=today,
         date_last_verified=today,
+        date_posted=_extract_date_posted(raw),
         source=raw.source,
         status=ListingStatus.OPEN,
         tech_stack=metadata.get("tech_stack", []),
@@ -190,6 +194,25 @@ def validate_entry_level() -> list[JobListing]:
 
     db = _load_existing_database()
     existing_hashes = _get_existing_hashes(db)
+    existing_urls = _get_existing_urls(db)
+    archived_hashes, archived_urls = _load_archived_urls_and_hashes()
+    # Prefer entry-level archive when present
+    el_archived = DATA_DIR / "entry_level_archived.json"
+    if el_archived.exists():
+        try:
+            with open(el_archived, "r", encoding="utf-8") as f:
+                raw_arch = json.load(f)
+            from scripts.utils.url_normalize import normalize_apply_url
+
+            for listing in raw_arch.get("listings") or []:
+                if "id" in listing:
+                    archived_hashes.add(listing["id"])
+                if "apply_url" in listing:
+                    archived_urls.add(normalize_apply_url(str(listing["apply_url"])))
+        except (OSError, json.JSONDecodeError):
+            pass
+    existing_hashes |= archived_hashes
+    existing_urls |= archived_urls
 
     try:
         config = get_config()
@@ -232,11 +255,25 @@ def validate_entry_level() -> list[JobListing]:
         config_industries = {}
 
     for raw in raw_listings:
+        from scripts.utils.title_filters import is_excluded_role_title
+        from scripts.utils.url_normalize import normalize_apply_url
+
         if raw.content_hash in existing_hashes:
+            skipped_existing += 1
+            continue
+        if normalize_apply_url(raw.url) in existing_urls:
             skipped_existing += 1
             continue
 
         try:
+            if is_excluded_role_title(raw.title):
+                logger.info(
+                    "Rejected (excluded title): %s — %s",
+                    raw.company, raw.title,
+                )
+                rejected_dropped_domain += 1
+                continue
+
             if _is_dropped_domain_title(raw.title):
                 logger.info(
                     "Rejected (dropped domain): %s — %s",

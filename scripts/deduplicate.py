@@ -13,6 +13,7 @@ from thefuzz import fuzz
 from scripts.utils.config import PROJECT_ROOT
 from scripts.utils.db_io import load_database, save_database
 from scripts.utils.models import JobListing, JobsDatabase
+from scripts.utils.url_normalize import normalize_apply_url
 
 logger = logging.getLogger(__name__)
 
@@ -125,7 +126,7 @@ def _dedup_by_url(
     removed = 0
 
     for listing in listings:
-        url_key = str(listing.apply_url)
+        url_key = normalize_apply_url(str(listing.apply_url))
         if url_key in seen:
             existing = seen[url_key]
             if listing.date_added > existing.date_added:

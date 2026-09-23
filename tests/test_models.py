@@ -43,7 +43,13 @@ class TestInternSeason:
 
 class TestRoleCategory:
     def test_all_values(self):
-        expected = {"swe", "ml_ai", "data_science", "quant", "pm", "product_engineer", "hardware", "other"}
+        expected = {
+            "swe",
+            "pm",
+            "program_manager",
+            "business_analyst",
+            "other",
+        }
         assert {e.value for e in RoleCategory} == expected
 
     def test_str_enum(self):
@@ -52,11 +58,33 @@ class TestRoleCategory:
 
     def test_from_value(self):
         assert RoleCategory("swe") is RoleCategory.SWE
-        assert RoleCategory("ml_ai") is RoleCategory.ML_AI
+        assert RoleCategory("program_manager") is RoleCategory.PROGRAM_MANAGER
 
     def test_invalid_value(self):
         with pytest.raises(ValueError):
             RoleCategory("invalid_category")
+
+    def test_legacy_normalize_on_listing(self):
+        from datetime import date
+
+        from scripts.utils.models import ListingStatus, SponsorshipStatus
+
+        job = JobListing(
+            id="abc",
+            company="Acme",
+            company_slug="acme",
+            role="ML Intern",
+            category="ml_ai",
+            locations=["Atlanta, GA"],
+            apply_url="https://example.com/job",
+            date_added=date.today(),
+            date_last_verified=date.today(),
+            source="test",
+            status=ListingStatus.OPEN,
+            sponsorship=SponsorshipStatus.UNKNOWN,
+        )
+        assert job.category is RoleCategory.SWE
+        assert job.date_posted is None
 
 
 class TestSponsorshipStatus:
@@ -243,10 +271,10 @@ class TestJobListing:
         with pytest.raises(ValidationError):
             JobListing(**sample_job_listing_data)
 
-    def test_invalid_category(self, sample_job_listing_data):
+    def test_invalid_category_coerces_to_other(self, sample_job_listing_data):
         sample_job_listing_data["category"] = "not_a_category"
-        with pytest.raises(ValidationError):
-            JobListing(**sample_job_listing_data)
+        job = JobListing(**sample_job_listing_data)
+        assert job.category is RoleCategory.OTHER
 
     def test_invalid_apply_url(self, sample_job_listing_data):
         sample_job_listing_data["apply_url"] = "not-a-valid-url"

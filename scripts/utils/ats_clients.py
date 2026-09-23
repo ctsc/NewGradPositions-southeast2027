@@ -29,6 +29,10 @@ from scripts.utils.config import (
 )
 from scripts.utils.models import RawListing
 from scripts.utils.posting_age import is_within_max_age
+from scripts.utils.title_filters import (
+    title_matches_exclude as _title_matches_exclude,
+    title_matches_include as _title_matches_include,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -69,21 +73,6 @@ def _slugify(name: str) -> str:
     slug = name.lower().strip()
     slug = re.sub(r"[^a-z0-9]+", "-", slug)
     return slug.strip("-")
-
-
-def _title_matches_include(title: str, keywords: list[str]) -> bool:
-    """Return True if the title contains at least one include keyword (word-boundary match)."""
-    title_lower = title.lower()
-    for kw in keywords:
-        if re.search(r'\b' + re.escape(kw) + r'\b', title_lower):
-            return True
-    return False
-
-
-def _title_matches_exclude(title: str, keywords: list[str]) -> bool:
-    """Return True if the title contains any exclude keyword."""
-    title_lower = title.lower()
-    return any(kw in title_lower for kw in keywords)
 
 
 def _include_keywords_are_internship(keywords: list[str]) -> bool:

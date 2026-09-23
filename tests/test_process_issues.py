@@ -236,22 +236,22 @@ class TestMapCategory:
         assert _map_category("Software Engineering") == RoleCategory.SWE
 
     def test_ml_ai(self):
-        assert _map_category("ML / AI") == RoleCategory.ML_AI
+        assert _map_category("ML / AI") == RoleCategory.SWE
 
     def test_ml_ai_legacy(self):
-        assert _map_category("ML / AI / Data Science") == RoleCategory.ML_AI
+        assert _map_category("ML / AI / Data Science") == RoleCategory.SWE
 
     def test_product_engineering(self):
-        assert _map_category("Product Engineering") == RoleCategory.PRODUCT_ENGINEER
+        assert _map_category("Product Engineering") == RoleCategory.SWE
 
     def test_quant(self):
-        assert _map_category("Quantitative Finance") == RoleCategory.QUANT
+        assert _map_category("Quantitative Finance") == RoleCategory.OTHER
 
     def test_pm(self):
         assert _map_category("Product Management") == RoleCategory.PM
 
     def test_hardware(self):
-        assert _map_category("Hardware Engineering") == RoleCategory.HARDWARE
+        assert _map_category("Hardware Engineering") == RoleCategory.OTHER
 
     def test_other(self):
         assert _map_category("Other") == RoleCategory.OTHER
@@ -373,7 +373,7 @@ class TestBuildJobListing:
         }
         job = _build_job_listing(parsed)
         assert job.requires_advanced_degree is True
-        assert job.category == RoleCategory.ML_AI
+        assert job.category == RoleCategory.SWE
 
     def test_open_to_international_flag(self):
         parsed = {
@@ -776,12 +776,12 @@ class TestProcessIssues:
     async def test_category_mapping_all_values(self):
         """All CATEGORY_MAP values map correctly."""
         assert _map_category("Software Engineering") == RoleCategory.SWE
-        assert _map_category("ML / AI") == RoleCategory.ML_AI
-        assert _map_category("ML / AI / Data Science") == RoleCategory.ML_AI
-        assert _map_category("Product Engineering") == RoleCategory.PRODUCT_ENGINEER
-        assert _map_category("Quantitative Finance") == RoleCategory.QUANT
+        assert _map_category("ML / AI") == RoleCategory.SWE
+        assert _map_category("ML / AI / Data Science") == RoleCategory.SWE
+        assert _map_category("Product Engineering") == RoleCategory.SWE
+        assert _map_category("Quantitative Finance") == RoleCategory.OTHER
         assert _map_category("Product Management") == RoleCategory.PM
-        assert _map_category("Hardware Engineering") == RoleCategory.HARDWARE
+        assert _map_category("Hardware Engineering") == RoleCategory.OTHER
         assert _map_category("Other") == RoleCategory.OTHER
 
     @pytest.mark.asyncio

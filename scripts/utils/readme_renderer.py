@@ -23,18 +23,32 @@ logger = logging.getLogger(__name__)
 # Category display order and metadata
 CATEGORY_INFO: list[tuple[RoleCategory, str, str, str]] = [
     (RoleCategory.SWE, "Software Engineering", "-software-engineering", "💻"),
-    (RoleCategory.DATA_SCIENCE, "Data Engineering", "-data-engineering", "📊"),
-    (RoleCategory.PRODUCT_ENGINEER, "Product Engineering", "-product-engineering", "🛠️"),
-    (RoleCategory.PM, "Product / Project Management", "-product--project-management", "📱"),
-    (RoleCategory.ML_AI, "ML / AI", "-ml--ai", "🤖"),
+    (RoleCategory.PM, "Product Management", "-product-management", "📱"),
+    (
+        RoleCategory.PROGRAM_MANAGER,
+        "Program Management",
+        "-program-management",
+        "🗂️",
+    ),
+    (
+        RoleCategory.BUSINESS_ANALYST,
+        "Business Analyst",
+        "-business-analyst",
+        "📈",
+    ),
     (RoleCategory.OTHER, "Other", "-other", "🔹"),
 ]
 
-# Categories removed from display — fold into OTHER if any slip through
-_FOLDED_CATEGORIES: set[RoleCategory] = {
-    RoleCategory.QUANT,
-    RoleCategory.HARDWARE,
-}
+# Entry-level visual groupings within the single README
+EL_ENGINEERING_CATEGORIES: tuple[RoleCategory, ...] = (RoleCategory.SWE,)
+EL_PRODUCT_BUSINESS_CATEGORIES: tuple[RoleCategory, ...] = (
+    RoleCategory.PM,
+    RoleCategory.PROGRAM_MANAGER,
+    RoleCategory.BUSINESS_ANALYST,
+)
+
+# Legacy categories fold into OTHER if any slip through older data
+_FOLDED_CATEGORIES: set[RoleCategory] = set()
 
 SEASON_BADGES: dict[str, str] = {
     "summer_2026": "S26",
@@ -176,7 +190,11 @@ def _format_listing_row(
         role = f"{role} {''.join(flags)}"
 
     locations = _format_locations(listing.locations)
-    date_str = _format_relative_date(listing.date_added)
+    added_str = _format_relative_date(listing.date_added)
+    if listing.date_posted is not None:
+        posted_str = _format_relative_date(listing.date_posted)
+    else:
+        posted_str = "not found"
     apply_url = str(listing.apply_url)
 
     if listing.status == ListingStatus.CLOSED:
@@ -192,7 +210,7 @@ def _format_listing_row(
     parts.append(locations)
     if include_season:
         parts.append(_format_season(listing.season))
-    parts.extend([apply_link, date_str])
+    parts.extend([apply_link, added_str, posted_str])
 
     return "| " + " | ".join(parts) + " |"
 
@@ -240,8 +258,8 @@ def _render_category_section(
     if include_season:
         headers.append("Season")
         dividers.append("--------")
-    headers.extend(["Apply", "Posted"])
-    dividers.extend(["-------", "--------"])
+    headers.extend(["Apply", "Added", "Posted"])
+    dividers.extend(["-------", "-------", "--------"])
 
     lines.append("| " + " | ".join(headers) + " |")
     lines.append("|" + "|".join(dividers) + "|")
@@ -395,9 +413,12 @@ def _filter_internships(
 
 
 def _is_displayable_listing(listing: JobListing) -> bool:
-    """Hide dropped-domain titles still present in stored job data."""
+    """Hide dropped-domain and excluded titles still present in stored job data."""
     from scripts.validate import _is_dropped_domain_title
+    from scripts.utils.title_filters import is_excluded_role_title
 
+    if is_excluded_role_title(listing.role):
+        return False
     return not _is_dropped_domain_title(listing.role)
 
 
@@ -419,15 +440,14 @@ def render_readme(
     jobs_db: JobsDatabase,
     entry_level_db: JobsDatabase | None = None,
 ) -> str:
-    """Render a complete README.md from internship and entry-level databases.
+    """Render a README.md of full-time new-grad / early-career roles only.
 
-    Entry-level full-time roles are listed first; internships follow.
-    Only includes listings in the Southeast region (GA, FL, AL, TX, SC, NC, TN).
-    Internship rows are limited to active seasons.
+    Internships are no longer tracked. ``jobs_db`` is kept for call-site
+    compatibility but is ignored. Only Southeast listings are shown.
 
     Args:
-        jobs_db: Internship jobs database.
-        entry_level_db: Optional entry-level jobs database.
+        jobs_db: Unused (legacy internship DB). Timestamp falls back to EL DB.
+        entry_level_db: Entry-level / full-time jobs database.
 
     Returns:
         A string containing the full README markdown.
@@ -439,28 +459,22 @@ def render_readme(
         logger.warning("Could not load config, using defaults for README rendering")
         repo = "ctsc/atlanta-tech-internships-2026"
 
-    active_seasons = _get_active_seasons()
-    jobs_db.compute_stats()
-    listings = [
-        x for x in _filter_internships(jobs_db.listings, active_seasons)
-        if _is_displayable_listing(x)
-    ]
-    raw_el = entry_level_db.listings if entry_level_db is not None else []
+    # Prefer entry_level_db; fall back to jobs_db for callers/tests that only
+    # pass a single database of full-time listings.
+    if entry_level_db is not None:
+        raw_el = entry_level_db.listings
+        stamp_source = entry_level_db
+    else:
+        raw_el = jobs_db.listings
+        stamp_source = jobs_db
     el_listings = [x for x in raw_el if _is_displayable_listing(x)]
 
     from datetime import timezone, timedelta
-    est = timezone(timedelta(hours=-5))
-    last_updated_est = jobs_db.last_updated.replace(tzinfo=timezone.utc).astimezone(est)
-    timestamp = last_updated_est.strftime("%B %d, %Y at %I:%M %p EST")
 
-    category_counts: dict[RoleCategory, int] = {}
-    for cat, _, _, _ in CATEGORY_INFO:
-        count = _count_open(listings, cat, active_seasons)
-        if cat == RoleCategory.OTHER:
-            for folded in _FOLDED_CATEGORIES:
-                count += _count_open(listings, folded, active_seasons)
-        category_counts[cat] = count
-    total_open = sum(category_counts.values())
+    stamp_source.compute_stats()
+    est = timezone(timedelta(hours=-5))
+    last_updated_est = stamp_source.last_updated.replace(tzinfo=timezone.utc).astimezone(est)
+    timestamp = last_updated_est.strftime("%B %d, %Y at %I:%M %p EST")
 
     el_ga_count = _count_open_georgia(el_listings)
     el_total = len([
@@ -468,7 +482,6 @@ def render_readme(
         if x.status == ListingStatus.OPEN and _is_southeast_listing(x)
     ])
     el_big_tech_count = _count_open_faang(el_listings)
-    graduate_count = _count_open_graduate(listings, active_seasons)
 
     el_category_counts: dict[RoleCategory, int] = {}
     for cat, _, _, _ in CATEGORY_INFO:
@@ -481,7 +494,7 @@ def render_readme(
     issue_url = f"https://github.com/{repo}/issues/new?template=new-internship.yml"
 
     parts: list[str] = []
-    parts.append("# Atlanta Tech Internships 🚀")
+    parts.append("# Atlanta Tech Full-Time Roles 🚀")
     parts.append("")
     parts.append(f"> 🤖 **Auto-updated every 6 hours** | Last updated: {timestamp}")
     parts.append(">")
@@ -491,8 +504,14 @@ def render_readme(
     parts.append("")
     parts.append(
         "Use this repo to discover and track **May 2027 new-grad / early-career full-time** "
-        "roles (SWE, platform, data engineering, ML/AI, product & project management) "
-        "across Georgia and the Southeast — plus **Spring / Summer 2027 tech internships**."
+        "roles (software engineering, product management, program management, business analyst) "
+        "across Georgia and the Southeast."
+    )
+    parts.append("")
+    parts.append(
+        "Table columns: **Added** is when we listed the role on this board; "
+        "**Posted** is the employer opening date when known (otherwise `not found`). "
+        "We only keep roles with a known employer post date within the last **14 days**."
     )
     parts.append("")
     parts.append(
@@ -502,22 +521,20 @@ def render_readme(
     parts.append("---")
     parts.append("")
 
-    # --- Stats Table (entry-level first) ---
     parts.append("### 📊 Stats")
     parts.append("")
     parts.append("| Category | Open Roles |")
     parts.append("|----------|-----------|")
-    parts.append(f"| 💼 [Entry-Level (Southeast)](#-entry-level-roles) | {el_total} |")
-    parts.append(f"| 💼 [Entry-Level Roles in GA](#-entry-level-roles-in-ga) | {el_ga_count} |")
+    parts.append(f"| 💼 [Full-Time (Southeast)](#-entry-level-roles) | {el_total} |")
+    parts.append(f"| 💼 [Roles in GA](#-entry-level-roles-in-ga) | {el_ga_count} |")
     parts.append(
-        f"| 🔥 [Entry-Level Big Tech](#-entry-level-big-tech-in-the-southeast) | {el_big_tech_count} |"
+        f"| 🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | {el_big_tech_count} |"
     )
     _EL_STAT_ANCHORS: dict[RoleCategory, str] = {
         RoleCategory.SWE: "-entry-level-software-engineering",
-        RoleCategory.DATA_SCIENCE: "-entry-level-data-engineering",
-        RoleCategory.PRODUCT_ENGINEER: "-entry-level-product-engineering",
-        RoleCategory.PM: "-entry-level-product--project-management",
-        RoleCategory.ML_AI: "-entry-level-ml--ai",
+        RoleCategory.PM: "-entry-level-product-management",
+        RoleCategory.PROGRAM_MANAGER: "-entry-level-program-management",
+        RoleCategory.BUSINESS_ANALYST: "-entry-level-business-analyst",
         RoleCategory.OTHER: "-entry-level-other",
     }
     for cat, title, _, emoji in CATEGORY_INFO:
@@ -525,31 +542,18 @@ def render_readme(
         if count == 0:
             continue
         anchor = _EL_STAT_ANCHORS[cat]
-        parts.append(f"| {emoji} [Entry-Level {title}](#{anchor}) | {count} |")
-
-    for cat, title, anchor, emoji in CATEGORY_INFO:
-        count = category_counts[cat]
-        if cat == RoleCategory.OTHER and count == 0:
-            continue
-        parts.append(f"| {emoji} [{title} Internships](#{anchor}) | {count} |")
-
-    big_tech_count = _count_open_faang(listings, active_seasons)
-    georgia_count = _count_open_georgia(listings, active_seasons)
-    parts.append(f"| 🔥 [Big Tech Internships](#-big-tech-in-the-southeast) | {big_tech_count} |")
-    parts.append(f"| 🍑 [Internships in GA](#-roles-open-in-ga) | {georgia_count} |")
-    parts.append(f"| 🎓 Graduate-Friendly Internships | {graduate_count} |")
-    parts.append(f"| **Total Internships** | **{total_open}** |")
+        parts.append(f"| {emoji} [{title}](#{anchor}) | {count} |")
+    parts.append(f"| **Total Open** | **{el_total}** |")
     parts.append("")
     parts.append("---")
     parts.append("")
 
-    # --- Entry-Level Sections (lead the board) ---
     parts.append("## 💼 Entry-Level Roles")
     parts.append("")
     parts.append(
-        "Full-time new-grad and early-career CS / engineering roles "
-        "(SWE, platform, data, ML/AI, product & project management — "
-        "SWE / SWE I / SWE II, ~0–2 years). Georgia and Southeast focused."
+        "Full-time new-grad and early-career roles "
+        "(software engineering, product management, program management, business analyst — "
+        "roughly 0–2 years). Georgia and Southeast focused."
     )
     parts.append("")
 
@@ -574,7 +578,11 @@ def render_readme(
     parts.append("---")
     parts.append("")
 
+    parts.append("### Engineering")
+    parts.append("")
     for cat, title, anchor, emoji in CATEGORY_INFO:
+        if cat not in EL_ENGINEERING_CATEGORIES:
+            continue
         cat_listings = [
             x for x in _category_listings(el_listings, cat)
             if _is_southeast_listing(x)
@@ -589,79 +597,50 @@ def render_readme(
         parts.append("---")
         parts.append("")
 
-    # --- Internship Sections ---
-    parts.append("## 🎓 Internships")
+    parts.append("### Product & Business")
     parts.append("")
-    parts.append(
-        "Spring 2027 / Summer 2027 tech internships "
-        "(software, data, ML/AI, product & project management)."
-    )
-    parts.append("")
-
-    ga_listings = [
-        x for x in listings
-        if _is_georgia_listing(x)
-    ]
-    ga_section = _render_category_section(
-        RoleCategory.OTHER, "🍑", "Roles Open in GA", ga_listings,
-        include_season=True, include_level=True,
-    )
-    parts.append(ga_section)
-    parts.append("---")
-    parts.append("")
-
-    big_tech_listings = [
-        x for x in listings
-        if x.is_faang_plus and _is_southeast_listing(x)
-    ]
-    big_tech_section = _render_category_section(
-        RoleCategory.SWE, "🔥", "Big Tech in the Southeast", big_tech_listings,
-        include_season=True, include_level=True,
-    )
-    parts.append(big_tech_section)
-    parts.append("---")
-    parts.append("")
-
     for cat, title, anchor, emoji in CATEGORY_INFO:
+        if cat not in EL_PRODUCT_BUSINESS_CATEGORIES and cat != RoleCategory.OTHER:
+            continue
+        if cat in EL_ENGINEERING_CATEGORIES:
+            continue
         cat_listings = [
-            x for x in _category_listings(listings, cat)
+            x for x in _category_listings(el_listings, cat)
             if _is_southeast_listing(x)
         ]
-        if cat == RoleCategory.OTHER and not cat_listings:
+        if not cat_listings:
             continue
         section = _render_category_section(
-            cat, emoji, title, cat_listings,
-            include_season=True, include_level=True,
+            cat, emoji, f"Entry-Level {title}", cat_listings,
+            include_season=False, include_level=False, include_seniority=True,
         )
         parts.append(section)
         parts.append("---")
         parts.append("")
 
-    # --- How This Works ---
     parts.append("## How This Works")
     parts.append("")
     parts.append("This repo is **automatically maintained by AI**. Every 6 hours:")
-    parts.append("1. Scripts scan 100+ company career pages and job board APIs for entry-level and internship roles")
-    parts.append("2. Gemini AI validates May 2027 new-grad / early-career full-time roles and Spring/Summer 2027 internships")
+    parts.append("1. Scripts scan company career pages and job board APIs for new-grad / early-career full-time roles")
+    parts.append("2. Gemini AI validates May 2027 new-grad / early-career full-time roles")
     parts.append("3. Dead links are detected and removed")
-    parts.append("4. The README is regenerated with fresh data")
+    parts.append("4. This README is regenerated and committed")
     parts.append("")
-
-    # --- Contributing ---
     parts.append("## Contributing")
     parts.append("")
-    parts.append(f"Found a listing we missed? [Submit an issue]({issue_url})!")
+    parts.append(
+        f"Found a role we missed? [Submit an issue]({issue_url})!"
+    )
     parts.append("")
     parts.append("---")
     parts.append("")
     parts.append("⭐ **Star this repo** to stay updated!")
     parts.append("")
 
-    readme = "\n".join(parts)
+    result = "\n".join(parts)
     logger.info(
-        "README rendered: %d internship listings, %d entry-level, %d open internships",
-        len(listings),
+        "README rendered: %d entry-level, %d open full-time (SE)",
         len(el_listings),
-        total_open,
+        el_total,
     )
-    return readme
+    return result

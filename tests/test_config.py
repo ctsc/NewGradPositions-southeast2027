@@ -319,11 +319,18 @@ class TestLoadConfig:
         assert config.total_sources >= 100
         assert len(config.georgia_focus.priority_locations) >= 10
         assert config.ai.model.startswith("gemini-")
-        assert config.entry_level_filters.max_posting_age_days == 45
+        assert config.entry_level_filters.max_posting_age_days == 14
         assert any(s.entry_level_url for s in config.scrape_sources)
-        assert "data engineer" in config.filters.role_categories.get("data_science", [])
-        assert "project manager" in config.filters.role_categories.get("pm", [])
+        assert "data engineer" in config.filters.role_categories.get("swe", [])
+        assert "project manager" in config.filters.role_categories.get(
+            "program_manager", []
+        )
+        assert "business analyst" in config.filters.role_categories.get(
+            "business_analyst", []
+        )
         assert "technology intern" not in config.filters.role_categories.get("swe", [])
+        assert config.filters.max_posting_age_days == 14
+        assert config.entry_level_filters.max_posting_age_days == 14
 
     def test_load_config_returns_app_config_type(self, config_yaml_file):
         config = load_config(config_path=config_yaml_file)

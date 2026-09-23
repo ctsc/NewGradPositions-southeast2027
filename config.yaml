@@ -3048,6 +3048,9 @@ entry_level_github_monitors:
 - repo: SimplifyJobs/New-Grad-Positions
   branch: dev
   file: README.md
+- repo: jobright-ai/2026-Software-Engineer-New-Grad
+  branch: master
+  file: README.md
 filters:
   max_posting_age_days: 14
   keywords_include:
@@ -3065,6 +3068,9 @@ filters:
   - principal
   - director
   - engineering manager
+  - software engineering manager
+  - manager, software
+  - manager of engineering
   - hiring manager
   - office manager
   - lead engineer
@@ -3123,9 +3129,6 @@ filters:
   - sysadmin
   - systems administrator
   - network administrator
-  - data analyst
-  - business intelligence
-  - analytics intern
   - quant
   - quantitative
   role_categories:
@@ -3163,24 +3166,8 @@ filters:
     - product security
     - forward deployed
     - implementation engineer
-    product_engineer:
     - product engineer
     - product engineering
-    pm:
-    - product manager
-    - product management
-    - associate product manager
-    - apm
-    - pm intern
-    - product intern
-    - project manager
-    - project management
-    - technical project manager
-    - program manager
-    - technical program manager
-    - tpm
-    - associate project manager
-    ml_ai:
     - machine learning
     - ml engineer
     - ml intern
@@ -3196,12 +3183,33 @@ filters:
     - data scientist
     - research engineer
     - research scientist
-    data_science:
     - data engineer
     - analytics engineer
     - data engineering
     - data science
-    hardware: []
+    program_manager:
+    - program manager
+    - technical program manager
+    - tpm
+    - project manager
+    - project management
+    - technical project manager
+    - associate project manager
+    pm:
+    - product manager
+    - product management
+    - associate product manager
+    - apm
+    - pm intern
+    - product intern
+    business_analyst:
+    - business analyst
+    - business analysis
+    - associate business analyst
+    - ba intern
+    - data analyst
+    - business intelligence
+    - analytics intern
   exclude_companies:
   - Revature
   - Infosys
@@ -3209,7 +3217,7 @@ filters:
   - TCS
   - Cognizant
 entry_level_filters:
-  max_posting_age_days: 45
+  max_posting_age_days: 14
   keywords_include:
   - new grad
   - new graduate
@@ -3272,13 +3280,23 @@ entry_level_filters:
   - program manager
   - technical program manager
   - tpm
+  - business analyst
+  - associate business analyst
+  - data analyst
   keywords_exclude:
   - senior
   - staff
   - principal
   - lead
   - engineering manager
+  - software engineering manager
+  - manager, software
+  - manager of engineering
   - hiring manager
+  - office manager
+  - vice president
+  - technician
+  - customer experience associate
   - director
   - intern
   - internship
@@ -3317,8 +3335,6 @@ entry_level_filters:
   - human resources
   - hr intern
   - hr operations
-  - data analyst
-  - business intelligence
   - quant
   - quantitative
 ai:
@@ -3327,16 +3343,13 @@ ai:
   enrichment_prompt: "Analyze this job listing and extract structured metadata.\n\
     Return JSON only, no markdown, no explanation.\n\nCategory rules:\n- swe: software\
     \ engineering (backend, frontend, fullstack, cloud, devops, platform, SRE, mobile,\
-    \ solutions, SDET/QA automation, application/product security)\n- product_engineer:\
-    \ product engineer / product engineering roles\n- pm: product manager / product\
-    \ management / APM / project manager / technical project manager / program manager\
-    \ / TPM\n- ml_ai: ML engineer, AI engineer, LLM, deep learning, NLP,\
-    \ CV, research engineer;\n  also \"data scientist\" ONLY when the role is ML/AI\
-    \ modeling (not BI/analytics)\n- data_science: data engineer / analytics engineer\
-    \ / data engineering\n- other: anything else that is still a valid tech\
+    \ solutions, SDET/QA automation, application/product security)\n- pm: product manager / product\
+    \ management / APM\n- program_manager: program manager / TPM / project manager\
+    \ / technical project manager\n- business_analyst: business analyst / data analyst\
+    \ / BI roles\n- other: anything else that is still a valid tech\
     \ internship\nReject (set is_internship false) for: hardware, electrical, mechanical,\
     \ manufacturing, robotics, cybersecurity, IT support / help desk / SOC,\nfinance,\
-    \ marketing, HR, data analyst / BI / analytics-only, quant trading.\n\
+    \ marketing, HR, software engineering manager / engineering manager, quant trading.\n\
     \nIf a job description is provided, use it to determine:\n- remote_friendly: true\
     \ if the description mentions remote work, hybrid, or work-from-home options\n\
     - open_to_international: true if the description does NOT require US citizenship/permanent\
@@ -3345,7 +3358,7 @@ ai:
     - tech_stack: extract specific technologies mentioned in the description\n\n{\n\
     \  \"is_internship\": true/false,\n  \"season\": \"spring_2027|summer_2027|none\"\
     ,\n  \"start_date\": \"YYYY-MM-DD or YYYY-MM or null\",\n  \"end_date\": \"YYYY-MM-DD\
-    \ or YYYY-MM or null\",\n  \"category\": \"swe|ml_ai|pm|product_engineer|data_science|other\"\
+    \ or YYYY-MM or null\",\n  \"category\": \"swe|pm|program_manager|business_analyst|other\"\
     ,\n  \"locations\": [\"city, state abbreviation\"],\n  \"is_georgia\": true/false,\n\
     \  \"sponsorship\": \"sponsors|no_sponsorship|us_citizenship|unknown\",\n  \"\
     requires_advanced_degree\": true/false,\n  \"graduate_friendly\": true/false,\n\
@@ -3360,7 +3373,7 @@ ai:
     \ engineer, SDET/QA automation, solutions, application security — roughly 0-2 years).\n\
     Reject mid-level, senior, staff, or roles requiring more than 2 years of experience.\n\
     Reject hardware, electrical, mechanical, manufacturing, robotics, cybersecurity\
-    \ / SOC / IT support / help desk, finance, marketing, HR, data analyst/BI, quant.\n\
+    \ / SOC / IT support / help desk, finance, marketing, HR, quant. Reject software engineering manager / engineering manager.\n\
     Return JSON only, no markdown, no explanation.\n\nIf a job description is provided,\
     \ use it to determine:\n- remote_friendly: true if the description mentions remote\
     \ work, hybrid, or work-from-home options\n- open_to_international: true if the\
@@ -3371,10 +3384,10 @@ ai:
     \ grad programs), swe1 (Engineer I / SWE I),\n  swe2 (Engineer II / SWE II / 1-2\
     \ YOE), mid (3+ YOE or mid-level), senior (Senior/Staff/Lead)\n- max_years_required:\
     \ maximum years of experience required (number), or null if unspecified\n- category:\
-    \ swe|ml_ai|pm|product_engineer|data_science|other\n  (data scientist only as ml_ai when ML/AI\
-    \ modeling; pure analytics → is_entry_level false; data engineer → data_science)\n\n{\n  \"is_entry_level\"\
+    \ swe|pm|program_manager|business_analyst|other\n  (ML/AI and data engineer → swe; product manager → pm;\
+    \ program/project/TPM → program_manager; BA/data analyst → business_analyst)\n\n{\n  \"is_entry_level\"\
     : true/false,\n  \"is_internship\": false,\n  \"seniority\": \"new_grad|swe1|swe2|mid|senior\"\
-    ,\n  \"max_years_required\": null,\n  \"category\": \"swe|ml_ai|pm|product_engineer|data_science|other\"\
+    ,\n  \"max_years_required\": null,\n  \"category\": \"swe|pm|program_manager|business_analyst|other\"\
     ,\n  \"locations\": [\"city, state abbreviation\"],\n  \"is_georgia\": true/false,\n\
     \  \"sponsorship\": \"sponsors|no_sponsorship|us_citizenship|unknown\",\n  \"\
     requires_advanced_degree\": true/false,\n  \"remote_friendly\": true/false,\n\

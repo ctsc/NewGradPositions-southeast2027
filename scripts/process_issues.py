@@ -17,6 +17,7 @@ from scripts.utils.models import (
     JobListing,
     JobsDatabase,
     ListingStatus,
+    ListingType,
     RoleCategory,
     SponsorshipStatus,
 )
@@ -24,18 +25,20 @@ from scripts.utils.models import (
 logger = logging.getLogger(__name__)
 
 DATA_DIR = PROJECT_ROOT / "data"
-JOBS_PATH = DATA_DIR / "jobs.json"
+JOBS_PATH = DATA_DIR / "entry_level_jobs.json"
 
 # Mapping from issue form category strings to RoleCategory enum
 CATEGORY_MAP: dict[str, RoleCategory] = {
     "software engineering": RoleCategory.SWE,
-    "product engineering": RoleCategory.PRODUCT_ENGINEER,
+    "product engineering": RoleCategory.SWE,
     "product management": RoleCategory.PM,
-    "ml / ai": RoleCategory.ML_AI,
+    "program management": RoleCategory.PROGRAM_MANAGER,
+    "business analyst": RoleCategory.BUSINESS_ANALYST,
+    "ml / ai": RoleCategory.SWE,
     # Legacy labels (older issues)
-    "ml / ai / data science": RoleCategory.ML_AI,
-    "quantitative finance": RoleCategory.QUANT,
-    "hardware engineering": RoleCategory.HARDWARE,
+    "ml / ai / data science": RoleCategory.SWE,
+    "quantitative finance": RoleCategory.OTHER,
+    "hardware engineering": RoleCategory.OTHER,
     "other": RoleCategory.OTHER,
 }
 
@@ -301,10 +304,12 @@ def _build_job_listing(parsed: dict) -> JobListing:
         open_to_international=flags.get("open_to_international", False),
         date_added=today,
         date_last_verified=today,
+        date_posted=None,
         source="community",
         status=ListingStatus.OPEN,
         tech_stack=[],
-        season=config.project.season,
+        season="n/a",
+        listing_type=ListingType.ENTRY_LEVEL,
     )
 
 

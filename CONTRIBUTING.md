@@ -12,7 +12,7 @@ The easiest way to contribute is through our structured issue form:
    - **Role Title** — The exact title of the position
    - **Application URL** — A direct link to the application page
    - **Location(s)** — Where the internship is located (e.g., "Atlanta, GA / Remote")
-   - **Role Category** — Software Engineering, Product Engineering, Product / Project Management, Data Engineering, or ML/AI
+   - **Role Category** — Software Engineering, Product Management, Program Management, or Business Analyst
 3. Optionally check any applicable flags (sponsorship, citizenship, remote, advanced degree)
 4. Submit the issue
 
@@ -29,7 +29,7 @@ If everything checks out, the listing is added to the repo and your issue is clo
 
 ## Update Cycle
 
-The repo updates automatically **every 6 hours**. A morning email digest (via Resend) can notify the maintainer of newly added roles. Community submissions are processed when they are opened or labeled.
+The repo updates automatically **every 6 hours** (one full-time job board run). Community submissions are processed when they are opened or labeled.
 
 ## Company coverage
 
@@ -41,32 +41,34 @@ The Atlanta Top 500 seed (`data/atlanta_top_500.json`, from `data/Atlanta_Top_50
 
 **Geography:** Atlanta, Georgia, Southeast US, and Texas. Fully remote roles only count when a Georgia / Southeast / Texas location is also listed. Nationwide-only roles belong on SimplifyJobs, not here.
 
-**Entry-level (May 2027 new grads / early career, ~0–2 years) — primary focus:**
-- Software Engineering (SWE, frontend, backend, fullstack, mobile, platform, DevOps, cloud, SRE)
-- Data Engineering / Analytics Engineering
-- Product Engineering
-- Product Management and Project / Program Management (including TPM)
-- ML / AI (including AI engineering; ML-heavy data scientist roles OK)
+**Freshness:** Roles with a known employer post date older than **14 days** are not added. README **Added** is when we listed the role; **Posted** is the employer opening date (`not found` when unknown).
+
+**Entry-level (May 2027 new grads / early career, ~0–2 years):**
+- Software Engineering (SWE, frontend, backend, fullstack, mobile, platform, DevOps, cloud, SRE, ML/AI, data engineering)
+- Product Management (preferred among PM-family roles)
+- Program / Project Management (including TPM)
+- Business Analyst
 - SDET / QA automation, solutions / forward-deployed, application / product security
 
-**Internships (Spring 2027 / Summer 2027) — still tracked:**
-- Same tech role families as above
+We no longer track internships.
 
 ## What We Don't Track
 
+- Internships / co-ops
+- Senior / Sr / staff / principal / VP roles
+- Any manager title except Product Manager, Program Manager, and Project Manager
+- Technicians (including field service technician)
+- Customer experience associate
 - Hardware, electrical, mechanical, manufacturing, robotics
 - IT support / help desk / SOC / systems administration
 - Cybersecurity ops (application/product security engineering is OK)
-- Data analyst / BI / analytics-only and quant roles
+- Quant trading roles
 - Finance, marketing, HR, and other non-tech roles
-- Mid-level / senior / staff full-time roles (3+ years)
+- Mid-level full-time roles (3+ years)
 - Listings from known body shops (Revature, Infosys, Wipro, TCS, Cognizant)
-- Expired seasons (Summer 2026, Fall 2026)
 
 ## Questions?
 
 Open a regular issue (not the internship template) if you have questions, suggestions, or bug reports.
 
 Thank you for contributing!
-
-— [Carter](https://github.com/ctsc), President, IEEE @ Georgia State

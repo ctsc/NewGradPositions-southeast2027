@@ -12,6 +12,54 @@ _AGE_RE = re.compile(
     re.IGNORECASE,
 )
 
+_MONTH_DAY_RE = re.compile(
+    r"^\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{1,2})\s*$",
+    re.IGNORECASE,
+)
+
+_MONTH_MAP = {
+    "jan": 1,
+    "feb": 2,
+    "mar": 3,
+    "apr": 4,
+    "may": 5,
+    "jun": 6,
+    "jul": 7,
+    "aug": 8,
+    "sep": 9,
+    "oct": 10,
+    "nov": 11,
+    "dec": 12,
+}
+
+
+def parse_month_day_date(
+    text: str, *, now: Optional[datetime] = None
+) -> Optional[datetime]:
+    """Parse jobright-style dates like ``Sep 23`` into a UTC datetime.
+
+    Assumes the current year, rolling back one year when the parsed date
+    would be more than one day in the future (year-boundary postings).
+    """
+    if not text:
+        return None
+    match = _MONTH_DAY_RE.match(text.strip())
+    if not match:
+        return None
+    month = _MONTH_MAP[match.group(1)[:3].lower()]
+    day = int(match.group(2))
+    current = now or datetime.now(timezone.utc)
+    try:
+        dt = datetime(current.year, month, day, tzinfo=timezone.utc)
+    except ValueError:
+        return None
+    if dt > current + timedelta(days=1):
+        try:
+            dt = datetime(current.year - 1, month, day, tzinfo=timezone.utc)
+        except ValueError:
+            return None
+    return dt
+
 
 def parse_simplify_age(age_text: str) -> Optional[int]:
     """Parse SimplifyJobs age strings like ``0d``, ``3d``, ``1w``, ``2mo`` into days.
@@ -97,6 +145,17 @@ def extract_posted_at(raw_data: dict, source: str = "") -> Optional[datetime]:
         days = parse_simplify_age(age_text)
         if days is not None:
             return datetime.now(timezone.utc) - timedelta(days=days)
+
+    # Jobright / free-form "Sep 23" style dates
+    for key in ("date_posted", "datePosted", "posted", "Date Posted"):
+        value = raw_data.get(key)
+        if isinstance(value, str):
+            dt = parse_month_day_date(value)
+            if dt:
+                return dt
+            dt = _parse_datetime(value)
+            if dt:
+                return dt
 
     # Greenhouse
     for key in ("first_published", "updated_at", "created_at"):

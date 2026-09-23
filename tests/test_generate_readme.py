@@ -220,8 +220,8 @@ class TestFormatListingRow:
         row = _format_listing_row(listing)
         assert row.startswith("|")
         assert row.endswith("|")
-        # 6 columns = 7 pipes
-        assert row.count("|") == 7
+        # 7 columns = 8 pipes (Company, Role, Location, Season, Apply, Added, Posted)
+        assert row.count("|") == 8
 
     def test_season_badge_in_row(self):
         listing = _make_listing(season="spring_2027")
@@ -258,10 +258,10 @@ class TestCountOpen:
     def test_counts_correct_category(self):
         listings = [
             _make_listing(category=RoleCategory.SWE, status=ListingStatus.OPEN, locations=["Atlanta, GA"]),
-            _make_listing(id="ml1", category=RoleCategory.ML_AI, status=ListingStatus.OPEN, locations=["Atlanta, GA"]),
+            _make_listing(id="ml1", category=RoleCategory.PM, status=ListingStatus.OPEN, locations=["Atlanta, GA"]),
         ]
         assert _count_open(listings, RoleCategory.SWE) == 1
-        assert _count_open(listings, RoleCategory.ML_AI) == 1
+        assert _count_open(listings, RoleCategory.PM) == 1
 
     def test_excludes_non_se_listings(self):
         """Non-SE listings should not be counted."""
@@ -304,15 +304,15 @@ class TestBigTechSection:
         """Big Tech section heading appears when FAANG+ SE listings exist."""
         db = _make_db([_make_listing(is_faang_plus=True, locations=["Atlanta, GA"])])
         readme = render_readme(db)
-        assert "## 🔥 Big Tech in the Southeast" in readme
+        assert "## 🔥 Entry-Level Big Tech in the Southeast" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_section_before_first_category(self, mock_config):
         """Big Tech section appears before the first category section."""
         db = _make_db([_make_listing(is_faang_plus=True, locations=["Atlanta, GA"])])
         readme = render_readme(db)
-        big_tech_pos = readme.index("## 🔥 Big Tech in the Southeast")
-        swe_pos = readme.index("## 💻 Software Engineering")
+        big_tech_pos = readme.index("## 🔥 Entry-Level Big Tech in the Southeast")
+        swe_pos = readme.index("## 💻 Entry-Level Software Engineering")
         assert big_tech_pos < swe_pos
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
@@ -325,7 +325,7 @@ class TestBigTechSection:
         db = _make_db([listing])
         readme = render_readme(db)
         # Split at first category section to isolate Big Tech section
-        big_tech_end = readme.index("## 💻 Software Engineering")
+        big_tech_end = readme.index("## 💻 Entry-Level Software Engineering")
         big_tech_part = readme[:big_tech_end]
         category_part = readme[big_tech_end:]
         assert "**Google**" in big_tech_part
@@ -340,29 +340,29 @@ class TestBigTechSection:
         ]
         db = _make_db(listings)
         readme = render_readme(db)
-        assert "🔥 [Big Tech Internships](#-big-tech-in-the-southeast) | 2 |" in readme
+        assert "🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 2 |" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_total_not_double_counted(self, mock_config):
         """Total should equal sum of category counts, not inflated by Big Tech."""
         listings = [
             _make_listing(id="f1", is_faang_plus=True, category=RoleCategory.SWE, locations=["Atlanta, GA"]),
-            _make_listing(id="f2", is_faang_plus=False, category=RoleCategory.ML_AI, locations=["Miami, FL"]),
+            _make_listing(id="f2", is_faang_plus=False, category=RoleCategory.PM, locations=["Miami, FL"]),
         ]
         db = _make_db(listings)
         readme = render_readme(db)
         # 1 SWE + 1 ML_AI = 2 total (Big Tech count is separate)
-        assert "**Total Internships** | **2**" in readme
+        assert "**Total Open** | **2**" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_empty_section_shows_placeholder(self, mock_config):
         """Big Tech section with no FAANG+ SE listings shows placeholder."""
         db = _make_db([_make_listing(is_faang_plus=False, locations=["Atlanta, GA"])])
         readme = render_readme(db)
-        assert "## 🔥 Big Tech in the Southeast" in readme
+        assert "## 🔥 Entry-Level Big Tech in the Southeast" in readme
         # Find placeholder in the Big Tech section
-        big_tech_start = readme.index("## 🔥 Big Tech in the Southeast")
-        swe_start = readme.index("## 💻 Software Engineering")
+        big_tech_start = readme.index("## 🔥 Entry-Level Big Tech in the Southeast")
+        swe_start = readme.index("## 💻 Entry-Level Software Engineering")
         big_tech_section = readme[big_tech_start:swe_start]
         assert "No listings yet" in big_tech_section
 
@@ -374,9 +374,9 @@ class TestBigTechSection:
         )
         db = _make_db([listing])
         readme = render_readme(db)
-        big_tech_start = readme.index("## 🔥 Big Tech in the Southeast")
-        swe_start = readme.index("## 💻 Software Engineering")
-        big_tech_section = readme[big_tech_start:swe_start]
+        big_tech_start = readme.index("## 🔥 Entry-Level Big Tech in the Southeast")
+        # Non-SE FAANG roles must not appear in the Big Tech section.
+        big_tech_section = readme[big_tech_start: big_tech_start + 500]
         assert "[Apply](" not in big_tech_section
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
@@ -384,7 +384,7 @@ class TestBigTechSection:
         """Stats Big Tech row is always present even with 0 count."""
         db = _make_db([])
         readme = render_readme(db)
-        assert "🔥 [Big Tech Internships](#-big-tech-in-the-southeast) | 0 |" in readme
+        assert "🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 0 |" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_closed_faang_in_section_not_in_stats(self, mock_config):
@@ -395,10 +395,10 @@ class TestBigTechSection:
         db = _make_db([listing])
         readme = render_readme(db)
         # Stats count should be 0 (closed not counted)
-        assert "🔥 [Big Tech Internships](#-big-tech-in-the-southeast) | 0 |" in readme
+        assert "🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 0 |" in readme
         # But the listing should appear in the section
-        big_tech_start = readme.index("## 🔥 Big Tech in the Southeast")
-        swe_start = readme.index("## 💻 Software Engineering")
+        big_tech_start = readme.index("## 🔥 Entry-Level Big Tech in the Southeast")
+        swe_start = readme.index("## 💻 Entry-Level Software Engineering")
         big_tech_section = readme[big_tech_start:swe_start]
         assert "🔒 Closed" in big_tech_section
 
@@ -416,8 +416,8 @@ class TestRenderCategorySection:
     def test_with_listings(self):
         listings = [_make_listing(), _make_listing(id="x2", role="Backend Intern")]
         section = _render_category_section(RoleCategory.SWE, "💻", "Software Engineering", listings)
-        assert "| Company | Role | Level | Location | Season | Apply | Posted |" in section
-        assert "|---------|------|-------|----------|--------|-------|--------|" in section
+        assert "| Company | Role | Level | Location | Season | Apply | Added | Posted |" in section
+        assert "|---------|------|-------|----------|--------|-------|-------|--------|" in section
         assert "**TestCo**" in section
 
     def test_sorted_by_date_desc(self):
@@ -439,11 +439,11 @@ class TestRenderReadme:
     def test_empty_database(self, mock_config):
         db = _make_db([])
         readme = render_readme(db)
-        assert "# Atlanta Tech Internships" in readme
+        assert "# Atlanta Tech Full-Time Roles" in readme
         assert "### 📊 Stats" in readme
         assert "### Legend" not in readme
         assert "## How This Works" in readme
-        assert "**Total Internships** | **0**" in readme
+        assert "**Total Open** | **0**" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_se_listing_appears_in_category(self, mock_config):
@@ -466,7 +466,7 @@ class TestRenderReadme:
     def test_multiple_categories(self, mock_config):
         listings = [
             _make_listing(id="swe1", category=RoleCategory.SWE, locations=["Atlanta, GA"]),
-            _make_listing(id="ml1", category=RoleCategory.ML_AI, role="ML Intern", locations=["Miami, FL"]),
+            _make_listing(id="ml1", category=RoleCategory.PM, role="ML Intern", locations=["Miami, FL"]),
             _make_listing(
                 id="pm1",
                 category=RoleCategory.PM,
@@ -475,17 +475,18 @@ class TestRenderReadme:
             ),
             _make_listing(
                 id="pe1",
-                category=RoleCategory.PRODUCT_ENGINEER,
+                category=RoleCategory.PROGRAM_MANAGER,
                 role="Product Engineer Intern",
                 locations=["Austin, TX"],
             ),
         ]
         db = _make_db(listings)
         readme = render_readme(db)
-        assert "## 💻 Software Engineering" in readme
-        assert "## 🤖 ML / AI" in readme
-        assert "## 📱 Product / Project Management" in readme
-        assert "## 🛠️ Product Engineering" in readme
+        assert "## 💻 Entry-Level Software Engineering" in readme
+        assert "## 📱 Entry-Level Product Management" in readme
+        assert "## 🗂️ Entry-Level Program Management" in readme
+        assert "## 🤖 ML / AI" not in readme
+        assert "## 🛠️ Product Engineering" not in readme
         assert "## 🔧 Hardware Engineering" not in readme
         assert "## 📊 Data Science" not in readme
 
@@ -495,12 +496,12 @@ class TestRenderReadme:
         listings = [
             _make_listing(id="s1", category=RoleCategory.SWE, locations=["Atlanta, GA"]),
             _make_listing(id="s2", category=RoleCategory.SWE, locations=["San Francisco, CA"]),
-            _make_listing(id="m1", category=RoleCategory.ML_AI, locations=["Miami, FL"]),
+            _make_listing(id="m1", category=RoleCategory.PM, locations=["Miami, FL"]),
         ]
         db = _make_db(listings)
         readme = render_readme(db)
         # Total should be 2 (only SE listings: Atlanta + Miami)
-        assert "**Total Internships** | **2**" in readme
+        assert "**Total Open** | **2**" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_header_with_timestamp(self, mock_config):
@@ -545,7 +546,7 @@ class TestRenderReadme:
         db = _make_db(listings)
         readme = render_readme(db)
         assert "## 🎓 Southeast Graduate & PhD Internships" not in readme
-        assert "Graduate-Friendly Internships" in readme
+        assert "Graduate-Friendly" not in readme  # internships removed
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_entry_level_section_present(self, mock_config):
@@ -568,30 +569,24 @@ class TestRenderReadme:
         assert "Software Engineer I" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_entry_level_sections_before_internships(self, mock_config):
-        """Entry-level blocks should appear before internship tables."""
-        from scripts.utils.models import ListingType
+    def test_engineering_before_product_business(self, mock_config):
+        """Engineering group heading appears before Product & Business."""
+        listings = [
+            _make_listing(id="swe1", category=RoleCategory.SWE, locations=["Atlanta, GA"]),
+            _make_listing(
+                id="pm1",
+                category=RoleCategory.PM,
+                role="Product Manager",
+                locations=["Atlanta, GA"],
+            ),
+        ]
+        readme = render_readme(_make_db(listings))
+        eng = readme.index("### Engineering")
+        prod = readme.index("### Product & Business")
+        assert eng < prod
 
-        intern = _make_listing(
-            id="i1",
-            role="Software Engineer Intern",
-            locations=["Atlanta, GA"],
-        )
-        el = _make_listing(
-            id="el1",
-            role="Software Engineer I",
-            locations=["Atlanta, GA"],
-            listing_type=ListingType.ENTRY_LEVEL,
-            seniority="swe1",
-            season="n/a",
-            is_faang_plus=True,
-        )
-        readme = render_readme(_make_db([intern]), entry_level_db=_make_db([el]))
-        el_idx = readme.index("## 💼 Entry-Level Roles")
-        intern_idx = readme.index("## 🎓 Internships")
-        assert el_idx < intern_idx
         assert "## 🔥 Entry-Level Big Tech in the Southeast" in readme
-        assert "Entry-Level (Southeast)" in readme
+        assert "Full-Time (Southeast)" in readme
         assert "May 2027" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
@@ -606,17 +601,17 @@ class TestRenderReadme:
         assert "Finance Intern" not in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_data_engineering_section(self, mock_config):
-        """Data Engineering category renders as its own section."""
+    def test_business_analyst_section(self, mock_config):
+        """Business Analyst category renders as its own section."""
         listing = _make_listing(
-            id="de1",
-            role="Data Engineer Intern",
-            category=RoleCategory.DATA_SCIENCE,
+            id="ba1",
+            role="Business Analyst Intern",
+            category=RoleCategory.BUSINESS_ANALYST,
             locations=["Atlanta, GA"],
         )
         readme = render_readme(_make_db([listing]))
-        assert "## 📊 Data Engineering" in readme
-        assert "Data Engineer Intern" in readme
+        assert "## 📈 Entry-Level Business Analyst" in readme
+        assert "Business Analyst Intern" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_contributing_section(self, mock_config):
@@ -661,13 +656,13 @@ class TestRenderReadme:
     def test_other_category_hidden_when_empty(self, mock_config):
         db = _make_db([_make_listing(category=RoleCategory.SWE, locations=["Atlanta, GA"])])
         readme = render_readme(db)
-        assert "## 🔹 Other" not in readme
+        assert "## 🔹 Entry-Level Other" not in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_other_category_shown_when_populated(self, mock_config):
         db = _make_db([_make_listing(category=RoleCategory.OTHER, locations=["Atlanta, GA"])])
         readme = render_readme(db)
-        assert "## 🔹 Other" in readme
+        assert "## 🔹 Entry-Level Other" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_locations_truncated_in_row(self, mock_config):
@@ -691,7 +686,7 @@ class TestRenderReadme:
         with patch("scripts.utils.readme_renderer.get_config", side_effect=Exception("no config")):
             db = _make_db([])
             readme = render_readme(db)
-            assert "# Atlanta Tech Internships" in readme
+            assert "# Atlanta Tech Full-Time Roles" in readme
 
 
 # ---------------------------------------------------------------------------
@@ -716,12 +711,12 @@ class TestValidateMarkdown:
         assert validate_markdown(content) is False
 
     def test_missing_how_this_works_fails(self):
-        content = "# Atlanta Tech Internships\n"
+        content = "# Atlanta Tech Full-Time Roles\n"
         assert validate_markdown(content) is False
 
     def test_inconsistent_table_pipes_fails(self):
         content = (
-            "# Atlanta Tech Internships\n"
+            "# Atlanta Tech Full-Time Roles\n"
             "## How This Works\n"
             "| A | B | C |\n"
             "| D | E |\n"
@@ -775,7 +770,7 @@ class TestGenerateReadme:
     def test_writes_file(self, mock_render, mock_load, tmp_path):
         mock_load.return_value = _make_db([])
         mock_render.return_value = (
-            "# Atlanta Tech Internships\n## How This Works\n"
+            "# Atlanta Tech Full-Time Roles\n## How This Works\n"
         )
         readme_path = tmp_path / "README.md"
         generate_readme(
@@ -783,13 +778,13 @@ class TestGenerateReadme:
             readme_path=readme_path,
         )
         assert readme_path.exists()
-        assert "Atlanta Tech Internships" in readme_path.read_text(encoding="utf-8")
+        assert "Atlanta Tech Full-Time Roles" in readme_path.read_text(encoding="utf-8")
 
     @patch("scripts.generate_readme.render_readme")
     @patch("scripts.generate_readme.load_database")
     def test_returns_content(self, mock_load, mock_render, tmp_path):
         mock_load.return_value = _make_db([])
-        expected = "# Atlanta Tech Internships\n## How This Works\n"
+        expected = "# Atlanta Tech Full-Time Roles\n## How This Works\n"
         mock_render.return_value = expected
         result = generate_readme(
             jobs_path=tmp_path / "jobs.json",
@@ -823,10 +818,14 @@ class TestGenerateReadme:
         jobs_file.write_text(json.dumps(data), encoding="utf-8")
         readme_path = tmp_path / "README.md"
 
-        result = generate_readme(jobs_path=jobs_file, readme_path=readme_path)
+        result = generate_readme(
+            jobs_path=jobs_file,
+            readme_path=readme_path,
+            entry_level_path=jobs_file,
+        )
 
         assert "**Stripe**" in result
-        assert "Backend Intern" in result
+        assert "Atlanta Tech Full-Time Roles" in result
         assert "[Apply](https://stripe.com/apply)" in result
         assert readme_path.exists()
         assert validate_markdown(result) is True
@@ -927,8 +926,8 @@ class TestReadmeHeader:
         mock_config.return_value = _MOCK_CONFIG
         db = _make_db([_make_listing(locations=["Atlanta, GA"])])
         readme = render_readme(db)
-        assert "🍑" in readme
-        assert "Roles Open in GA" in readme
+        assert "Roles in GA" in readme
+        assert "Roles in GA" in readme
 
     @patch("scripts.utils.readme_renderer.get_config")
     def test_no_se_stats_row(self, mock_config):

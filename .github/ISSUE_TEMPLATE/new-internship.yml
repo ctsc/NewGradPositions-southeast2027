@@ -38,9 +38,9 @@ body:
       label: Role Category
       options:
         - Software Engineering
-        - Product Engineering
         - Product Management
-        - ML / AI
+        - Program Management
+        - Business Analyst
         - Other
     validations:
       required: true

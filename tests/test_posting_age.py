@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 from scripts.utils.posting_age import (
     extract_posted_at,
     is_within_max_age,
+    parse_month_day_date,
     parse_simplify_age,
 )
 
@@ -63,3 +64,25 @@ class TestExtractPostedAt:
         dt = extract_posted_at({"createdAt": ms})
         assert dt is not None
         assert dt.day == 1
+
+    def test_jobright_month_day(self):
+        dt = extract_posted_at({"date_posted": "Sep 23"})
+        assert dt is not None
+        assert dt.month == 9
+        assert dt.day == 23
+
+
+class TestParseMonthDay:
+    def test_basic(self):
+        now = datetime(2026, 9, 23, tzinfo=timezone.utc)
+        dt = parse_month_day_date("Sep 20", now=now)
+        assert dt is not None
+        assert dt.year == 2026
+        assert dt.month == 9
+        assert dt.day == 20
+
+    def test_year_rollover(self):
+        now = datetime(2026, 1, 2, tzinfo=timezone.utc)
+        dt = parse_month_day_date("Dec 28", now=now)
+        assert dt is not None
+        assert dt.year == 2025

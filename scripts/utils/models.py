@@ -10,7 +10,7 @@ from datetime import date, datetime, timezone
 from enum import Enum
 from typing import Optional
 
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, field_validator
 
 
 class ListingType(str, Enum):
@@ -30,16 +30,37 @@ class InternSeason(str, Enum):
 
 
 class RoleCategory(str, Enum):
-    """Categories for internship roles."""
+    """Categories for internship and entry-level roles."""
 
     SWE = "swe"
-    ML_AI = "ml_ai"
-    DATA_SCIENCE = "data_science"
-    QUANT = "quant"
     PM = "pm"
-    PRODUCT_ENGINEER = "product_engineer"
-    HARDWARE = "hardware"
+    PROGRAM_MANAGER = "program_manager"
+    BUSINESS_ANALYST = "business_analyst"
     OTHER = "other"
+
+
+# Legacy category strings still present in older jobs JSON / AI responses.
+_LEGACY_CATEGORY_MAP: dict[str, "RoleCategory"] = {
+    "swe": RoleCategory.SWE,
+    "pm": RoleCategory.PM,
+    "program_manager": RoleCategory.PROGRAM_MANAGER,
+    "business_analyst": RoleCategory.BUSINESS_ANALYST,
+    "other": RoleCategory.OTHER,
+    "ml_ai": RoleCategory.SWE,
+    "data_science": RoleCategory.SWE,
+    "product_engineer": RoleCategory.SWE,
+    "product_engineering": RoleCategory.SWE,
+    "quant": RoleCategory.OTHER,
+    "hardware": RoleCategory.OTHER,
+}
+
+
+def normalize_role_category(value: str | RoleCategory) -> RoleCategory:
+    """Map current or legacy category strings onto the condensed RoleCategory set."""
+    if isinstance(value, RoleCategory):
+        return value
+    key = str(value).lower().strip()
+    return _LEGACY_CATEGORY_MAP.get(key, RoleCategory.OTHER)
 
 
 class SponsorshipStatus(str, Enum):
@@ -136,6 +157,7 @@ class JobListing(BaseModel):
     open_to_international: bool = False
     date_added: date
     date_last_verified: date
+    date_posted: Optional[date] = None  # employer opening date when known
     source: str  # "greenhouse_api", "lever_api", "scrape", "community"
     status: ListingStatus = ListingStatus.OPEN
     tech_stack: list[str] = []
@@ -146,6 +168,11 @@ class JobListing(BaseModel):
     preferred_class_years: list[str] = []
     listing_type: ListingType = ListingType.INTERNSHIP
     seniority: str = ""
+
+    @field_validator("category", mode="before")
+    @classmethod
+    def _coerce_category(cls, value: object) -> RoleCategory:
+        return normalize_role_category(value)  # type: ignore[arg-type]
 
 
 class JobsDatabase(BaseModel):

@@ -357,12 +357,14 @@ class TestMapCategory:
     def test_all_valid_categories(self):
         """Maps every known category string to the correct enum value."""
         assert _map_category("swe") == RoleCategory.SWE
-        assert _map_category("ml_ai") == RoleCategory.ML_AI
-        assert _map_category("data_science") == RoleCategory.DATA_SCIENCE
-        assert _map_category("quant") == RoleCategory.QUANT
+        assert _map_category("ml_ai") == RoleCategory.SWE
+        assert _map_category("data_science") == RoleCategory.SWE
+        assert _map_category("quant") == RoleCategory.OTHER
         assert _map_category("pm") == RoleCategory.PM
-        assert _map_category("product_engineer") == RoleCategory.PRODUCT_ENGINEER
-        assert _map_category("hardware") == RoleCategory.HARDWARE
+        assert _map_category("product_engineer") == RoleCategory.SWE
+        assert _map_category("program_manager") == RoleCategory.PROGRAM_MANAGER
+        assert _map_category("business_analyst") == RoleCategory.BUSINESS_ANALYST
+        assert _map_category("hardware") == RoleCategory.OTHER
         assert _map_category("other") == RoleCategory.OTHER
 
     def test_dropped_domain_title(self):
@@ -370,7 +372,8 @@ class TestMapCategory:
 
         assert _is_dropped_domain_title("Hardware Engineer Intern") is True
         assert _is_dropped_domain_title("Cybersecurity Intern") is True
-        assert _is_dropped_domain_title("Data Analyst Intern") is True
+        assert _is_dropped_domain_title("Data Analyst Intern") is False
+        assert _is_dropped_domain_title("Business Analyst Intern") is False
         assert _is_dropped_domain_title("Finance Intern") is True
         assert _is_dropped_domain_title("IT Support Specialist") is True
         assert _is_dropped_domain_title("Help Desk Intern") is True
@@ -402,13 +405,13 @@ class TestMapCategory:
     def test_case_insensitive(self):
         """Category mapping is case insensitive."""
         assert _map_category("SWE") == RoleCategory.SWE
-        assert _map_category("ML_AI") == RoleCategory.ML_AI
+        assert _map_category("ML_AI") == RoleCategory.SWE
         assert _map_category("Pm") == RoleCategory.PM
 
     def test_strips_whitespace(self):
         """Category mapping strips leading/trailing whitespace."""
         assert _map_category("  swe  ") == RoleCategory.SWE
-        assert _map_category("\tquant\n") == RoleCategory.QUANT
+        assert _map_category("\tprogram_manager\n") == RoleCategory.PROGRAM_MANAGER
 
 
 # ======================================================================

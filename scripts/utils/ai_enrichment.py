@@ -66,6 +66,12 @@ class EnrichmentResult(BaseModel):
 _api_call_count: int = 0
 MAX_API_CALLS_PER_RUN: int = 800
 
+# Trip after consecutive API failures so free-tier 429/503 retries don't stall
+# a multi-thousand listing validate pass for hours.
+_consecutive_api_failures: int = 0
+_api_circuit_open: bool = False
+MAX_CONSECUTIVE_API_FAILURES: int = 3
+
 # Cached Gemini client (lazy-initialized)
 _gemini_client: Optional[object] = None
 _gemini_client_initialized: bool = False
@@ -95,8 +101,10 @@ DEFAULT_METADATA: dict = {
 
 def reset_budget() -> None:
     """Reset the API call counter for a new pipeline run."""
-    global _api_call_count
+    global _api_call_count, _consecutive_api_failures, _api_circuit_open
     _api_call_count = 0
+    _consecutive_api_failures = 0
+    _api_circuit_open = False
     logger.info("AI enrichment budget reset (0 / %d)", MAX_API_CALLS_PER_RUN)
 
 
@@ -131,7 +139,16 @@ def _get_gemini_client() -> Optional[object]:
     try:
         from google import genai
 
-        _gemini_client = genai.Client(api_key=api_key)
+        # Prefer a client that does not retry 429/503 for minutes — free-tier
+        # rate limits would otherwise stall thousand-listing validation runs.
+        try:
+            from google.genai import types as genai_types
+
+            retry = genai_types.HttpRetryOptions(attempts=1)
+            http_options = genai_types.HttpOptions(retry_options=retry)
+            _gemini_client = genai.Client(api_key=api_key, http_options=http_options)
+        except Exception:
+            _gemini_client = genai.Client(api_key=api_key)
         _gemini_client_initialized = True
         logger.info("Gemini client initialized successfully")
         return _gemini_client
@@ -289,7 +306,7 @@ def enrich_listing(
         locations, sponsorship, requires_advanced_degree, remote_friendly,
         tech_stack, confidence.
     """
-    global _api_call_count
+    global _api_call_count, _consecutive_api_failures, _api_circuit_open
 
     if config is None:
         config = get_config()
@@ -301,7 +318,10 @@ def enrich_listing(
     if cached is not None:
         return cached
 
-    # 2. Check budget
+    # 2. Check budget / circuit breaker
+    if _api_circuit_open:
+        return {**DEFAULT_METADATA}
+
     if _api_call_count >= MAX_API_CALLS_PER_RUN:
         logger.warning(
             "API budget exhausted (%d / %d) — returning default metadata for %s",
@@ -337,6 +357,7 @@ def enrich_listing(
         )
         result_text = response.text
         _api_call_count += 1
+        _consecutive_api_failures = 0
         logger.info(
             "Gemini API call %d / %d for: %s — %s",
             _api_call_count,
@@ -345,11 +366,19 @@ def enrich_listing(
             raw_listing.title,
         )
     except Exception:
+        _consecutive_api_failures += 1
         logger.exception(
             "Gemini API error for %s — %s — returning default metadata",
             raw_listing.company,
             raw_listing.title,
         )
+        if _consecutive_api_failures >= MAX_CONSECUTIVE_API_FAILURES:
+            _api_circuit_open = True
+            logger.warning(
+                "Gemini circuit open after %d consecutive failures — "
+                "skipping AI for the rest of this run",
+                _consecutive_api_failures,
+            )
         return {**DEFAULT_METADATA}
 
     # 5. Parse response

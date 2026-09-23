@@ -307,9 +307,10 @@ class GenericScraper:
         return False
 
     def _matches_exclude_keywords(self, text: str) -> bool:
-        """Check if text contains any excluded keywords (senior, staff, etc.)."""
-        text_lower = text.lower()
-        return any(kw in text_lower for kw in self._exclude_keywords)
+        """Check if text should be excluded (senior/Sr, eng-manager, keywords)."""
+        from scripts.utils.title_filters import title_matches_exclude
+
+        return title_matches_exclude(text, [kw.lower() for kw in self._exclude_keywords])
 
     def _matches_tech_signal(self, text: str) -> bool:
         """For internship scrapes, require a role-category tech keyword."""
@@ -467,7 +468,16 @@ async def monitor_github_repo(monitor: GitHubMonitor) -> list[RawListing]:
         return []
 
     # Parse markdown tables for job listings
-    current_entries = _parse_readme_table(content, monitor.repo)
+    if "jobright-ai" in monitor.repo.lower():
+        from scripts.utils.jobright_monitor import (
+            filter_georgia_entries,
+            jobright_raw_meta,
+            parse_jobright_readme,
+        )
+
+        current_entries = filter_georgia_entries(parse_jobright_readme(content))
+    else:
+        current_entries = _parse_readme_table(content, monitor.repo)
 
     # Load previous state
     state_path = PROJECT_ROOT / "data" / "monitor_state.json"
@@ -484,7 +494,12 @@ async def monitor_github_repo(monitor: GitHubMonitor) -> list[RawListing]:
 
         cfg = get_config()
         max_age_days = cfg.filters.max_posting_age_days
-        if "New-Grad" in monitor.repo or "new-grad" in monitor.repo.lower():
+        repo_l = monitor.repo.lower()
+        if (
+            "New-Grad" in monitor.repo
+            or "new-grad" in repo_l
+            or "jobright-ai" in repo_l
+        ):
             max_age_days = cfg.entry_level_filters.max_posting_age_days
     except Exception:
         max_age_days = 14
@@ -493,14 +508,19 @@ async def monitor_github_repo(monitor: GitHubMonitor) -> list[RawListing]:
     for entry in current_entries:
         if entry["url"] not in new_urls:
             continue
-        raw_meta = {
-            "source_repo": monitor.repo,
-            "branch": monitor.branch,
-            "age": entry.get("age", ""),
-        }
-        age_days = parse_simplify_age(entry.get("age", ""))
-        if age_days is not None:
-            raw_meta["age_days"] = age_days
+        if "jobright-ai" in monitor.repo.lower():
+            from scripts.utils.jobright_monitor import jobright_raw_meta
+
+            raw_meta = jobright_raw_meta(entry, monitor.repo, monitor.branch)
+        else:
+            raw_meta = {
+                "source_repo": monitor.repo,
+                "branch": monitor.branch,
+                "age": entry.get("age", ""),
+            }
+            age_days = parse_simplify_age(entry.get("age", ""))
+            if age_days is not None:
+                raw_meta["age_days"] = age_days
         if not is_within_max_age(raw_meta, max_age_days, source="github_monitor"):
             continue
         company_slug = re.sub(
@@ -514,6 +534,11 @@ async def monitor_github_repo(monitor: GitHubMonitor) -> list[RawListing]:
             url=entry["url"],
             source="github_monitor",
             is_faang_plus=False,
+            listing_type=(
+                "entry_level"
+                if "jobright-ai" in monitor.repo.lower() or "new-grad" in monitor.repo.lower()
+                else "internship"
+            ),
             raw_data=raw_meta,
         )
         new_listings.append(listing)

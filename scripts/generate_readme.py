@@ -85,7 +85,7 @@ def validate_markdown(content: str) -> bool:
             expected_pipes = 0
 
     # Check that required sections exist
-    required = ["# Atlanta Tech Internships", "## How This Works"]
+    required = ["# Atlanta Tech Full-Time Roles", "## How This Works"]
     for section in required:
         if section not in content:
             logger.warning("Missing required section: %s", section)

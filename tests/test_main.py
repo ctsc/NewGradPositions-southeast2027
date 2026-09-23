@@ -102,19 +102,24 @@ class TestMainDispatch:
 class TestRunStep:
     """Tests for the _run_step error isolation."""
 
+    @patch("main.run_entry_level_pipeline")
     @patch("main._run_step")
-    def test_full_pipeline_calls_all_steps(self, mock_step):
+    def test_full_pipeline_calls_all_steps(self, mock_step, mock_el):
         mock_step.return_value = True
         run_full_pipeline()
-        assert mock_step.call_count == 11
+        mock_el.assert_called_once()
+        # Full-time only: EL pipeline + README generation
+        assert mock_step.call_count == 1
 
+    @patch("main.run_entry_level_pipeline")
     @patch("main._run_step")
-    def test_full_pipeline_continues_after_failure(self, mock_step):
-        mock_step.side_effect = [False] + [True] * 10
+    def test_full_pipeline_exits_when_readme_fails(self, mock_step, mock_el):
+        mock_step.return_value = False
         with pytest.raises(SystemExit) as exc_info:
             run_full_pipeline()
         assert exc_info.value.code == 1
-        assert mock_step.call_count == 11
+        mock_el.assert_called_once()
+        assert mock_step.call_count == 1
 
     def test_run_step_catches_exceptions(self):
         from main import _run_step

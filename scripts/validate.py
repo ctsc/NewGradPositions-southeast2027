@@ -294,6 +294,35 @@ def _get_existing_hashes(db: JobsDatabase) -> set[str]:
     return {listing.id for listing in db.listings}
 
 
+def _get_existing_urls(db: JobsDatabase) -> set[str]:
+    """Normalized apply URLs already present in the live database."""
+    from scripts.utils.url_normalize import normalize_apply_url
+
+    return {normalize_apply_url(str(listing.apply_url)) for listing in db.listings}
+
+
+def _load_archived_urls_and_hashes() -> tuple[set[str], set[str]]:
+    """Load archived listing IDs and normalized apply URLs for skip-existing."""
+    from scripts.utils.url_normalize import normalize_apply_url
+
+    archived_path = PROJECT_ROOT / "data" / "archived.json"
+    hashes: set[str] = set()
+    urls: set[str] = set()
+    if not archived_path.exists():
+        return hashes, urls
+    try:
+        with open(archived_path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return hashes, urls
+    for listing in raw.get("listings") or []:
+        if "id" in listing:
+            hashes.add(listing["id"])
+        if "apply_url" in listing:
+            urls.add(normalize_apply_url(str(listing["apply_url"])))
+    return hashes, urls
+
+
 def _generate_listing_id(company: str, role: str, locations: list[str]) -> str:
     """Generate a deterministic content hash for a listing.
 
@@ -313,31 +342,32 @@ def _generate_listing_id(company: str, role: str, locations: list[str]) -> str:
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
+def _extract_date_posted(raw: RawListing) -> Optional[date]:
+    """Best-effort employer post date from raw discovery metadata."""
+    from scripts.utils.posting_age import extract_posted_at
+
+    posted_at = extract_posted_at(raw.raw_data or {}, source=raw.source)
+    if posted_at is None:
+        return None
+    return posted_at.date()
+
+
 def _map_category(category_str: str) -> RoleCategory:
     """Map an AI-returned category string to a RoleCategory enum value.
 
     Args:
-        category_str: Category string from AI enrichment (e.g. "swe", "ml_ai").
+        category_str: Category string from AI enrichment (e.g. "swe", "pm").
 
     Returns:
         The corresponding RoleCategory, defaulting to OTHER for unknown values.
     """
-    mapping = {
-        "swe": RoleCategory.SWE,
-        "ml_ai": RoleCategory.ML_AI,
-        "data_science": RoleCategory.DATA_SCIENCE,
-        "quant": RoleCategory.QUANT,
-        "pm": RoleCategory.PM,
-        "product_engineer": RoleCategory.PRODUCT_ENGINEER,
-        "product_engineering": RoleCategory.PRODUCT_ENGINEER,
-        "hardware": RoleCategory.HARDWARE,
-        "other": RoleCategory.OTHER,
-    }
-    return mapping.get(category_str.lower().strip(), RoleCategory.OTHER)
+    from scripts.utils.models import normalize_role_category
+
+    return normalize_role_category(category_str)
 
 
 # Domains dropped from the board (title substring match, case-insensitive).
-# Keep application/product security and data engineer out of this list.
+# Keep application/product security, data engineer, and business analyst out.
 DROPPED_DOMAIN_KEYWORDS: tuple[str, ...] = (
     "hardware engineer",
     "electrical engineer",
@@ -372,17 +402,13 @@ DROPPED_DOMAIN_KEYWORDS: tuple[str, ...] = (
     "human resources",
     "hr intern",
     "hr operations",
-    "data analyst",
-    "business intelligence",
-    "analytics intern",
     "quant ",
     "quantitative",
 )
 
-DROPPED_CATEGORIES: set[RoleCategory] = {
-    RoleCategory.HARDWARE,
-    RoleCategory.QUANT,
-}
+# No categories are hard-dropped after the condensed taxonomy; legacy
+# hardware/quant values remap to OTHER via normalize_role_category.
+DROPPED_CATEGORIES: set[RoleCategory] = set()
 
 
 def _is_dropped_domain_title(title: str) -> bool:
@@ -593,6 +619,7 @@ def _build_job_listing(
         open_to_international=metadata.get("open_to_international", False),
         date_added=today,
         date_last_verified=today,
+        date_posted=_extract_date_posted(raw),
         source=raw.source,
         status=ListingStatus.OPEN,
         tech_stack=metadata.get("tech_stack", []),
@@ -670,6 +697,10 @@ def validate_all() -> list[JobListing]:
 
     db = _load_existing_database()
     existing_hashes = _get_existing_hashes(db)
+    existing_urls = _get_existing_urls(db)
+    archived_hashes, archived_urls = _load_archived_urls_and_hashes()
+    existing_hashes |= archived_hashes
+    existing_urls |= archived_urls
 
     # Load active seasons from config
     try:
@@ -711,12 +742,27 @@ def validate_all() -> list[JobListing]:
         config_industries = {}
 
     for i, raw in enumerate(raw_listings):
-        # Skip listings already in the database
+        from scripts.utils.title_filters import is_excluded_role_title
+        from scripts.utils.url_normalize import normalize_apply_url
+
+        # Skip listings already in the database or archives
         if raw.content_hash in existing_hashes:
+            skipped_existing += 1
+            continue
+        if normalize_apply_url(raw.url) in existing_urls:
             skipped_existing += 1
             continue
 
         try:
+            if is_excluded_role_title(raw.title):
+                logger.info(
+                    "Rejected (excluded title): %s — %s",
+                    raw.company,
+                    raw.title,
+                )
+                rejected_dropped_domain += 1
+                continue
+
             if _is_dropped_domain_title(raw.title):
                 logger.info(
                     "Rejected (dropped domain): %s — %s",

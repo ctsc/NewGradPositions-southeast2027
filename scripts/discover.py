@@ -266,6 +266,13 @@ async def discover_all() -> list[RawListing]:
         sources_succeeded + sources_failed,
     )
 
+    try:
+        from scripts.discover_ga_companies import run_ga_company_discovery
+
+        await run_ga_company_discovery(apply=True)
+    except Exception:
+        logger.exception("GA company discovery failed (non-fatal)")
+
     # Save raw results for debugging and downstream processing
     if all_listings:
         _save_raw_results(all_listings)

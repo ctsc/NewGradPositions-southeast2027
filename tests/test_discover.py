@@ -55,10 +55,19 @@ def filters():
         keywords_include=["intern", "internship", "co-op"],
         keywords_exclude=["senior", "staff", "principal", "director"],
         role_categories={
-            "swe": ["software engineer", "software intern", "backend", "swe"],
-            "ml_ai": ["machine learning", "ml intern", "ml internship", "ai intern"],
+            "swe": [
+                "software engineer",
+                "software intern",
+                "backend",
+                "swe",
+                "machine learning",
+                "ml intern",
+                "data engineer",
+                "data science",
+            ],
             "pm": ["product manager", "pm intern", "product intern"],
-            "data_science": ["data engineer", "data science"],
+            "program_manager": ["program manager", "tpm"],
+            "business_analyst": ["business analyst"],
         },
         exclude_companies=["Revature"],
     )

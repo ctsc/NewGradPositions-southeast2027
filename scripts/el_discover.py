@@ -295,6 +295,13 @@ async def discover_entry_level() -> list[RawListing]:
         len(all_listings), sources_succeeded, sources_succeeded + sources_failed,
     )
 
+    try:
+        from scripts.discover_ga_companies import run_ga_company_discovery
+
+        await run_ga_company_discovery(apply=True)
+    except Exception:
+        logger.exception("GA company discovery failed (non-fatal)")
+
     if all_listings:
         _save_raw_results(all_listings)
     else:

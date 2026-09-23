@@ -113,57 +113,12 @@ def run_entry_level_pipeline() -> None:
 
 
 def run_full_pipeline() -> None:
-    """Run the complete pipeline including entry-level and README generation."""
-    from scripts.archive_stale import archive_stale
-    from scripts.check_links import check_all_links
-    from scripts.deduplicate import deduplicate_all
-    from scripts.discover import discover_all
-    from scripts.el_discover import discover_entry_level
-    from scripts.el_validate import validate_entry_level
+    """Run the full-time (entry-level) pipeline and regenerate the README."""
     from scripts.generate_readme import generate_readme
-    from scripts.validate import validate_all
 
-    el_path = _el_jobs_path()
-    el_archived = _el_archived_path()
-
-    steps: list[tuple[str, object, bool]] = [
-        ("Discover new listings", discover_all, True),
-        ("Validate & enrich with AI", validate_all, False),
-        ("Deduplicate listings", deduplicate_all, False),
-        ("Check link health", check_all_links, True),
-        ("Archive stale listings", archive_stale, False),
-        ("Discover entry-level listings", discover_entry_level, True),
-        ("Validate entry-level listings", validate_entry_level, False),
-        ("Deduplicate entry-level listings", lambda: deduplicate_all(el_path), False),
-        ("Check entry-level link health", lambda: check_all_links(el_path), True),
-        (
-            "Archive stale entry-level listings",
-            lambda: archive_stale(jobs_path=el_path, archived_path=el_archived),
-            False,
-        ),
-        ("Generate README", generate_readme, False),
-    ]
-
-    succeeded = 0
-    failed = 0
-    failed_steps: list[str] = []
-    for name, func, is_async in steps:
-        if _run_step(name, func, is_async):
-            succeeded += 1
-        else:
-            failed += 1
-            failed_steps.append(name)
-
-    logger.info(
-        "Pipeline complete: %d/%d steps succeeded, %d failed",
-        succeeded,
-        succeeded + failed,
-        failed,
-    )
-    if failed > 0:
-        logger.error(
-            "Failed steps: %s", ", ".join(failed_steps)
-        )
+    # Full-time roles only — internship discovery is disabled.
+    run_entry_level_pipeline()
+    if not _run_step("Generate README", generate_readme, is_async=False):
         sys.exit(1)
 
 
