@@ -3338,7 +3338,7 @@ entry_level_filters:
   - quant
   - quantitative
 ai:
-  model: gemini-3.6-flash
+  model: gemini-3.5-flash-lite
   max_tokens: 1024
   enrichment_prompt: "Analyze this job listing and extract structured metadata.\n\
     Return JSON only, no markdown, no explanation.\n\nCategory rules:\n- swe: software\

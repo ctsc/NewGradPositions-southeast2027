@@ -1,6 +1,6 @@
 # Atlanta Tech Full-Time Roles 🚀
 
-> 🤖 **Auto-updated every 6 hours** | Last updated: September 23, 2026 at 05:05 PM EST
+> 🤖 **Auto-updated every 6 hours** | Last updated: September 23, 2026 at 05:52 PM EST
 >
 > Catered to Georgia / Southeast ⭐ Leave a star on the repo if you enjoy this project :)
 >
@@ -18,15 +18,15 @@ Table columns: **Added** is when we listed the role on this board; **Posted** is
 
 | Category | Open Roles |
 |----------|-----------|
-| 💼 [Full-Time (Southeast)](#-entry-level-roles) | 252 |
-| 💼 [Roles in GA](#-entry-level-roles-in-ga) | 65 |
-| 🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 55 |
-| 💻 [Software Engineering](#-entry-level-software-engineering) | 134 |
-| 📱 [Product Management](#-entry-level-product-management) | 56 |
-| 🗂️ [Program Management](#-entry-level-program-management) | 17 |
+| 💼 [Full-Time (Southeast)](#-entry-level-roles) | 238 |
+| 💼 [Roles in GA](#-entry-level-roles-in-ga) | 63 |
+| 🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 51 |
+| 💻 [Software Engineering](#-entry-level-software-engineering) | 128 |
+| 📱 [Product Management](#-entry-level-product-management) | 54 |
+| 🗂️ [Program Management](#-entry-level-program-management) | 12 |
 | 📈 [Business Analyst](#-entry-level-business-analyst) | 1 |
-| 🔹 [Other](#-entry-level-other) | 44 |
-| **Total Open** | **252** |
+| 🔹 [Other](#-entry-level-other) | 43 |
+| **Total Open** | **238** |
 
 ---
 
@@ -40,7 +40,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 |---------|------|-----------|----------|-------|-------|--------|
 | 🔥 **Cisco** | Solutions Engineer - Greece | New Grad | Athens, Greece | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/Athens-Greece/Solutions-Engineer---Greece_2022555-1) | today | not found |
 | 🔥 **Home Depot** | Store Planning Project Manager - New Stores | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Store-Planning-Project-Manager---New-Stores_Req193950) | today | not found |
-| **Equifax** | Rotational Finance Associate | New Grad | USA - Georgia - Atlanta - Midtown 30309 | [Apply](https://equifax.wd5.myworkdayjobs.com/UR_External/job/USA---Georgia---Atlanta---Midtown-30309/Rotational-Finance-Associate_J00178743) | today | not found |
 | **Cox** | Entry Level Software Engineer - Atlanta, GA | New Grad | Atlanta GA | [Apply](https://cox.wd1.myworkdayjobs.com/Cox_External_Career_Site_1/job/Atlanta-GA/Entry-Level-Software-Engineer---Atlanta--GA_R202682766) | today | not found |
 | 🔥 **Coca-Cola** | Atlanta Beverage Base Plant Project Manager | New Grad | US - GA - Atlanta | [Apply](https://coke.wd1.myworkdayjobs.com/coca-cola-careers/job/US---GA---Atlanta/ABBP-Project-Manager_R-146471) | today | not found |
 | **Honeywell** | Software Engineer 1 | New Grad | Duluth, GA | [Apply](https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/job/157648?utm_source=Simplify&ref=Simplify) | today | today |
@@ -65,7 +64,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | 🔥 **Stripe** | People Project Manager | New Grad | Chicago, Atlanta, US-Remote | [Apply](https://stripe.com/jobs/search?gh_jid=8173467) | 1w ago | not found |
 | 🔥 **Stripe** | Program Manager, Executive Experiences | New Grad | San Francisco, New York, Seattle and 3 more | [Apply](https://stripe.com/jobs/search?gh_jid=8175629) | 1w ago | not found |
 | 🔥 **Samsara** | (New Grad) Account Development Representative II - Atlanta | SWE II | Atlanta, Georgia, United States | [Apply](https://www.samsara.com/company/careers/roles/8094373?gh_jid=8094373) | 1w ago | not found |
-| 🔥 **Anduril** | Systems Engineer, Launched Effects | New Grad | Atlanta, Georgia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5214985007?gh_jid=5214985007) | 1w ago | not found |
 | 🔥 **Morgan Stanley** | Technical Project Manager - Parametric | New Grad | Alpharetta, Georgia, United States of America | [Apply](https://ms.wd5.myworkdayjobs.com/External/job/Alpharetta-Georgia-United-States-of-America/Technical-Project-Manager---Parametric_PT-JR039876) | 1w ago | not found |
 | 🔥 **Morgan Stanley** | Mainframe CICS Systems Engineer | New Grad | Alpharetta, Georgia, United States of America | [Apply](https://ms.wd5.myworkdayjobs.com/External/job/Alpharetta-Georgia-United-States-of-America/Mainframe-CICS-Systems-Engineer_PT-JR041713) | 1w ago | not found |
 | 🔥 **Home Depot** | Quality Assurance Engineer | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Quality-Assurance-Engineer_Req192318) | 1w ago | not found |
@@ -110,12 +108,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 
 | Company | Role | Seniority | Location | Apply | Added | Posted |
 |---------|------|-----------|----------|-------|-------|--------|
-| 🔥 **Brex** | Software Engineer II, Backend | SWE II | Vancouver, British Columbia, Canada | [Apply](https://www.brex.com/careers/8815512002?gh_jid=8815512002) | today | 1w ago |
-| 🔥 **Anduril** | Flight Test Engineer | New Grad | Fort Stockton, Texas, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5240399007?gh_jid=5240399007) | today | 1w ago |
-| 🔥 **Anduril** |  Software Engineer, Discovery | New Grad | Boston, Massachusetts, United States, Costa Mesa, California, United States, Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5242907007?gh_jid=5242907007) | today | 2d ago |
-| 🔥 **Anduril** | Software Engineer, Strategic Defense | New Grad | Costa Mesa, California, United States, Reston, Virginia, United States, Seattle, Washington, United States and 1 more | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5244366007?gh_jid=5244366007) | today | 1d ago |
-| 🔥 **Anduril** | Technical Program Manager, Mission Autonomy  | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5239249007?gh_jid=5239249007) | today | 1w ago |
-| 🔥 **Anduril** | Technical Program Manager, Mission Systems - Active Clearance | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5247355007?gh_jid=5247355007) | today | today |
 | 🔥 **Cisco** | Software Quality Assurance Engineer I (Full-Time) - United States | SWE I | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Software-Quality-Assurance-Engineer-I--Full-Time----United-States_2026301) | today | not found |
 | 🔥 **Cisco** | Software Engineer, SD-WAN Security | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Software-Engineer--SD-WAN-Security_2026166) | today | not found |
 | 🔥 **Cisco** | Security Engineer I (Full Time) - United States | SWE I | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Security-Engineer-I--Full-Time----United-States_2025883) | today | not found |
@@ -131,6 +123,12 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | 🔥 **General Motors** | Software Engineer - Early Careers | New Grad | Seattle, WAAustin, TXWarren and 1 more | [Apply](https://generalmotors.wd5.myworkdayjobs.com/en-CA/Careers_GM/job/Austin-Texas-United-States-of-America/Software-Engineer--Data-Software-Engineering-and-Cloud-Platforms--Early-Careers_JR-202620418?utm_source=Simplify&ref=Simplify) | today | 1w ago |
 | 🔥 **Visa** | Associate Product Manager New Grad - Multiple Teams | New Grad | Austin, TX | [Apply](https://visa.wd5.myworkdayjobs.com/Visa/job/US---Austin-TX/Associate-Product-Manager--APM---New-College-Graduate-Rotational-Program--2027_REF088601W-1?utm_source=Simplify&ref=Simplify) | today | 1w ago |
 | 🔥 **Lockheed Martin** | Software Engineer - E2 | New Grad | Marietta, GA, United States | [Apply](https://jobright.ai/jobs/info/6a907b822e254e06fb9f11f7?utm_campaign=Software%20Engineering&utm_source=1103) | today | today |
+| 🔥 **Anduril** | Software Engineer, Air & Missile Defense | New Grad | Huntsville, Alabama, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5240173007?gh_jid=5240173007) | today | 1w ago |
+| 🔥 **Cisco** | Solutions Engineer - US Commercial - RTP | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Solutions-Engineer---US-Commercial---RTP_2023714) | today | not found |
+| 🔥 **Boeing** | Associate Systems Engineer | New Grad | USA - Huntsville, AL | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Huntsville-AL/Associate-Systems-Engineer_JR2026498638-1) | today | not found |
+| 🔥 **Anduril** | Flight Test Engineer 🔒 | New Grad | Fort Stockton, Texas, United States | 🔒 Closed | today | 1w ago |
+| 🔥 **Anduril** |  Software Engineer, Discovery 🔒 | New Grad | Boston, Massachusetts, United States, Costa Mesa, California, United States, Washington, District of Columbia, United States | 🔒 Closed | today | 2d ago |
+| 🔥 **Anduril** | Software Engineer, Strategic Defense 🔒 | New Grad | Costa Mesa, California, United States, Reston, Virginia, United States, Seattle, Washington, United States and 1 more | 🔒 Closed | today | 1d ago |
 | 🔥 **Stripe** | People Project Manager | New Grad | Chicago, Atlanta, US-Remote | [Apply](https://stripe.com/jobs/search?gh_jid=8173467) | 1w ago | not found |
 | 🔥 **Stripe** | Program Manager, Executive Experiences | New Grad | San Francisco, New York, Seattle and 3 more | [Apply](https://stripe.com/jobs/search?gh_jid=8175629) | 1w ago | not found |
 | 🔥 **Scale AI** | Technical Program Manager (Cyber), Public Sector | New Grad | Columbia, MD, Washington, DC | [Apply](https://job-boards.greenhouse.io/scaleai/jobs/4732222005) | 1w ago | not found |
@@ -138,7 +136,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | 🔥 **Anduril** | Program Manager, Connected Warfare (Active Clearance) | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5210969007?gh_jid=5210969007) | 1w ago | not found |
 | 🔥 **Anduril** | Program Manager, JIATF | New Grad | Irvine, California, United States, Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5216093007?gh_jid=5216093007) | 1w ago | not found |
 | 🔥 **Anduril** | Project Manager, Manufacturing | New Grad | Morrisville, North Carolina, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5211748007?gh_jid=5211748007) | 1w ago | not found |
-| 🔥 **Anduril** | Systems Engineer, Launched Effects | New Grad | Atlanta, Georgia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5214985007?gh_jid=5214985007) | 1w ago | not found |
 | 🔥 **Cisco** | Solutions Engineer - Charlotte, NC | New Grad | Remote - North Carolina, USA | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/Remote---North-Carolina-USA/Solutions-Engineer_2016949) | 1w ago | not found |
 | 🔥 **Cisco** | OpenStack Platform Engineer | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/OpenStack-Platform-Engineer_2024061) | 1w ago | not found |
 | 🔥 **Cisco** | Solution Test Engineer | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Solution-Test-Engineer_2021232) | 1w ago | not found |
@@ -174,10 +171,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 
 | Company | Role | Seniority | Location | Apply | Added | Posted |
 |---------|------|-----------|----------|-------|-------|--------|
-| 🔥 **Brex** | Software Engineer II, Backend | SWE II | Vancouver, British Columbia, Canada | [Apply](https://www.brex.com/careers/8815512002?gh_jid=8815512002) | today | 1w ago |
-| 🔥 **Anduril** | Flight Test Engineer | New Grad | Fort Stockton, Texas, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5240399007?gh_jid=5240399007) | today | 1w ago |
-| 🔥 **Anduril** |  Software Engineer, Discovery | New Grad | Boston, Massachusetts, United States, Costa Mesa, California, United States, Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5242907007?gh_jid=5242907007) | today | 2d ago |
-| 🔥 **Anduril** | Software Engineer, Strategic Defense | New Grad | Costa Mesa, California, United States, Reston, Virginia, United States, Seattle, Washington, United States and 1 more | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5244366007?gh_jid=5244366007) | today | 1d ago |
 | 🔥 **Cisco** | Software Quality Assurance Engineer I (Full-Time) - United States | SWE I | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Software-Quality-Assurance-Engineer-I--Full-Time----United-States_2026301) | today | not found |
 | 🔥 **Cisco** | Software Engineer, SD-WAN Security | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Software-Engineer--SD-WAN-Security_2026166) | today | not found |
 | 🔥 **Capital One** | Full Stack Engineer 4, Enterprise CI/CD (AWS, Python, Groovy) | New Grad | Plano, TX | [Apply](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Full-Stack-Engineer-4--Enterprise-CI-CD--AWS--Python--Groovy-_R1001453-1) | today | not found |
@@ -187,12 +180,8 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | 🔥 **Boeing** | Associate Systems Engineer -787 Airplane Level Integration | SWE I | USA - North Charleston, SC | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---North-Charleston-SC/Associate-Systems-Engineer--787-Airplane-Level-Integration_JR2026524729) | today | not found |
 | **RTX** | Systems Engineer II - Radar Data Analyst - Flight Test Onsite | SWE II | US-AL-HUNTSVILLE-401 ~ 401 Jan Davis Dr NW ~ JAN DAVIS 401 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-401--401-Jan-Davis-Dr-NW--JAN-DAVIS-401/Systems-Engineer-II---Radar-Data-Analyst---Flight-Test-Onsite_01866973) | today | not found |
 | **Blue Origin** | Environmental Test Engineer II - Lunar Permanence | SWE II | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Environmental-Test-Engineer-II---Lunar-Permanence_R71836) | today | not found |
-| **Blue Origin** | Test Engineer I (TX) - Early Career (2026 Starts) | SWE I | Van Horn, TX | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Van-Horn-TX/Test-Engineer-I--TX----Early-Career--2026-Starts-_R70057) | today | not found |
-| **Motorola Solutions** | Software Engineer | New Grad | Allen, TX (TX139) | [Apply](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Allen-TX-TX139/Software-Engineer_R67011) | today | not found |
-| **Leidos** | Embedded Software Engineer - Kinetic Effects | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Embedded-Software-Engineer---Kinetic-Effects_R-00189072) | today | not found |
 | **Leidos** | AMD-Gateway Integration and Test Engineer | SWE I | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/AMD-Gateway-Integration-and-Test-Engineer_R-00192237) | today | not found |
 | **Leidos** | Electronics Manufacturing Test Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Electronics-Manufacturing-Test-Engineer_R-00192212-1) | today | not found |
-| **Leidos** | Software Test Engineer - Kinetic Effects | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Software-Test-Engineer---Kinetic-Effects_R-00189053) | today | not found |
 | **Leidos** | Cloud Infrastructure Engineer | SWE I | San Antonio, TX | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/San-Antonio-TX/Cloud-Infrastructure-Engineer_R-00192276) | today | not found |
 | **Leidos** | IFPC Test Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/IFPC-Test-Engineer_R-00192450) | today | not found |
 | **Applied Materials** | Forward Deployed Engineer | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Forward-Deployed-Engineer_R2628436) | today | not found |
@@ -220,12 +209,18 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | **Anduril Industries** | 2026 Early Career Software Engineer | New Grad | Atlanta, Georgia, United States | [Apply](https://jobright.ai/jobs/info/6a178b381430333075cd24cb?utm_campaign=Software%20Engineering&utm_source=1103) | today | 4d ago |
 | **Rivian** | Early Career - Cloud Engineer, Cloud Operations | New Grad | Atlanta, GA, United States | [Apply](https://jobright.ai/jobs/info/6aade07c6956574eac8b7e11?utm_campaign=Software%20Engineering&utm_source=1103) | today | 4d ago |
 | **The TJX Companies, Inc.** | Frontend Supervisor | New Grad | Alpharetta, GA, United States | [Apply](https://jobright.ai/jobs/info/6aac27a2636cddf7396f27e0?utm_campaign=Software%20Engineering&utm_source=1103) | today | 6d ago |
+| 🔥 **Anduril** | Software Engineer, Air & Missile Defense | New Grad | Huntsville, Alabama, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5240173007?gh_jid=5240173007) | today | 1w ago |
+| 🔥 **Cisco** | Solutions Engineer - US Commercial - RTP | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Solutions-Engineer---US-Commercial---RTP_2023714) | today | not found |
+| 🔥 **Boeing** | Associate Systems Engineer | New Grad | USA - Huntsville, AL | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Huntsville-AL/Associate-Systems-Engineer_JR2026498638-1) | today | not found |
+| **RTX** | Software Engineer II (Onsite) | SWE II | US-AL-HUNTSVILLE-401 ~ 401 Jan Davis Dr NW ~ JAN DAVIS 401 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-401--401-Jan-Davis-Dr-NW--JAN-DAVIS-401/Software-Engineer-II--Onsite-_01870003) | today | not found |
+| **RTX** | Systems Engineer | New Grad | US-AL-HUNTSVILLE-401 ~ 401 Jan Davis Dr NW ~ JAN DAVIS 401 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-401--401-Jan-Davis-Dr-NW--JAN-DAVIS-401/Systems-Engineer_01868422) | today | not found |
+| **Leidos** | Systems Test Engineer | New Grad | St. Petersburg, FL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/St-Petersburg-FL/Systems-Test-Engineer_R-00187451-1) | today | not found |
+| **Leidos** | Software Engineer - Kinetic Effects | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Software-Engineer---Kinetic-Effects_R-00189066) | today | not found |
+| **Stord** | Implementation Engineer | New Grad | DFW2 - Dallas, TX | [Apply](https://stord.wd503.myworkdayjobs.com/Stord_External_Career/job/DFW2---Dallas-TX/Implementation-Engineer_JR102126) | today | not found |
+| 🔥 **Anduril** | Flight Test Engineer 🔒 | New Grad | Fort Stockton, Texas, United States | 🔒 Closed | today | 1w ago |
+| 🔥 **Anduril** |  Software Engineer, Discovery 🔒 | New Grad | Boston, Massachusetts, United States, Costa Mesa, California, United States, Washington, District of Columbia, United States | 🔒 Closed | today | 2d ago |
+| 🔥 **Anduril** | Software Engineer, Strategic Defense 🔒 | New Grad | Costa Mesa, California, United States, Reston, Virginia, United States, Seattle, Washington, United States and 1 more | 🔒 Closed | today | 1d ago |
 | **Relativity Space** | Power Systems Engineer II  | SWE II | Cape Canaveral, Florida, United States | [Apply](https://boards.greenhouse.io/relativity/jobs/8736989002?gh_jid=8736989002) | 1w ago | not found |
-| 🔥 **Anduril** | Systems Engineer, Launched Effects | New Grad | Atlanta, Georgia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5214985007?gh_jid=5214985007) | 1w ago | not found |
-| **xAI** | OT Systems Engineer (Supercomputer Infrastructure) - Memphis | SWE I | Southaven, MS, Memphis, TN | [Apply](https://job-boards.greenhouse.io/xai/jobs/5229363007) | 1w ago | not found |
-| **xAI** | Site Reliability Engineer, Data Center - Memphis | New Grad | Southaven, MS, Memphis, TN | [Apply](https://job-boards.greenhouse.io/xai/jobs/5211587007) | 1w ago | not found |
-| **xAI** | Site Reliability Engineer - Memphis | New Grad | Southaven, MS, Memphis, TN | [Apply](https://job-boards.greenhouse.io/xai/jobs/5229153007) | 1w ago | not found |
-| **xAI** | Software Engineer, Data Center - Memphis | New Grad | Southaven, MS, Memphis, TN | [Apply](https://job-boards.greenhouse.io/xai/jobs/5209858007) | 1w ago | not found |
 | 🔥 **Cisco** | Solutions Engineer - Charlotte, NC | New Grad | Remote - North Carolina, USA | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/Remote---North-Carolina-USA/Solutions-Engineer_2016949) | 1w ago | not found |
 | 🔥 **Cisco** | OpenStack Platform Engineer | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/OpenStack-Platform-Engineer_2024061) | 1w ago | not found |
 | 🔥 **Cisco** | Solution Test Engineer | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Solution-Test-Engineer_2021232) | 1w ago | not found |
@@ -256,7 +251,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | **Hewlett Packard Enterprise** | Embedded Software Test Engineer Graduate | New Grad | Spring, Texas, United States of America | [Apply](https://hpe.wd5.myworkdayjobs.com/acjobsite/job/Spring-Texas-United-States-of-America/Embedded-Software-Test-Engineer-Graduate_1213438) | 1w ago | not found |
 | **Hewlett Packard Enterprise** | Master Compliance Engineer- EMC Regulatory and Energy Test Engineer | New Grad | Houston, Texas, United States of America | [Apply](https://hpe.wd5.myworkdayjobs.com/acjobsite/job/Houston-Texas-United-States-of-America/Master-Compliance-Engineer--EMC-Regulatory-and-Energy-Test-Engineer_1206688-2) | 1w ago | not found |
 | **USAA** | Software Engineer Mid-level (Java Full Stack)Sep. 08, 2026San Antonio, TX | New Grad | San Antonio, TX | [Apply](https://www.usaajobs.com/job/san-antonio/software-engineer-mid-level-java-full-stack/1207/94269942864) | 1w ago | not found |
-| **USAA** | Infrastructure Engineer - Mid LevelSep. 11, 2026San Antonio, TX | New Grad | San Antonio, TX | [Apply](https://www.usaajobs.com/job/san-antonio/infrastructure-engineer-mid-level/1207/100500073280) | 1w ago | not found |
 | **FullStory** | AI Automation Engineer | New Grad | Atlanta | [Apply](https://www.fullstory.com/careers/jobs/95f96318-76e8-46b7-8dd9-a74379582e6f?ashby_jid=95f96318-76e8-46b7-8dd9-a74379582e6f) | 1w ago | not found |
 | **Deere & Company** | Product Engineer - Software Systems | New Grad | Fuquay-Varina, North Carolina, US and 1 more | [Apply](https://jobs.deere.com/eightfold/job/Fuquay-Varina-Product-Engineer-Software-Systems-Nort-27526/1425840600/) | 1w ago | not found |
 | **Deere & Company** | Software Test Engineer II - Hardware in the Loop (HiL) | SWE II | Morrisville, North Carolina, US | [Apply](https://jobs.deere.com/eightfold/job/Morrisville-Software-Test-Engineer-II-Hardware-in-the-Loop-%28HiL%29-Nort/1428975000/) | 1w ago | not found |
@@ -325,8 +319,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | 🔥 **Anduril** | Program Manager, Connected Warfare (Active Clearance) | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5210969007?gh_jid=5210969007) | 1w ago | not found |
 | 🔥 **Anduril** | Program Manager, JIATF | New Grad | Irvine, California, United States, Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5216093007?gh_jid=5216093007) | 1w ago | not found |
 | 🔥 **Anduril** | Project Manager, Manufacturing | New Grad | Morrisville, North Carolina, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5211748007?gh_jid=5211748007) | 1w ago | not found |
-| **xAI** | Program Manager, Harmful Activity | New Grad | Palo Alto, CA, Bastrop, TX, New York, NY | [Apply](https://job-boards.greenhouse.io/xai/jobs/5213773007) | 1w ago | not found |
-| **xAI** | Program Manager, Prohibited & Regulated Content | New Grad | Palo Alto, CA, Bastrop, TX, New York, NY | [Apply](https://job-boards.greenhouse.io/xai/jobs/5210378007) | 1w ago | not found |
 | 🔥 **eBay** | Cobrand Card Program Manager | New Grad | Austin | [Apply](https://ebay.wd5.myworkdayjobs.com/apply/job/Austin/Cobrand-Card-Program-Manager_R0074970) | 1w ago | not found |
 | 🔥 **Morgan Stanley** | Technical Project Manager - Parametric | New Grad | Alpharetta, Georgia, United States of America | [Apply](https://ms.wd5.myworkdayjobs.com/External/job/Alpharetta-Georgia-United-States-of-America/Technical-Project-Manager---Parametric_PT-JR039876) | 1w ago | not found |
 | **RTX** | Operations Program Manager, Mfg Operations (Onsite) | New Grad | US-NH-DURHAM-121 ~ 121 Technology Dr ~ BLDG 125 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-NH-DURHAM-121--121-Technology-Dr--BLDG-125/Operations-Program-Manager--Mfg-Operations--Onsite-_01871539) | 1w ago | not found |
@@ -380,23 +372,18 @@ Full-time new-grad and early-career roles (software engineering, product managem
 
 | Company | Role | Seniority | Location | Apply | Added | Posted |
 |---------|------|-----------|----------|-------|-------|--------|
-| 🔥 **Anduril** | Technical Program Manager, Mission Autonomy  | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5239249007?gh_jid=5239249007) | today | 1w ago |
-| 🔥 **Anduril** | Technical Program Manager, Mission Systems - Active Clearance | New Grad | Washington, District of Columbia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5247355007?gh_jid=5247355007) | today | today |
 | 🔥 **Home Depot** | Store Planning Project Manager - New Stores | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Store-Planning-Project-Manager---New-Stores_Req193950) | today | not found |
 | **Samsung** | Experienced Project Manager, WTR | New Grad | 12100 Samsung Blvd, Austin, TX and 1 more | [Apply](https://sec.wd3.myworkdayjobs.com/Samsung_Careers/job/12100-Samsung-Blvd-Austin-TX-USA/Experienced-Project-Manager--WTR_R120833) | today | not found |
-| **Motorola Solutions** | Software Project Manager | New Grad | South Carolina, US Offsite | [Apply](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/South-Carolina-US-Offsite/Software-Project-Manager_R68206) | today | not found |
 | **Motorola Solutions** | Southeast Project Manager | New Grad | Florida, US Offsite, More... | [Apply](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Florida-US-Offsite/Southeast-Project-Manager_R68663-1) | today | not found |
-| **Leidos** | Material Project Manager | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Material-Project-Manager_R-00188554) | today | not found |
 | **Leidos** | Program Manager (NASA JSC) | New Grad | Webster, TX | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Webster-TX/Program-Manager_R-00192647) | today | not found |
 | **Applied Materials** | WMO Technical Project Manager - PMO | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/WMO-Technical-Project-Manager---PMO_R2628695) | today | not found |
 | **Applied Materials** | NPI Materials Project Manager IV - (B4) | SWE I | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/NPI-Materials-Project-Manager-IV----B4-_R2628542) | today | not found |
-| **Applied Materials** | Materials Project Manager (multiple openings) | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Materials-Project-Manager--multiple-openings-_R2614122) | today | not found |
 | **Applied Materials** | Materials Project Manager IV | SWE I | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Materials-Project-Manager-IV_R2623814) | today | not found |
-| **Applied Materials** | Material Project Manager | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Material-Project-Manager_R2628319) | today | not found |
 | **Applied Materials** | Program Manager, Enterprise AI Literacy & Enablement | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Program-Manager--Enterprise-AI-Literacy---Enablement_R2627775) | today | not found |
 | 🔥 **Coca-Cola** | Atlanta Beverage Base Plant Project Manager | New Grad | US - GA - Atlanta | [Apply](https://coke.wd1.myworkdayjobs.com/coca-cola-careers/job/US---GA---Atlanta/ABBP-Project-Manager_R-146471) | today | not found |
 | **Expedia Group** | Program Manager II, AI & Productivity | SWE II | Canada - British Columbia - Vancouver | [Apply](https://expedia.wd108.myworkdayjobs.com/private/job/Canada---British-Columbia---Vancouver/Program-Manager-II--AI---Productivity_R-109904) | today | not found |
 | **Bosch** | Project Manager - Assembly Technology | New Grad | Pineville, NC | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000151109889) | today | 1d ago |
+| **Applied Materials** | Technical Project/Program Manager | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Technical-Project-Program-Manager_R2620486) | today | not found |
 
 ---
 
@@ -412,12 +399,10 @@ Full-time new-grad and early-career roles (software engineering, product managem
 
 | Company | Role | Seniority | Location | Apply | Added | Posted |
 |---------|------|-----------|----------|-------|-------|--------|
-| **Carta** | Junior Paralegal, Contracts | New Grad | Seattle,WA, Sandy,UT, Dallas,TX | [Apply](https://job-boards.greenhouse.io/carta/jobs/7997383003) | today | 1w ago |
 | 🔥 **Cisco** | Security Engineer I (Full Time) - United States | SWE I | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Security-Engineer-I--Full-Time----United-States_2025883) | today | not found |
 | **RTX** | ECAD Engineer I - Onsite | SWE I | US-AL-HUNTSVILLE-315 ~ 315 Bob Heath Dr ~ BOB HEATH | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-315--315-Bob-Heath-Dr--BOB-HEATH/ECAD-Engineer-I---Onsite_01834011) | today | not found |
 | **Motorola Solutions** | Junior Customer Support Engineer | New Grad | Algiers, Algeria (ZAL03) | [Apply](https://motorolasolutions.wd5.myworkdayjobs.com/Careers/job/Algiers-Algeria-ZAL03/Junior-Customer-Support-Engineer_R68411) | today | not found |
 | **Leidos** | Entry-Level Radar Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Entry-Level-Radar-Engineer_R-00189724) | today | not found |
-| **Equifax** | Rotational Finance Associate | New Grad | USA - Georgia - Atlanta - Midtown 30309 | [Apply](https://equifax.wd5.myworkdayjobs.com/UR_External/job/USA---Georgia---Atlanta---Midtown-30309/Rotational-Finance-Associate_J00178743) | today | not found |
 | **Expedia Group** | Software Development Engineer II - API Platform | SWE II | Austin Domain 11 - HomeAway | [Apply](https://expedia.wd108.myworkdayjobs.com/private/job/Austin-Domain-11---HomeAway/Software-Development-Engineer-II---JVM-Platform_R-102851) | today | not found |
 | **Chewy** | Category Analyst New Grad | New Grad | Plantation, FL | [Apply](https://wd5.myworkdaysite.com/recruiting/chewy/External/job/Plantation-FL/Category-Analyst-New-Graduate-Program_R30772?utm_source=Simplify&ref=Simplify) | today | 5d ago |
 | **Cirrus Logic** | Post-Silicon Validation Engineer New Grad - Mixed IC Validation | SWE I | Austin, TX | [Apply](https://jobs.eu.lever.co/cirrus/b4334931-aee2-40d9-a82e-ae6fb644cab0/apply?utm_source=Simplify&ref=Simplify) | today | 1d ago |
@@ -425,6 +410,9 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | **RELX** | Tech Accelarate Graduate Program | New Grad | Alpharetta, GA, United States | [Apply](https://jobright.ai/jobs/info/6ab42a9d64816213f2d97a45?utm_campaign=Software%20Engineering&utm_source=1103) | today | today |
 | **ICE** | Analyst, Infrastructure Development & Automation | SWE I | Atlanta, GA, United States | [Apply](https://jobright.ai/jobs/info/6a83e931e021cc586fb68ec6?utm_campaign=Software%20Engineering&utm_source=1103) | today | 6d ago |
 | **Honeywell Technologies** | Future IT Leaders - Recent Grad/Full Time (US Person Required) | SWE I | Atlanta, GA, United States | [Apply](https://jobright.ai/jobs/info/6a8fdacdd96ad228f125ece6?utm_campaign=Software%20Engineering&utm_source=1103) | today | 6d ago |
+| **RTX** | Industrial Engineer I (Onsite) | SWE I | US-AL-HUNTSVILLE-7745 ~ 7745 Eagle Rd ~ EAGLE | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-7745--7745-Eagle-Rd--EAGLE/Industrial-Engineer-I--Onsite-_01873923) | today | not found |
+| **Expedia Group** | Software Development Engineer II | SWE II | Austin Domain 11 - HomeAway | [Apply](https://expedia.wd108.myworkdayjobs.com/private/job/Austin-Domain-11---HomeAway/Software-Development-Engineer-II_R-108417) | today | not found |
+| **Carta** | Junior Paralegal, Contracts 🔒 | New Grad | Seattle,WA, Sandy,UT, Dallas,TX | 🔒 Closed | today | 1w ago |
 | 🔥 **Samsara** | (New Grad) Account Development Representative II - Atlanta | SWE II | Atlanta, Georgia, United States | [Apply](https://www.samsara.com/company/careers/roles/8094373?gh_jid=8094373) | 1w ago | not found |
 | **Relativity Space** | Launch Fluids Engineer I | SWE I | Cape Canaveral, Florida, United States | [Apply](https://boards.greenhouse.io/relativity/jobs/8693679002?gh_jid=8693679002) | 1w ago | not found |
 | **Relativity Space** | Launch Operations Engineer I - Launch Operations | SWE I | Cape Canaveral, Florida, United States | [Apply](https://boards.greenhouse.io/relativity/jobs/8734961002?gh_jid=8734961002) | 1w ago | not found |
@@ -432,7 +420,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | **Applied Materials** | Global Supply Chain Rotational Program, Volume Buyer I, New College Grad- Bachelor's (Austin, TX) | SWE I | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Global-Supply-Chain-Rotational-Program--Volume-Buyer-I--New-College-Grad--Bachelor-s--Austin--TX-_R2626608) | 1w ago | not found |
 | **Applied Materials** | Global Supply Chain Rotational Program, New College Grad- Master's (Austin, TX) | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Global-Supply-Chain-Rotational-Program--New-College-Grad--Master-s--Austin--TX-_R2627023) | 1w ago | not found |
 | **Bosch** | Rotational Development Program – Finance - Electrified Motion | New Grad | Charleston, SC | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000149078404) | 1w ago | not found |
-| **USAA** | Life, Annuity, and Service Specialist - Entry LevelSep. 10, 2026San Antonio, TX | New Grad | San Antonio, TX | [Apply](https://www.usaajobs.com/job/san-antonio/life-annuity-and-service-specialist-entry-level/1207/98861215728) | 1w ago | not found |
 | **RTX** | Electrical Components Engineer II | SWE II | US-AL-HUNTSVILLE-315 ~ 315 Bob Heath Dr ~ BOB HEATH | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-315--315-Bob-Heath-Dr--BOB-HEATH/Electrical-Components-Engineer-II_01873130-1) | 1w ago | not found |
 | 🔥 **Boeing** | Entry Level Procurement Analyst | New Grad | USA - Dallas, TX | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Dallas-TX/Entry-Level-Procurement-Analyst_JR2026523224-2) | 1w ago | not found |
 | **Applied Materials** | Industrial Engineer I, New College Grad- Bachelor's (Austin, TX) | SWE I | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Industrial-Engineer-I--New-College-Grad--Bachelor-s--Austin--TX-_R2626688) | 1w ago | not found |
