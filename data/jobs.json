@@ -30235,37 +30235,6 @@
       "seniority": ""
     },
     {
-      "id": "1ee71e354538db857bcfd95c61c7f11906d4a2017820691fb1d676d668511ab7",
-      "company": "RTX",
-      "company_slug": "rtx",
-      "role": "Intern: Commercial Engines Production Chief Organization (Summer 2027)",
-      "category": "other",
-      "locations": [
-        "US-CT-EAST HARTFORD-OBG ~ 400 Main St ~ BLDG OBG"
-      ],
-      "apply_url": "https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-CT-EAST-HARTFORD-OBG--400-Main-St--BLDG-OBG/Intern--Commercial-Engines-Production-Chief-Organization--Summer-2027-_01865852",
-      "sponsorship": "unknown",
-      "requires_us_citizenship": false,
-      "is_faang_plus": false,
-      "requires_advanced_degree": false,
-      "graduate_friendly": false,
-      "remote_friendly": false,
-      "open_to_international": false,
-      "date_added": "2026-09-10",
-      "date_last_verified": "2026-09-15",
-      "date_posted": null,
-      "source": "workday_api",
-      "status": "open",
-      "tech_stack": [],
-      "season": "summer_2027",
-      "start_date": null,
-      "end_date": null,
-      "industry": "other",
-      "preferred_class_years": [],
-      "listing_type": "internship",
-      "seniority": ""
-    },
-    {
       "id": "4b6481a6b220f5b87d015943b1665828e7120453b6b18063cb178efaf3321162",
       "company": "RTX",
       "company_slug": "rtx",
@@ -31453,68 +31422,6 @@
         "CA-QC-LONGUEUIL-J01 ~ 1000 Blvd Marie-Victorin ~ J01 BLDG"
       ],
       "apply_url": "https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/CA-QC-LONGUEUIL-J01--1000-Blvd-Marie-Victorin--J01-BLDG/Stage---Hiver-2027---Optimisation-des-processus-d-outillage---Internship---Hiver-2027--Tooling-Process-Improvement_01867213",
-      "sponsorship": "unknown",
-      "requires_us_citizenship": false,
-      "is_faang_plus": false,
-      "requires_advanced_degree": false,
-      "graduate_friendly": false,
-      "remote_friendly": false,
-      "open_to_international": false,
-      "date_added": "2026-09-10",
-      "date_last_verified": "2026-09-15",
-      "date_posted": null,
-      "source": "workday_api",
-      "status": "open",
-      "tech_stack": [],
-      "season": "spring_2027",
-      "start_date": null,
-      "end_date": null,
-      "industry": "other",
-      "preferred_class_years": [],
-      "listing_type": "internship",
-      "seniority": ""
-    },
-    {
-      "id": "3360cec6f111c300223a3c75ba8c90e606da9d94c753f76e80589046b25bc0e2",
-      "company": "RTX",
-      "company_slug": "rtx",
-      "role": "Stage - Responsable de la gestion du mat\u00e9riel- Hiver 2027 | Internship - Material Management Lead - Winter 2027",
-      "category": "other",
-      "locations": [
-        "CA-QC-LONGUEUIL-J01 ~ 1000 Blvd Marie-Victorin ~ J01 BLDG"
-      ],
-      "apply_url": "https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/CA-QC-LONGUEUIL-J01--1000-Blvd-Marie-Victorin--J01-BLDG/Stage---Responsable-de-la-gestion-du-matriel--Hiver-2027---Internship---Material-Management-Lead---Winter-2027_01863317",
-      "sponsorship": "unknown",
-      "requires_us_citizenship": false,
-      "is_faang_plus": false,
-      "requires_advanced_degree": false,
-      "graduate_friendly": false,
-      "remote_friendly": false,
-      "open_to_international": false,
-      "date_added": "2026-09-10",
-      "date_last_verified": "2026-09-15",
-      "date_posted": null,
-      "source": "workday_api",
-      "status": "open",
-      "tech_stack": [],
-      "season": "spring_2027",
-      "start_date": null,
-      "end_date": null,
-      "industry": "other",
-      "preferred_class_years": [],
-      "listing_type": "internship",
-      "seniority": ""
-    },
-    {
-      "id": "401c4a1609ee09e00532a000e394c8362354d1d9a420e779dbd16de2712c2b02",
-      "company": "RTX",
-      "company_slug": "rtx",
-      "role": "Hiver 2027 - Responsable de la gestion du materiel / Internship - Winter 2027 - Material Management Lead",
-      "category": "other",
-      "locations": [
-        "CA-QC-LONGUEUIL-J01 ~ 1000 Blvd Marie-Victorin ~ J01 BLDG"
-      ],
-      "apply_url": "https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/CA-QC-LONGUEUIL-J01--1000-Blvd-Marie-Victorin--J01-BLDG/Hiver-2027---Responsable-de-la-gestion-du-materiel---Internship---Winter-2027---Material-Management-Lead_01863192",
       "sponsorship": "unknown",
       "requires_us_citizenship": false,
       "is_faang_plus": false,
@@ -89956,6 +89863,6 @@
       "seniority": ""
     }
   ],
-  "last_updated": "2026-09-23T22:05:55.747281Z",
-  "total_open": 2797
+  "last_updated": "2026-09-24T03:30:15.411626Z",
+  "total_open": 2794
 }

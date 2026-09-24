@@ -18,7 +18,12 @@ logger = logging.getLogger(__name__)
 MAX_AGE_DAYS = 14
 
 
-def migrate_jobs_file(path: Path, *, max_age_days: int = MAX_AGE_DAYS) -> dict[str, int]:
+def migrate_jobs_file(
+    path: Path,
+    *,
+    max_age_days: int = MAX_AGE_DAYS,
+    allow_internships: bool = False,
+) -> dict[str, int]:
     """Remap categories, strip senior/manager titles, drop known-stale postings."""
     if not path.exists():
         logger.warning("Missing %s — skipping", path)
@@ -37,7 +42,7 @@ def migrate_jobs_file(path: Path, *, max_age_days: int = MAX_AGE_DAYS) -> dict[s
         if listing.category != old_cat:
             remapped += 1
 
-        if is_excluded_role_title(listing.role):
+        if is_excluded_role_title(listing.role, allow_internships=allow_internships):
             removed_senior += 1
             continue
 
@@ -74,8 +79,17 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO)
 
     data = PROJECT_ROOT / "data"
-    migrate_jobs_file(data / "jobs.json", max_age_days=args.max_age_days)
-    migrate_jobs_file(data / "entry_level_jobs.json", max_age_days=args.max_age_days)
+    # Internship DB may keep intern titles; full-time DB excludes them.
+    migrate_jobs_file(
+        data / "jobs.json",
+        max_age_days=args.max_age_days,
+        allow_internships=True,
+    )
+    migrate_jobs_file(
+        data / "entry_level_jobs.json",
+        max_age_days=args.max_age_days,
+        allow_internships=False,
+    )
 
 
 if __name__ == "__main__":

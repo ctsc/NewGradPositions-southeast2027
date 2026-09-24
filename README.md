@@ -1,6 +1,6 @@
 # Atlanta Tech Full-Time Roles 🚀
 
-> 🤖 **Auto-updated every 6 hours** | Last updated: September 23, 2026 at 05:52 PM EST
+> 🤖 **Auto-updated every 6 hours** | Last updated: September 23, 2026 at 10:30 PM EST
 >
 > Catered to Georgia / Southeast ⭐ Leave a star on the repo if you enjoy this project :)
 >
@@ -18,15 +18,15 @@ Table columns: **Added** is when we listed the role on this board; **Posted** is
 
 | Category | Open Roles |
 |----------|-----------|
-| 💼 [Full-Time (Southeast)](#-entry-level-roles) | 238 |
+| 💼 [Full-Time (Southeast)](#-entry-level-roles) | 231 |
 | 💼 [Roles in GA](#-entry-level-roles-in-ga) | 63 |
-| 🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 51 |
-| 💻 [Software Engineering](#-entry-level-software-engineering) | 128 |
+| 🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 47 |
+| 💻 [Software Engineering](#-entry-level-software-engineering) | 121 |
 | 📱 [Product Management](#-entry-level-product-management) | 54 |
 | 🗂️ [Program Management](#-entry-level-program-management) | 12 |
 | 📈 [Business Analyst](#-entry-level-business-analyst) | 1 |
 | 🔹 [Other](#-entry-level-other) | 43 |
-| **Total Open** | **238** |
+| **Total Open** | **231** |
 
 ---
 
@@ -111,10 +111,7 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | 🔥 **Cisco** | Software Quality Assurance Engineer I (Full-Time) - United States | SWE I | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Software-Quality-Assurance-Engineer-I--Full-Time----United-States_2026301) | today | not found |
 | 🔥 **Cisco** | Software Engineer, SD-WAN Security | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Software-Engineer--SD-WAN-Security_2026166) | today | not found |
 | 🔥 **Cisco** | Security Engineer I (Full Time) - United States | SWE I | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Security-Engineer-I--Full-Time----United-States_2025883) | today | not found |
-| 🔥 **Capital One** | Full Stack Engineer 4, Enterprise CI/CD (AWS, Python, Groovy) | New Grad | Plano, TX | [Apply](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Full-Stack-Engineer-4--Enterprise-CI-CD--AWS--Python--Groovy-_R1001453-1) | today | not found |
 | 🔥 **Capital One** | Mobile Engineer 4 | New Grad | Plano, TX | [Apply](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Mobile-Engineer-4_R1001486-1) | today | not found |
-| 🔥 **Capital One** | Full Stack Engineer 4, Enterprise CI/CD (AWS, Python, Groovy | New Grad | Plano, TX | [Apply](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Full-Stack-Engineer-4--Enterprise-CI-CD--AWS--Python--Groovy_R1001437) | today | not found |
-| 🔥 **Boeing** | Mid-Level Propulsion Fuels Systems Engineer | New Grad | USA - North Charleston, SC | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---North-Charleston-SC/Mid-Level-Propulsion-Fuels-Systems-Engineer_JR2026504403-1) | today | not found |
 | 🔥 **Boeing** | Associate Systems Engineer -787 Airplane Level Integration | SWE I | USA - North Charleston, SC | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---North-Charleston-SC/Associate-Systems-Engineer--787-Airplane-Level-Integration_JR2026524729) | today | not found |
 | 🔥 **Home Depot** | Store Planning Project Manager - New Stores | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Store-Planning-Project-Manager---New-Stores_Req193950) | today | not found |
 | 🔥 **Coca-Cola** | Atlanta Beverage Base Plant Project Manager | New Grad | US - GA - Atlanta | [Apply](https://coke.wd1.myworkdayjobs.com/coca-cola-careers/job/US---GA---Atlanta/ABBP-Project-Manager_R-146471) | today | not found |
@@ -148,7 +145,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | 🔥 **Home Depot** | ISE Project Manager, Off-Shelf Merchandising | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/ISE-Project-Manager--Off-Shelf-Merchandising_Req184345-1) | 1w ago | not found |
 | 🔥 **Home Depot** | Store Planning Project Manager | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Store-Planning-Project-Manager_Req190732) | 1w ago | not found |
 | 🔥 **Home Depot** | Online Data Engineer | New Grad | STORE SUPPORT CENTER, ATLANTA - 9090 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/STORE-SUPPORT-CENTER-ATLANTA---9090/Online-Data-Engineer_Req188841) | 1w ago | not found |
-| 🔥 **MongoDB** | Software Engineer 3, Networking & Observability | New Grad | Alberta, British Columbia, Ontario and 1 more | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8119843) | 1w ago | not found |
 | 🔥 **Boeing** | Entry Level Procurement Analyst | New Grad | USA - Dallas, TX | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---Dallas-TX/Entry-Level-Procurement-Analyst_JR2026523224-2) | 1w ago | not found |
 | 🔥 **Home Depot** | Associate Product Manager | New Grad | GLOBAL CUSTOM COMMERCE, BLINDS OFFICE, HOUSTON - 2140 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/GLOBAL-CUSTOM-COMMERCEBLINDS-OFFICE-HOUSTON---2140/Associate-Product-Manager_Req193142) | 1w ago | not found |
 | 🔥 **Anduril** | Software Engineer, Manufacturing Test | New Grad | Atlanta, Georgia, United States | [Apply](https://boards.greenhouse.io/andurilindustries/jobs/5232395007?gh_jid=5232395007) | 1w ago | not found |
@@ -173,10 +169,7 @@ Full-time new-grad and early-career roles (software engineering, product managem
 |---------|------|-----------|----------|-------|-------|--------|
 | 🔥 **Cisco** | Software Quality Assurance Engineer I (Full-Time) - United States | SWE I | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Software-Quality-Assurance-Engineer-I--Full-Time----United-States_2026301) | today | not found |
 | 🔥 **Cisco** | Software Engineer, SD-WAN Security | New Grad | RTP, North Carolina, US | [Apply](https://cisco.wd5.myworkdayjobs.com/Cisco_Careers/job/RTP-North-Carolina-US/Software-Engineer--SD-WAN-Security_2026166) | today | not found |
-| 🔥 **Capital One** | Full Stack Engineer 4, Enterprise CI/CD (AWS, Python, Groovy) | New Grad | Plano, TX | [Apply](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Full-Stack-Engineer-4--Enterprise-CI-CD--AWS--Python--Groovy-_R1001453-1) | today | not found |
 | 🔥 **Capital One** | Mobile Engineer 4 | New Grad | Plano, TX | [Apply](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Mobile-Engineer-4_R1001486-1) | today | not found |
-| 🔥 **Capital One** | Full Stack Engineer 4, Enterprise CI/CD (AWS, Python, Groovy | New Grad | Plano, TX | [Apply](https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Plano-TX/Full-Stack-Engineer-4--Enterprise-CI-CD--AWS--Python--Groovy_R1001437) | today | not found |
-| 🔥 **Boeing** | Mid-Level Propulsion Fuels Systems Engineer | New Grad | USA - North Charleston, SC | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---North-Charleston-SC/Mid-Level-Propulsion-Fuels-Systems-Engineer_JR2026504403-1) | today | not found |
 | 🔥 **Boeing** | Associate Systems Engineer -787 Airplane Level Integration | SWE I | USA - North Charleston, SC | [Apply](https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/USA---North-Charleston-SC/Associate-Systems-Engineer--787-Airplane-Level-Integration_JR2026524729) | today | not found |
 | **RTX** | Systems Engineer II - Radar Data Analyst - Flight Test Onsite | SWE II | US-AL-HUNTSVILLE-401 ~ 401 Jan Davis Dr NW ~ JAN DAVIS 401 | [Apply](https://globalhr.wd5.myworkdayjobs.com/REC_RTX_Ext_Gateway/job/US-AL-HUNTSVILLE-401--401-Jan-Davis-Dr-NW--JAN-DAVIS-401/Systems-Engineer-II---Radar-Data-Analyst---Flight-Test-Onsite_01866973) | today | not found |
 | **Blue Origin** | Environmental Test Engineer II - Lunar Permanence | SWE II | Space Coast, FL | [Apply](https://blueorigin.wd5.myworkdayjobs.com/blueorigin/job/Space-Coast-FL/Environmental-Test-Engineer-II---Lunar-Permanence_R71836) | today | not found |
@@ -247,14 +240,11 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | **Leidos** | Code Development and Test Engineer | New Grad | Orlando, FL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Orlando-FL/Code-Development-and-Test-Engineer_R-00188291) | 1w ago | not found |
 | **Leidos** | UAS Data Links Communications Test Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/UAS-Data-Links-Communications-Test-Engineer_R-00191197) | 1w ago | not found |
 | **Leidos** | Model-Based Systems Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Model-Based-Systems-Engineer_R-00191694) | 1w ago | not found |
-| **Leidos** | Mid-Level Systems Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Mid-Level-Systems-Engineer_R-00191981) | 1w ago | not found |
 | **Hewlett Packard Enterprise** | Embedded Software Test Engineer Graduate | New Grad | Spring, Texas, United States of America | [Apply](https://hpe.wd5.myworkdayjobs.com/acjobsite/job/Spring-Texas-United-States-of-America/Embedded-Software-Test-Engineer-Graduate_1213438) | 1w ago | not found |
 | **Hewlett Packard Enterprise** | Master Compliance Engineer- EMC Regulatory and Energy Test Engineer | New Grad | Houston, Texas, United States of America | [Apply](https://hpe.wd5.myworkdayjobs.com/acjobsite/job/Houston-Texas-United-States-of-America/Master-Compliance-Engineer--EMC-Regulatory-and-Energy-Test-Engineer_1206688-2) | 1w ago | not found |
-| **USAA** | Software Engineer Mid-level (Java Full Stack)Sep. 08, 2026San Antonio, TX | New Grad | San Antonio, TX | [Apply](https://www.usaajobs.com/job/san-antonio/software-engineer-mid-level-java-full-stack/1207/94269942864) | 1w ago | not found |
 | **FullStory** | AI Automation Engineer | New Grad | Atlanta | [Apply](https://www.fullstory.com/careers/jobs/95f96318-76e8-46b7-8dd9-a74379582e6f?ashby_jid=95f96318-76e8-46b7-8dd9-a74379582e6f) | 1w ago | not found |
 | **Deere & Company** | Product Engineer - Software Systems | New Grad | Fuquay-Varina, North Carolina, US and 1 more | [Apply](https://jobs.deere.com/eightfold/job/Fuquay-Varina-Product-Engineer-Software-Systems-Nort-27526/1425840600/) | 1w ago | not found |
 | **Deere & Company** | Software Test Engineer II - Hardware in the Loop (HiL) | SWE II | Morrisville, North Carolina, US | [Apply](https://jobs.deere.com/eightfold/job/Morrisville-Software-Test-Engineer-II-Hardware-in-the-Loop-%28HiL%29-Nort/1428975000/) | 1w ago | not found |
-| 🔥 **MongoDB** | Software Engineer 3, Networking & Observability | New Grad | Alberta, British Columbia, Ontario and 1 more | [Apply](https://www.mongodb.com/careers/job/?gh_jid=8119843) | 1w ago | not found |
 | **Bosch** | Applied HVAC Solutions Engineer | New Grad | Dallas, TX | [Apply](https://jobs.smartrecruiters.com/BoschGroup/744000147347759) | 1w ago | not found |
 | **Silicon Laboratories** | Software Engineer 1 - RAIL team | New Grad | Austin, TX | [Apply](https://silabs.wd1.myworkdayjobs.com/SiliconlabsCareers/job/Austin/Software-Engineer-I_21011-1?utm_source=Simplify&ref=Simplify) | 1w ago | not found |
 | **Autostore** | Entry Level Software Engineer | New Grad | Atlanta, GA | [Apply](https://autostore.wd3.myworkdayjobs.com/autostore/job/Atlanta-GA-USA/Entry-Level-Software-Engineer_JR102691?utm_source=Simplify&ref=Simplify) | 1w ago | not found |
@@ -274,7 +264,6 @@ Full-time new-grad and early-career roles (software engineering, product managem
 | 🔥 **Home Depot** | Software Engineer - Workforce Management | New Grad | GEORGIA - VIRTUAL - GA01 | [Apply](https://homedepot.wd5.myworkdayjobs.com/CareerDepot/job/GEORGIA---VIRTUAL---GA01/Software-Engineer---Workforce-Management_Req190607) | 1w ago | not found |
 | **Micron Technology** | Systems Software Engineer, (Linux, CUDA) | New Grad | Richardson, TX | [Apply](https://micron.wd1.myworkdayjobs.com/External/job/Richardson-TX/Staff-Systems-Software-Engineer--SMS_JR94415-1) | 1w ago | not found |
 | **Autodesk** | Software Engineer C++ | New Grad | Birmingham, GBR | [Apply](https://autodesk.wd1.myworkdayjobs.com/Ext/job/Birmingham-GBR/Software-Engineer_26WD99922-1) | 1w ago | not found |
-| **Leidos** | Mid-Level Embedded Software Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Mid-Level-Embedded-Software-Engineer_R-00189428) | 1w ago | not found |
 | **Leidos** | Aviation Software Engineer | New Grad | Huntsville, AL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Huntsville-AL/Aviation-Software-Engineer_R-00190634) | 1w ago | not found |
 | **Leidos** | Software Engineer 25k Sign on Bonus! | New Grad | Columbia, MD | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Columbia-MD/Software-Engineer-25k-Sign-on-Bonus-_R-00189092) | 1w ago | not found |
 | **Leidos** | Journeyman Full Stack Application Developer | New Grad | Tampa, FL | [Apply](https://leidos.wd5.myworkdayjobs.com/External/job/Tampa-FL/Journeyman-Full-Stack-Application-Developer_R-00185674) | 1w ago | not found |
@@ -448,9 +437,9 @@ Full-time new-grad and early-career roles (software engineering, product managem
 
 ## How This Works
 
-This repo is **automatically maintained by AI**. Every 6 hours:
+This repo is **automatically maintained**. Every 6 hours:
 1. Scripts scan company career pages and job board APIs for new-grad / early-career full-time roles
-2. Gemini AI validates May 2027 new-grad / early-career full-time roles
+2. Title and description rules filter mid/senior/internship listings and build listing metadata
 3. Dead links are detected and removed
 4. This README is regenerated and committed
 

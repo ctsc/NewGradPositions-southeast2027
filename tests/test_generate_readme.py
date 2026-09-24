@@ -631,7 +631,8 @@ class TestRenderReadme:
         db = _make_db([])
         readme = render_readme(db)
         assert "## How This Works" in readme
-        assert "automatically maintained by AI" in readme
+        assert "automatically maintained" in readme
+        assert "Title and description rules" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_company_names_bold(self, mock_config):

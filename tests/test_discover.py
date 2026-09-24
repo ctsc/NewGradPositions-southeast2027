@@ -160,7 +160,9 @@ class TestUtilityFunctions:
         assert _title_matches_exclude("Senior Software Intern", ["senior"])
 
     def test_title_matches_exclude_negative(self):
-        assert not _title_matches_exclude("Software Intern", ["senior", "staff"])
+        assert not _title_matches_exclude(
+            "Software Intern", ["senior", "staff"], allow_internships=True
+        )
 
 
 class TestHtmlToText:

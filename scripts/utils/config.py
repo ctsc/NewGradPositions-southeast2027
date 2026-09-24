@@ -110,14 +110,6 @@ class EntryLevelFiltersConfig(BaseModel):
     max_posting_age_days: Optional[int] = 14
 
 
-class AIConfig(BaseModel):
-    """AI enrichment settings."""
-    model: str = "gemini-2.0-flash"
-    max_tokens: int = 1024
-    enrichment_prompt: str = ""
-    entry_level_enrichment_prompt: str = ""
-
-
 class ScheduleConfig(BaseModel):
     """Cron schedule settings."""
     update_interval_hours: int = 6
@@ -144,7 +136,6 @@ class AppConfig(BaseModel):
     entry_level_github_monitors: list[GitHubMonitor] = []
     filters: FiltersConfig = Field(default_factory=FiltersConfig)
     entry_level_filters: EntryLevelFiltersConfig = Field(default_factory=EntryLevelFiltersConfig)
-    ai: AIConfig = Field(default_factory=AIConfig)
     schedule: ScheduleConfig = Field(default_factory=ScheduleConfig)
     company_industries: dict[str, str] = {}
 
@@ -207,7 +198,7 @@ def load_config(config_path: Optional[Path] = None) -> AppConfig:
 
     path = config_path or CONFIG_PATH
 
-    # Load .env for secrets (GEMINI_API_KEY, GITHUB_TOKEN, etc.)
+    # Load .env for secrets (GITHUB_TOKEN, etc.)
     if ENV_PATH.exists():
         load_dotenv(ENV_PATH)
         logger.debug("Loaded environment variables from %s", ENV_PATH)
@@ -254,7 +245,7 @@ def get_secret(key: str, default: Optional[str] = None) -> Optional[str]:
     Ensures .env has been loaded first.
 
     Args:
-        key: Environment variable name (e.g. "GEMINI_API_KEY").
+        key: Environment variable name (e.g. "GITHUB_TOKEN").
         default: Fallback value if the variable is not set.
 
     Returns:

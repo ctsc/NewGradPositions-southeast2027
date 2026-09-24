@@ -1,4 +1,4 @@
-"""Comprehensive tests for the validation and enrichment pipeline.
+"""Comprehensive tests for the validation pipeline.
 
 Tests cover:
 - _find_latest_raw_discovery: file discovery, empty directory
@@ -9,10 +9,10 @@ Tests cover:
 - _map_category: all valid categories + unknown
 - _map_sponsorship: all valid statuses + unknown
 - _slugify: basic slugs, special chars, consecutive hyphens
-- _parse_locations: AI locations, delimiter splitting, City/State patterns
+- _parse_locations: metadata locations, delimiter splitting, City/State patterns
 - _build_job_listing: correct JobListing construction
 - _save_database: JSON output, timestamp and stats
-- validate_all: end-to-end async tests with mocked AI
+- validate_all: end-to-end tests with rules-only heuristics
 """
 
 import json
@@ -801,12 +801,22 @@ class TestSaveDatabase:
 
 
 # ======================================================================
-# Tests for validate_all (async)
+# Tests for validate_all
 # ======================================================================
 
 
 class TestValidateAll:
-    """Tests for the validate_all entry point."""
+    """Tests for the validate_all entry point (rules-only heuristics)."""
+
+    def _mock_config(self):
+        mock_config = MagicMock()
+        mock_config.project.active_seasons = ["spring_2027", "summer_2027"]
+        mock_config.filters.role_categories = {
+            "swe": ["swe", "ml", "software", "engineer"],
+            "pm": ["product manager"],
+        }
+        mock_config.company_industries = {}
+        return mock_config
 
     def test_returns_empty_when_no_raw_files(self, tmp_path):
         """Returns an empty list when no raw discovery files are found."""
@@ -833,7 +843,6 @@ class TestValidateAll:
         raw_dict = _make_raw_listing_dict(company="Anthropic", title="SWE Intern", location="SF")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
 
-        # Create existing db with same content hash
         existing_listing = {
             "id": raw.content_hash,
             "company": "Anthropic",
@@ -849,99 +858,57 @@ class TestValidateAll:
         }
         _write_jobs_json(tmp_path, _make_jobs_db_dict([existing_listing]))
 
-        mock_enrich = MagicMock(return_value=_make_valid_metadata())
-
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
         ):
             result = validate_all()
 
         assert result == []
-        mock_enrich.assert_not_called()
 
     def test_rejects_non_internships(self, tmp_path):
-        """Rejects listings where AI says is_internship is False."""
+        """Rejects listings that are not internships (full-time / senior titles)."""
         raw_dict = _make_raw_listing_dict(company="FullTime Inc", title="Senior Engineer")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
-
-        mock_enrich = MagicMock(
-            return_value=_make_valid_metadata(is_internship=False)
-        )
 
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
         ):
             result = validate_all()
 
         assert result == []
 
     def test_rejects_wrong_season(self, tmp_path):
-        """Rejects listings where AI returns a season not in active_seasons."""
+        """Rejects listings whose title season is not in active_seasons."""
         raw_dict = _make_raw_listing_dict(company="OldCo", title="Fall 2025 Intern")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
-
-        mock_enrich = MagicMock(
-            return_value=_make_valid_metadata(season="none")
-        )
-
-        mock_config = MagicMock()
-        mock_config.project.active_seasons = ["spring_2027", "summer_2027"]
 
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
-            patch("scripts.validate.get_config", return_value=mock_config),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
         ):
             result = validate_all()
 
         assert result == []
 
     def test_accepts_summer_2027_listing(self, tmp_path):
-        """Accepts listings with summer_2027 season when it's in active_seasons."""
+        """Accepts internship listings when summer_2027 is active."""
         raw_dict = _make_raw_listing_dict(company="SummerCo", title="SWE Intern")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
-
-        mock_enrich = MagicMock(
-            return_value=_make_valid_metadata(season="summer_2027")
-        )
 
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
         ):
             result = validate_all()
 
         assert len(result) == 1
         assert result[0].season == "summer_2027"
-
-    def test_rejects_low_confidence(self, tmp_path):
-        """Rejects listings with confidence below 0.7 threshold."""
-        raw_dict = _make_raw_listing_dict(company="MaybeCo", title="Software Intern?")
-        _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
-
-        mock_enrich = MagicMock(
-            return_value=_make_valid_metadata(confidence=0.5)
-        )
-
-        with (
-            patch("scripts.validate.DATA_DIR", tmp_path),
-            patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
-        ):
-            result = validate_all()
-
-        assert result == []
 
     def test_accepts_valid_listings(self, tmp_path):
         """Accepts listings that pass all validation checks and appends to db."""
@@ -953,13 +920,10 @@ class TestValidateAll:
         )
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
 
-        mock_enrich = MagicMock(return_value=_make_valid_metadata())
-
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
         ):
             result = validate_all()
 
@@ -967,12 +931,11 @@ class TestValidateAll:
         assert result[0].company == "Anthropic"
         assert result[0].status == ListingStatus.OPEN
 
-        # Verify saved to disk
         saved = json.loads((tmp_path / "jobs.json").read_text(encoding="utf-8"))
         assert len(saved["listings"]) == 1
 
-    def test_handles_enrichment_errors_gracefully(self, tmp_path):
-        """Continues processing when enrichment raises an exception."""
+    def test_handles_metadata_errors_gracefully(self, tmp_path):
+        """Continues processing when metadata builder raises an exception."""
         raw_dicts = [
             _make_raw_listing_dict(company="ErrorCo", title="Software Intern", url="https://example.com/1"),
             _make_raw_listing_dict(company="GoodCo", title="Software Intern", url="https://example.com/2",
@@ -982,47 +945,26 @@ class TestValidateAll:
 
         call_count = 0
 
-        def side_effect(raw):
+        def side_effect(raw, config=None):
             nonlocal call_count
             call_count += 1
             if call_count == 1:
-                raise RuntimeError("API failure")
-            return _make_valid_metadata()
-
-        mock_enrich = MagicMock(side_effect=side_effect)
+                raise RuntimeError("heuristic failure")
+            return _make_valid_metadata(is_internship=True, season="summer_2027")
 
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
+            patch("scripts.validate.build_listing_metadata", side_effect=side_effect),
         ):
             result = validate_all()
 
-        # Only the second listing should succeed
         assert len(result) == 1
         assert result[0].company == "GoodCo"
 
-    def test_handles_enrichment_returning_none(self, tmp_path):
-        """Skips listing when enrichment returns None."""
-        raw_dict = _make_raw_listing_dict(company="NoneCo", title="Software Intern")
-        _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
-
-        mock_enrich = MagicMock(return_value=None)
-
-        with (
-            patch("scripts.validate.DATA_DIR", tmp_path),
-            patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
-        ):
-            result = validate_all()
-
-        assert result == []
-
     def test_deduplicates_within_single_run(self, tmp_path):
         """Removes duplicate listings (same content hash) within one validation run."""
-        # Two raw listings that will produce the same content hash
         raw_dicts = [
             _make_raw_listing_dict(company="Dupe", title="Software Intern", location="SF",
                                    url="https://example.com/1"),
@@ -1031,25 +973,17 @@ class TestValidateAll:
         ]
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", raw_dicts)
 
-        # AI returns locations = ["SF"] for both, making content hashes identical
-        mock_enrich = MagicMock(
-            return_value=_make_valid_metadata(locations=["SF"])
-        )
-
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
         ):
             result = validate_all()
 
-        # Only one should be kept
         assert len(result) == 1
 
     def test_appends_to_existing_database(self, tmp_path):
         """New validated listings are appended to existing ones in the database."""
-        # Pre-existing listing in jobs.json
         existing_listing = {
             "id": "existing_hash",
             "company": "OldCo",
@@ -1065,104 +999,42 @@ class TestValidateAll:
         }
         _write_jobs_json(tmp_path, _make_jobs_db_dict([existing_listing]))
 
-        # New listing from discovery
         raw_dict = _make_raw_listing_dict(
             company="NewCo", title="New Software Intern", location="NYC",
             url="https://example.com/new",
         )
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
 
-        mock_enrich = MagicMock(return_value=_make_valid_metadata())
-
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
         ):
             result = validate_all()
 
         assert len(result) == 1
         saved = json.loads((tmp_path / "jobs.json").read_text(encoding="utf-8"))
-        assert len(saved["listings"]) == 2  # old + new
+        assert len(saved["listings"]) == 2
 
-    def test_calls_reset_budget(self, tmp_path):
-        """Calls reset_budget before processing listings."""
-        raw_dict = _make_raw_listing_dict()
-        _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
-
-        mock_enrich = MagicMock(return_value=_make_valid_metadata())
-        mock_reset = MagicMock()
-
-        with (
-            patch("scripts.validate.DATA_DIR", tmp_path),
-            patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget", mock_reset),
-        ):
-            validate_all()
-
-        mock_reset.assert_called_once()
-
-    def test_enrich_called_without_await(self, tmp_path):
-        """Verifies enrich_listing is called as a sync function (not awaited)."""
+    def test_calls_build_listing_metadata(self, tmp_path):
+        """Uses build_listing_metadata for each new raw listing."""
         raw_dict = _make_raw_listing_dict(company="SyncTest", title="Software Intern")
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
 
-        mock_enrich = MagicMock(return_value=_make_valid_metadata())
+        mock_meta = MagicMock(
+            return_value=_make_valid_metadata(is_internship=True, season="summer_2027")
+        )
 
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
+            patch("scripts.validate.build_listing_metadata", mock_meta),
         ):
             validate_all()
 
-        # MagicMock (not AsyncMock) was called, confirming sync invocation
-        mock_enrich.assert_called_once()
-        # The argument should be a RawListing
-        call_args = mock_enrich.call_args
-        assert isinstance(call_args[0][0], RawListing)
-
-    def test_confidence_at_exactly_070_is_accepted(self, tmp_path):
-        """Listings with confidence exactly at 0.7 are rejected (< 0.7 check)."""
-        raw_dict = _make_raw_listing_dict(company="BorderCo", title="Software Intern")
-        _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
-
-        # confidence = 0.7 passes the < 0.7 check
-        mock_enrich = MagicMock(
-            return_value=_make_valid_metadata(confidence=0.7)
-        )
-
-        with (
-            patch("scripts.validate.DATA_DIR", tmp_path),
-            patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
-        ):
-            result = validate_all()
-
-        assert len(result) == 1
-
-    def test_confidence_at_069_is_rejected(self, tmp_path):
-        """Listings with confidence at 0.69 are rejected."""
-        raw_dict = _make_raw_listing_dict(company="LowCo", title="Software Intern")
-        _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", [raw_dict])
-
-        mock_enrich = MagicMock(
-            return_value=_make_valid_metadata(confidence=0.69)
-        )
-
-        with (
-            patch("scripts.validate.DATA_DIR", tmp_path),
-            patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
-        ):
-            result = validate_all()
-
-        assert result == []
+        mock_meta.assert_called_once()
+        assert isinstance(mock_meta.call_args[0][0], RawListing)
 
     def test_multiple_valid_listings(self, tmp_path):
         """Processes and validates multiple distinct listings in one run."""
@@ -1171,30 +1043,15 @@ class TestValidateAll:
                                    location="SF", url="https://example.com/a"),
             _make_raw_listing_dict(company="Beta", title="ML Intern",
                                    location="NYC", url="https://example.com/b"),
-            _make_raw_listing_dict(company="Gamma", title="PM Intern",
+            _make_raw_listing_dict(company="Gamma", title="Product Manager Intern",
                                    location="Remote", url="https://example.com/c"),
         ]
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", raw_dicts)
 
-        call_idx = 0
-
-        def mock_side_effect(raw):
-            nonlocal call_idx
-            call_idx += 1
-            categories = ["swe", "ml_ai", "pm"]
-            locs = [["SF"], ["NYC"], ["Remote"]]
-            return _make_valid_metadata(
-                category=categories[call_idx - 1],
-                locations=locs[call_idx - 1],
-            )
-
-        mock_enrich = MagicMock(side_effect=mock_side_effect)
-
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
         ):
             result = validate_all()
 
@@ -1209,30 +1066,15 @@ class TestValidateAll:
                                    url="https://example.com/valid", location="SF"),
             _make_raw_listing_dict(company="NotIntern", title="Senior Engineer",
                                    url="https://example.com/nope", location="NYC"),
-            _make_raw_listing_dict(company="LowConf", title="Maybe Intern",
-                                   url="https://example.com/low", location="LA"),
+            _make_raw_listing_dict(company="FullTime", title="Software Engineer",
+                                   url="https://example.com/ft", location="LA"),
         ]
         _write_raw_discovery(tmp_path, "raw_discovery_20260101_000000.json", raw_dicts)
-
-        call_idx = 0
-
-        def mock_side_effect(raw):
-            nonlocal call_idx
-            call_idx += 1
-            if call_idx == 1:
-                return _make_valid_metadata()
-            elif call_idx == 2:
-                return _make_valid_metadata(is_internship=False)
-            else:
-                return _make_valid_metadata(confidence=0.3)
-
-        mock_enrich = MagicMock(side_effect=mock_side_effect)
 
         with (
             patch("scripts.validate.DATA_DIR", tmp_path),
             patch("scripts.validate.JOBS_PATH", tmp_path / "jobs.json"),
-            patch("scripts.validate.enrich_listing", mock_enrich),
-            patch("scripts.validate.reset_budget"),
+            patch("scripts.validate.get_config", return_value=self._mock_config()),
         ):
             result = validate_all()
 

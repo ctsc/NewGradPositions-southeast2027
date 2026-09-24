@@ -1,6 +1,6 @@
 # Contributing to Atlanta Tech Internships
 
-Thanks for helping make this resource better for everyone! This repo is automatically maintained by AI, but we rely on the community to catch listings we miss.
+Thanks for helping make this resource better for everyone! This repo is automatically maintained, but we rely on the community to catch listings we miss.
 
 ## Submitting a New Internship Listing
 
@@ -21,7 +21,7 @@ The easiest way to contribute is through our structured issue form:
 Your submission goes through our automated validation pipeline:
 
 1. **Parsing** — The bot reads the structured fields from your issue
-2. **AI Validation** — Gemini AI verifies that the listing is a real Spring 2027 or Summer 2027 tech internship
+2. **Validation** — Heuristic title/description rules verify the listing matches active seasons and role filters
 3. **Link Check** — The application URL is verified to be live and accessible
 4. **Deduplication** — The system checks whether the listing already exists in our database
 

@@ -1,8 +1,8 @@
 """Validation pipeline for entry-level/new-grad job listings.
 
-Loads the most recent raw entry-level discovery file, enriches each listing
-via Gemini AI using the entry-level prompt, filters by validation criteria,
-and appends valid listings to data/entry_level_jobs.json.
+Loads the most recent raw entry-level discovery file, applies deterministic
+title/description heuristics, filters by validation criteria, and appends
+valid listings to data/entry_level_jobs.json.
 """
 
 import json
@@ -11,9 +11,9 @@ from datetime import date
 from pathlib import Path
 from typing import Optional
 
-from scripts.utils.ai_enrichment import enrich_listing, reset_budget
 from scripts.utils.config import PROJECT_ROOT, get_config, is_big_tech
 from scripts.utils.db_io import load_database, save_database
+from scripts.utils.listing_heuristics import build_listing_metadata
 from scripts.utils.models import (
     JobListing,
     JobsDatabase,
@@ -21,11 +21,11 @@ from scripts.utils.models import (
     ListingType,
     RawListing,
 )
+from scripts.utils.title_filters import is_excluded_role_title
 from scripts.validate import (
     _extract_date_posted,
     _generate_listing_id,
     _get_existing_urls,
-    _infer_category_from_title,
     _is_dropped_category,
     _is_dropped_domain_title,
     _load_archived_urls_and_hashes,
@@ -80,7 +80,7 @@ def _get_existing_hashes(db: JobsDatabase) -> set[str]:
 
 
 def _normalize_seniority(raw: object) -> str:
-    """Normalize AI seniority values to a canonical token."""
+    """Normalize seniority values to a canonical token."""
     value = str(raw or "").strip().lower().replace(" ", "_").replace("-", "_")
     aliases = {
         "newgrad": "new_grad",
@@ -119,7 +119,7 @@ def _is_acceptable_entry_level_seniority(metadata: dict) -> tuple[bool, str]:
 def _build_entry_level_listing(
     raw: RawListing, metadata: dict, config_industries: Optional[dict[str, str]] = None
 ) -> JobListing:
-    """Build a JobListing from raw listing data and AI-enriched metadata."""
+    """Build a JobListing from raw listing data and heuristic metadata."""
     locations = _parse_locations(raw.location, metadata.get("locations"))
     listing_id = _generate_listing_id(raw.company, raw.title, locations)
     today = date.today()
@@ -131,7 +131,6 @@ def _build_entry_level_listing(
     )
     seniority = _normalize_seniority(metadata.get("seniority", ""))
     if seniority not in ("new_grad", "swe1", "swe2"):
-        # Infer a displayable default when AI omitted seniority
         title_lower = raw.title.lower()
         if "ii" in title_lower or "swe 2" in title_lower or "swe2" in title_lower:
             seniority = "swe2"
@@ -173,11 +172,7 @@ def _save_database(db: JobsDatabase) -> None:
 
 
 def validate_entry_level() -> list[JobListing]:
-    """Main entry-level validation entry point.
-
-    Finds the latest raw entry-level discovery file, enriches each listing
-    via AI, filters by validation criteria, and appends valid listings to
-    data/entry_level_jobs.json.
+    """Validate raw entry-level discovery output with rules-only heuristics.
 
     Returns:
         List of newly validated JobListing objects.
@@ -196,7 +191,6 @@ def validate_entry_level() -> list[JobListing]:
     existing_hashes = _get_existing_hashes(db)
     existing_urls = _get_existing_urls(db)
     archived_hashes, archived_urls = _load_archived_urls_and_hashes()
-    # Prefer entry-level archive when present
     el_archived = DATA_DIR / "entry_level_archived.json"
     if el_archived.exists():
         try:
@@ -225,29 +219,13 @@ def validate_entry_level() -> list[JobListing]:
         len(raw_listings), len(existing_hashes),
     )
 
-    reset_budget()
-
-    # Get entry-level enrichment prompt
-    el_prompt = None
-    try:
-        if config and config.ai.entry_level_enrichment_prompt:
-            el_prompt = config.ai.entry_level_enrichment_prompt
-    except Exception:
-        pass
-
     validated: list[JobListing] = []
     skipped_existing = 0
     rejected_not_entry_level = 0
     rejected_is_internship = 0
     rejected_seniority = 0
     rejected_dropped_domain = 0
-    rejected_low_confidence = 0
     errors = 0
-
-    try:
-        role_categories_map = config.filters.role_categories if config else {}
-    except Exception:
-        role_categories_map = {}
 
     try:
         config_industries = config.company_industries if config else {}
@@ -255,7 +233,6 @@ def validate_entry_level() -> list[JobListing]:
         config_industries = {}
 
     for raw in raw_listings:
-        from scripts.utils.title_filters import is_excluded_role_title
         from scripts.utils.url_normalize import normalize_apply_url
 
         if raw.content_hash in existing_hashes:
@@ -266,9 +243,10 @@ def validate_entry_level() -> list[JobListing]:
             continue
 
         try:
-            if is_excluded_role_title(raw.title):
+            description = getattr(raw, "description", "") or ""
+            if is_excluded_role_title(raw.title, description):
                 logger.info(
-                    "Rejected (excluded title): %s — %s",
+                    "Rejected (excluded title/rules): %s — %s",
                     raw.company, raw.title,
                 )
                 rejected_dropped_domain += 1
@@ -282,37 +260,8 @@ def validate_entry_level() -> list[JobListing]:
                 rejected_dropped_domain += 1
                 continue
 
-            metadata = enrich_listing(raw, config=config, prompt_override=el_prompt)
+            metadata = build_listing_metadata(raw, config=config)
 
-            if metadata is None:
-                logger.warning(
-                    "AI enrichment returned None for %s — %s (skipping)",
-                    raw.company, raw.title,
-                )
-                errors += 1
-                continue
-
-            # Detect DEFAULT_METADATA (Gemini unavailable / budget exceeded)
-            is_default_metadata = (
-                metadata.get("confidence", 0.0) == 0.0
-                and metadata.get("season", "none") == "none"
-            )
-
-            if is_default_metadata:
-                # DEFAULT_METADATA marks is_internship=True for the internship
-                # pipeline; flip that for entry-level heuristic acceptance.
-                metadata["is_internship"] = False
-                metadata["is_entry_level"] = True
-                metadata["confidence"] = 0.7
-                metadata["category"] = _infer_category_from_title(
-                    raw.title, role_categories_map
-                )
-                logger.info(
-                    "Accepted without AI validation (Gemini unavailable): %s — %s",
-                    raw.company, raw.title,
-                )
-
-            # Reject if it's actually an internship
             if metadata.get("is_internship", False):
                 logger.info(
                     "Rejected (is internship): %s — %s",
@@ -321,7 +270,6 @@ def validate_entry_level() -> list[JobListing]:
                 rejected_is_internship += 1
                 continue
 
-            # Check if it's entry-level (if AI provided this field)
             if not metadata.get("is_entry_level", True):
                 logger.info(
                     "Rejected (not entry-level): %s — %s",
@@ -348,21 +296,12 @@ def validate_entry_level() -> list[JobListing]:
                 rejected_dropped_domain += 1
                 continue
 
-            confidence = metadata.get("confidence", 0.0)
-            if confidence < 0.7:
-                logger.info(
-                    "Rejected (low confidence %.2f): %s — %s",
-                    confidence, raw.company, raw.title,
-                )
-                rejected_low_confidence += 1
-                continue
-
             job = _build_entry_level_listing(raw, metadata, config_industries)
             validated.append(job)
 
             logger.info(
-                "Validated entry-level: %s — %s [%s] (confidence: %.2f)",
-                job.company, job.role, ", ".join(job.locations), confidence,
+                "Validated entry-level: %s — %s [%s]",
+                job.company, job.role, ", ".join(job.locations),
             )
 
         except Exception as exc:
@@ -393,11 +332,11 @@ def validate_entry_level() -> list[JobListing]:
         "Entry-level validation complete: %d validated, %d skipped (existing), "
         "%d rejected (internship), %d rejected (not entry-level), "
         "%d rejected (seniority), %d rejected (dropped domain), "
-        "%d rejected (low confidence), %d errors",
+        "%d errors",
         len(validated), skipped_existing,
         rejected_is_internship, rejected_not_entry_level,
         rejected_seniority, rejected_dropped_domain,
-        rejected_low_confidence, errors,
+        errors,
     )
 
     return validated
@@ -406,7 +345,7 @@ def validate_entry_level() -> list[JobListing]:
 if __name__ == "__main__":
     logging.basicConfig(
         level=logging.INFO,
-        format="%(asctime)s %(name)s %(levelname)s %(message)s",
+        format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
     )
     results = validate_entry_level()
-    logger.info("Validated %d new entry-level listings", len(results))
+    print(f"Validated {len(results)} new entry-level listings")

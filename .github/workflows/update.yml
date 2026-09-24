@@ -35,14 +35,10 @@ jobs:
 
       - name: Discover entry-level listings
         run: python -m scripts.el_discover
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         continue-on-error: true
 
       - name: Validate entry-level listings
         run: python -m scripts.el_validate
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         continue-on-error: true
 
       - name: Deduplicate entry-level listings

@@ -310,7 +310,15 @@ class GenericScraper:
         """Check if text should be excluded (senior/Sr, eng-manager, keywords)."""
         from scripts.utils.title_filters import title_matches_exclude
 
-        return title_matches_exclude(text, [kw.lower() for kw in self._exclude_keywords])
+        markers = {"intern", "internship", "co-op", "coop"}
+        allow_internships = any(
+            kw.lower() in markers for kw in self._intern_keywords
+        )
+        return title_matches_exclude(
+            text,
+            [kw.lower() for kw in self._exclude_keywords],
+            allow_internships=allow_internships,
+        )
 
     def _matches_tech_signal(self, text: str) -> bool:
         """For internship scrapes, require a role-category tech keyword."""

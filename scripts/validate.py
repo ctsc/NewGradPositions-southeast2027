@@ -1,6 +1,6 @@
-"""Validation pipeline: AI-validates raw discovery results and produces JobListing objects.
+"""Validation pipeline for internship listings (legacy; full-time path is primary).
 
-Loads the most recent raw discovery file, enriches each listing via Gemini AI,
+Loads the most recent raw discovery file, applies deterministic heuristics,
 filters by validation criteria, and appends valid listings to jobs.json.
 """
 
@@ -12,9 +12,9 @@ from datetime import date
 from pathlib import Path
 from typing import Optional
 
-from scripts.utils.ai_enrichment import enrich_listing, reset_budget
 from scripts.utils.config import PROJECT_ROOT, get_config, is_big_tech
 from scripts.utils.db_io import load_database, save_database
+from scripts.utils.listing_heuristics import build_listing_metadata
 from scripts.utils.models import (
     IndustrySector,
     JobListing,
@@ -675,10 +675,7 @@ def _title_has_tech_signal(
 
 
 def validate_all() -> list[JobListing]:
-    """Main validation entry point.
-
-    Finds the latest raw discovery file, enriches each listing via AI,
-    filters by validation criteria, and appends valid listings to jobs.json.
+    """Validate raw internship discovery with rules-only heuristics.
 
     Returns:
         List of newly validated JobListing objects.
@@ -709,6 +706,7 @@ def validate_all() -> list[JobListing]:
     except Exception as exc:
         logger.warning("Could not load active_seasons from config: %s", exc)
         active_seasons = {"spring_2027"}
+        config = None
 
     logger.info(
         "Validating %d raw listings (%d already in database), active seasons: %s",
@@ -717,35 +715,28 @@ def validate_all() -> list[JobListing]:
         ", ".join(sorted(active_seasons)),
     )
 
-    # Reset AI budget for this run
-    reset_budget()
-
     validated: list[JobListing] = []
     skipped_existing = 0
     rejected_not_internship = 0
     rejected_wrong_season = 0
     rejected_dropped_domain = 0
     rejected_no_tech_signal = 0
-    rejected_low_confidence = 0
     errors = 0
 
-    # Load role category keywords for fallback classification
     try:
-        role_categories_map = config.filters.role_categories
+        role_categories_map = config.filters.role_categories if config else {}
     except Exception:
         role_categories_map = {}
 
-    # Load company -> industry mapping from config
     try:
-        config_industries = config.company_industries
+        config_industries = config.company_industries if config else {}
     except Exception:
         config_industries = {}
 
-    for i, raw in enumerate(raw_listings):
+    for raw in raw_listings:
         from scripts.utils.title_filters import is_excluded_role_title
         from scripts.utils.url_normalize import normalize_apply_url
 
-        # Skip listings already in the database or archives
         if raw.content_hash in existing_hashes:
             skipped_existing += 1
             continue
@@ -754,7 +745,10 @@ def validate_all() -> list[JobListing]:
             continue
 
         try:
-            if is_excluded_role_title(raw.title):
+            description = getattr(raw, "description", "") or ""
+            if is_excluded_role_title(
+                raw.title, description, allow_internships=True
+            ):
                 logger.info(
                     "Rejected (excluded title): %s — %s",
                     raw.company,
@@ -781,68 +775,8 @@ def validate_all() -> list[JobListing]:
                 rejected_no_tech_signal += 1
                 continue
 
-            # Enrich via AI (sync call — Gemini client is synchronous)
-            metadata = enrich_listing(raw)
+            metadata = build_listing_metadata(raw, config=config)
 
-            if metadata is None:
-                logger.warning(
-                    "AI enrichment returned None for %s — %s (skipping)",
-                    raw.company,
-                    raw.title,
-                )
-                errors += 1
-                continue
-
-            # Detect DEFAULT_METADATA (Gemini unavailable / budget exceeded):
-            # confidence == 0.0 AND season == "none" means AI didn't run.
-            # Prefer season from title/description; reject inactive seasons.
-            is_default_metadata = (
-                metadata.get("confidence", 0.0) == 0.0
-                and metadata.get("season", "none") == "none"
-            )
-
-            if is_default_metadata:
-                inferred_season = None
-                for text in (raw.title, raw.description or ""):
-                    s, _, _ = _extract_season_from_text(text)
-                    if s:
-                        inferred_season = s
-                        break
-
-                if inferred_season and inferred_season not in active_seasons:
-                    logger.info(
-                        "Rejected (season %s not active, no AI): %s — %s",
-                        inferred_season,
-                        raw.company,
-                        raw.title,
-                    )
-                    rejected_wrong_season += 1
-                    continue
-
-                if inferred_season:
-                    metadata["season"] = inferred_season
-                elif "summer_2027" in active_seasons:
-                    # Undated intern roles default to Summer 2027 (primary cycle)
-                    metadata["season"] = "summer_2027"
-                else:
-                    metadata["season"] = (
-                        sorted(active_seasons)[0] if active_seasons else "spring_2027"
-                    )
-
-                metadata["confidence"] = 0.7
-                metadata["category"] = _infer_category_from_title(
-                    raw.title, role_categories_map
-                )
-                logger.info(
-                    "Accepted without AI validation: %s — %s "
-                    "(season=%s, category=%s)",
-                    raw.company,
-                    raw.title,
-                    metadata["season"],
-                    metadata["category"],
-                )
-
-            # Validation checks
             if not metadata.get("is_internship", False):
                 logger.info(
                     "Rejected (not internship): %s — %s",
@@ -852,15 +786,27 @@ def validate_all() -> list[JobListing]:
                 rejected_not_internship += 1
                 continue
 
-            # Overlay season from title/description when AI left it unspecified
             if metadata.get("season", "none") == "none":
+                inferred_season = None
                 for text in (raw.title, raw.description or ""):
-                    inferred, _, _ = _extract_season_from_text(text)
-                    if inferred:
-                        metadata["season"] = inferred
+                    s, _, _ = _extract_season_from_text(text)
+                    if s:
+                        inferred_season = s
                         break
+                if inferred_season:
+                    metadata["season"] = inferred_season
+                elif "summer_2027" in active_seasons:
+                    metadata["season"] = "summer_2027"
+                else:
+                    metadata["season"] = (
+                        sorted(active_seasons)[0] if active_seasons else "spring_2027"
+                    )
 
-            # Season check: support both new "season" key and legacy "is_summer_2026"
+            if metadata.get("category", "other") == "other":
+                metadata["category"] = _infer_category_from_title(
+                    raw.title, role_categories_map
+                )
+
             season = metadata.get("season", "none")
             if season == "none" and metadata.get("is_summer_2026"):
                 season = "summer_2026"
@@ -874,17 +820,6 @@ def validate_all() -> list[JobListing]:
                 rejected_wrong_season += 1
                 continue
 
-            confidence = metadata.get("confidence", 0.0)
-            if confidence < 0.7:
-                logger.info(
-                    "Rejected (low confidence %.2f): %s — %s",
-                    confidence,
-                    raw.company,
-                    raw.title,
-                )
-                rejected_low_confidence += 1
-                continue
-
             mapped_category = _map_category(metadata.get("category", "other"))
             if _is_dropped_category(mapped_category):
                 logger.info(
@@ -896,16 +831,14 @@ def validate_all() -> list[JobListing]:
                 rejected_dropped_domain += 1
                 continue
 
-            # Build validated listing
             job = _build_job_listing(raw, metadata, config_industries)
             validated.append(job)
 
             logger.info(
-                "Validated: %s — %s [%s] (confidence: %.2f)",
+                "Validated: %s — %s [%s]",
                 job.company,
                 job.role,
                 ", ".join(job.locations),
-                confidence,
             )
 
         except Exception as exc:
@@ -917,9 +850,7 @@ def validate_all() -> list[JobListing]:
             )
             errors += 1
 
-    # Append validated listings to database
     if validated:
-        # Check for ID collisions with newly validated listings
         new_ids: set[str] = set()
         unique_validated: list[JobListing] = []
         for job in validated:
@@ -941,14 +872,13 @@ def validate_all() -> list[JobListing]:
         "Validation complete: %d validated, %d skipped (existing), "
         "%d rejected (not internship), %d rejected (wrong season), "
         "%d rejected (dropped domain), %d rejected (no tech signal), "
-        "%d rejected (low confidence), %d errors",
+        "%d errors",
         len(validated),
         skipped_existing,
         rejected_not_internship,
         rejected_wrong_season,
         rejected_dropped_domain,
         rejected_no_tech_signal,
-        rejected_low_confidence,
         errors,
     )
 

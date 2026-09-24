@@ -6,7 +6,6 @@ import pytest
 from pydantic import ValidationError
 
 from scripts.utils.config import (
-    AIConfig,
     AppConfig,
     AshbyBoard,
     FiltersConfig,
@@ -171,19 +170,6 @@ class TestFiltersConfig:
         assert len(f.role_categories["swe"]) == 1
 
 
-class TestAIConfig:
-    def test_defaults(self):
-        a = AIConfig()
-        assert a.model == "gemini-2.0-flash"
-        assert a.max_tokens == 1024
-        assert a.enrichment_prompt == ""
-
-    def test_custom(self):
-        a = AIConfig(model="custom-model", max_tokens=512, enrichment_prompt="Go!")
-        assert a.model == "custom-model"
-        assert a.max_tokens == 512
-
-
 class TestScheduleConfig:
     def test_defaults(self):
         s = ScheduleConfig()
@@ -259,10 +245,6 @@ class TestAppConfig:
         assert "senior" in config.filters.keywords_exclude
         assert "Revature" in config.filters.exclude_companies
 
-    def test_ai_model(self, full_config_dict):
-        config = AppConfig.model_validate(full_config_dict)
-        assert config.ai.model == "gemini-2.0-flash"
-
     def test_schedule_values(self, full_config_dict):
         config = AppConfig.model_validate(full_config_dict)
         assert config.schedule.update_interval_hours == 6
@@ -318,7 +300,6 @@ class TestLoadConfig:
         assert len(config.scrape_sources) >= 30
         assert config.total_sources >= 100
         assert len(config.georgia_focus.priority_locations) >= 10
-        assert config.ai.model.startswith("gemini-")
         assert config.entry_level_filters.max_posting_age_days == 14
         assert any(s.entry_level_url for s in config.scrape_sources)
         assert "data engineer" in config.filters.role_categories.get("swe", [])

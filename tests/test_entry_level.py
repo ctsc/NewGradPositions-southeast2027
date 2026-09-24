@@ -174,7 +174,6 @@ class TestEntryLevelValidation:
         config.filters.role_categories = {"swe": ["software engineer"]}
         config.company_industries = {}
         config.big_tech_companies = ["Google"]
-        config.ai.entry_level_enrichment_prompt = "test prompt"
         config.entry_level_filters.keywords_include = ["junior", "entry level"]
         config.entry_level_filters.keywords_exclude = ["intern", "internship"]
         return config
@@ -356,17 +355,4 @@ class TestEntryLevelConfig:
         config = AppConfig.model_validate(config_dict)
         assert config.entry_level_filters.keywords_include == []
         assert config.entry_level_filters.keywords_exclude == []
-
-    def test_ai_config_has_entry_level_prompt(self):
-        from scripts.utils.config import AIConfig
-
-        ai = AIConfig(entry_level_enrichment_prompt="Analyze entry-level job")
-        assert ai.entry_level_enrichment_prompt == "Analyze entry-level job"
-
-    def test_ai_config_entry_level_prompt_defaults_empty(self):
-        from scripts.utils.config import AIConfig
-
-        ai = AIConfig()
-        assert ai.entry_level_enrichment_prompt == ""
-
 

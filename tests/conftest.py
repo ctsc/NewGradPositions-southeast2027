@@ -115,11 +115,6 @@ def full_config_dict():
             },
             "exclude_companies": ["Revature"],
         },
-        "ai": {
-            "model": "gemini-2.0-flash",
-            "max_tokens": 1024,
-            "enrichment_prompt": "Analyze this job listing.",
-        },
         "schedule": {
             "update_interval_hours": 6,
             "link_check_interval_hours": 24,

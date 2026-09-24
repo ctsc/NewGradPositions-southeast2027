@@ -415,9 +415,12 @@ def _filter_internships(
 def _is_displayable_listing(listing: JobListing) -> bool:
     """Hide dropped-domain and excluded titles still present in stored job data."""
     from scripts.validate import _is_dropped_domain_title
+    from scripts.utils.models import ListingType
     from scripts.utils.title_filters import is_excluded_role_title
 
-    if is_excluded_role_title(listing.role):
+    # Full-time board: exclude internship titles. Legacy internship rows keep them.
+    allow_internships = listing.listing_type != ListingType.ENTRY_LEVEL
+    if is_excluded_role_title(listing.role, allow_internships=allow_internships):
         return False
     return not _is_dropped_domain_title(listing.role)
 
@@ -620,9 +623,9 @@ def render_readme(
 
     parts.append("## How This Works")
     parts.append("")
-    parts.append("This repo is **automatically maintained by AI**. Every 6 hours:")
+    parts.append("This repo is **automatically maintained**. Every 6 hours:")
     parts.append("1. Scripts scan company career pages and job board APIs for new-grad / early-career full-time roles")
-    parts.append("2. Gemini AI validates May 2027 new-grad / early-career full-time roles")
+    parts.append("2. Title and description rules filter mid/senior/internship listings and build listing metadata")
     parts.append("3. Dead links are detected and removed")
     parts.append("4. This README is regenerated and committed")
     parts.append("")

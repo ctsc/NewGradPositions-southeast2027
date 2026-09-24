@@ -132,12 +132,15 @@ class BaseATSClient(ABC):
         """
         if not _title_matches_include(title, self._include_keywords):
             return False
-        if _title_matches_exclude(title, self._exclude_keywords):
+        allow_internships = _include_keywords_are_internship(self._include_keywords)
+        if _title_matches_exclude(
+            title, self._exclude_keywords, allow_internships=allow_internships
+        ):
             return False
         role_categories = getattr(self.filters, "role_categories", None) or {}
         if not isinstance(role_categories, dict):
             role_categories = {}
-        if role_categories and _include_keywords_are_internship(self._include_keywords):
+        if role_categories and allow_internships:
             if not _title_matches_role_categories(title, role_categories):
                 return False
         return True
