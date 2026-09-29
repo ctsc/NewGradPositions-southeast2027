@@ -500,7 +500,9 @@ def render_readme(
     parts: list[str] = []
     parts.append("# Atlanta Tech Full-Time Roles 🚀")
     parts.append("")
-    parts.append(f"> 🤖 **Auto-updated every 6 hours** | Last updated: {timestamp}")
+    parts.append(
+        f"> **Updated locally** with `python main.py --entry-level` | Last updated: {timestamp}"
+    )
     parts.append(">")
     parts.append("> Catered to Georgia / Southeast ⭐ Leave a star on the repo if you enjoy this project :)")
     parts.append(">")
@@ -653,13 +655,13 @@ def render_readme(
 
     parts.append("## How This Works")
     parts.append("")
-    parts.append("This repo is **automatically maintained**. Every 6 hours:")
+    parts.append("This board is updated on your computer with `python main.py --entry-level`:")
     parts.append("1. Read the tracked GitHub job boards and add roles from the last 7 days that are not already listed")
     parts.append("2. Query Greenhouse, Lever, Ashby, Workday, and SmartRecruiters")
     parts.append("3. Scrape career pages for companies that have no ATS API")
     parts.append("4. Title rules drop mid-level, senior, and internship listings")
     parts.append("5. Dead links are removed and stale roles are archived")
-    parts.append("6. This README is regenerated and committed")
+    parts.append("6. This README is regenerated")
     parts.append("")
     parts.append("## Contributing")
     parts.append("")

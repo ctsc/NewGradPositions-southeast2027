@@ -1,6 +1,6 @@
 # Contributing to Atlanta Tech Internships
 
-Thanks for helping make this resource better for everyone! This repo is automatically maintained, but we rely on the community to catch listings we miss.
+Thanks for helping make this resource better for everyone! Listings are refreshed by running the pipeline on a local machine. We rely on the community to catch listings we miss.
 
 ## Submitting a New Internship Listing
 
@@ -18,18 +18,18 @@ The easiest way to contribute is through our structured issue form:
 
 ## What Happens After You Submit
 
-Your submission goes through our automated validation pipeline:
+Your submission is applied the next time someone runs `python main.py --entry-level` on a machine that has `GITHUB_TOKEN` set:
 
-1. **Parsing** — The bot reads the structured fields from your issue
+1. **Parsing** — The pipeline reads the structured fields from your issue
 2. **Validation** — Heuristic title/description rules verify the listing matches active seasons and role filters
 3. **Link Check** — The application URL is verified to be live and accessible
 4. **Deduplication** — The system checks whether the listing already exists in our database
 
-If everything checks out, the listing is added to the repo and your issue is closed with a confirmation comment. If there's a problem (dead link, duplicate, not a valid internship), the bot will explain why and close the issue.
+If everything checks out, the listing is added and your issue is closed with a confirmation comment. If there's a problem (dead link, duplicate, not a valid internship), the pipeline explains why and closes the issue.
 
 ## Update Cycle
 
-The repo updates automatically **every 6 hours** (one full-time job board run). Community submissions are processed when they are opened or labeled.
+Run `python main.py --entry-level` locally to refresh full-time listings and regenerate the README. That command also processes open community submissions when `GITHUB_TOKEN` is set. It does not commit or push.
 
 ## Company coverage
 

@@ -6,7 +6,7 @@ Supports running the full pipeline or individual stages:
     python main.py --readme-only      # Regenerate README only
     python main.py --check-links-only # Link checking only
     python main.py --clean            # Re-filter existing jobs.json
-    python main.py --entry-level      # Entry-level discovery + validation pipeline
+    python main.py --entry-level      # Local entry-level update and README regeneration
 """
 
 import argparse
@@ -68,13 +68,29 @@ def _el_archived_path():
     return PROJECT_ROOT / "data" / EL_ARCHIVED_PATH_NAME
 
 
+def _process_community_issues() -> None:
+    """Apply open contribution issues when a local GitHub token is configured."""
+    from scripts.process_issues import process_issues
+    from scripts.utils.config import get_secret
+
+    if not get_secret("GITHUB_TOKEN"):
+        logger.info("GITHUB_TOKEN not set — skipping community issue processing")
+        return
+    asyncio.run(process_issues())
+
+
 def run_entry_level_pipeline() -> None:
-    """Run entry-level discover -> validate -> dedup -> link check -> archive."""
+    """Run entry-level discover -> validate -> dedup -> link check -> archive -> README.
+
+    Community issues are applied when GITHUB_TOKEN is set. This command does not
+    commit or push.
+    """
     from scripts.archive_stale import archive_stale
     from scripts.check_links import check_all_links
     from scripts.deduplicate import deduplicate_all
     from scripts.el_discover import discover_entry_level
     from scripts.el_validate import validate_entry_level
+    from scripts.generate_readme import generate_readme
 
     el_path = _el_jobs_path()
     el_archived = _el_archived_path()
@@ -89,6 +105,8 @@ def run_entry_level_pipeline() -> None:
             lambda: archive_stale(jobs_path=el_path, archived_path=el_archived),
             False,
         ),
+        ("Process community submissions", _process_community_issues, False),
+        ("Generate README", generate_readme, False),
     ]
 
     succeeded = 0
