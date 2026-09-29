@@ -631,7 +631,7 @@ class TestRenderReadme:
         db = _make_db([])
         readme = render_readme(db)
         assert "## How This Works" in readme
-        assert "python main.py --entry-level" in readme
+        assert "python main.py" in readme
         assert "Title rules drop mid-level" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)

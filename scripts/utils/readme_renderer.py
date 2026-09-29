@@ -501,7 +501,7 @@ def render_readme(
     parts.append("# Atlanta Tech Full-Time Roles 🚀")
     parts.append("")
     parts.append(
-        f"> **Updated locally** with `python main.py --entry-level` | Last updated: {timestamp}"
+        f"> **Updated locally** with `python main.py` | Last updated: {timestamp}"
     )
     parts.append(">")
     parts.append("> Catered to Georgia / Southeast ⭐ Leave a star on the repo if you enjoy this project :)")
@@ -655,7 +655,7 @@ def render_readme(
 
     parts.append("## How This Works")
     parts.append("")
-    parts.append("This board is updated on your computer with `python main.py --entry-level`:")
+    parts.append("This board is updated on your computer with `python main.py`:")
     parts.append("1. Read the tracked GitHub job boards and add roles from the last 7 days that are not already listed")
     parts.append("2. Query Greenhouse, Lever, Ashby, Workday, and SmartRecruiters")
     parts.append("3. Scrape career pages for companies that have no ATS API")

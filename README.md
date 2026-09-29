@@ -1,6 +1,6 @@
 # Atlanta Tech Full-Time Roles 🚀
 
-> **Updated locally** with `python main.py --entry-level` | Last updated: September 28, 2026 at 02:50 PM EST
+> **Updated locally** with `python main.py` | Last updated: September 28, 2026 at 02:50 PM EST
 >
 > Catered to Georgia / Southeast ⭐ Leave a star on the repo if you enjoy this project :)
 >
@@ -1036,7 +1036,7 @@ Full-time new-grad and early-career roles (software engineering, product managem
 
 ## How This Works
 
-This board is updated on your computer with `python main.py --entry-level`:
+This board is updated on your computer with `python main.py`:
 1. Read the tracked GitHub job boards and add roles from the last 7 days that are not already listed
 2. Query Greenhouse, Lever, Ashby, Workday, and SmartRecruiters
 3. Scrape career pages for companies that have no ATS API

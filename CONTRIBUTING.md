@@ -18,7 +18,7 @@ The easiest way to contribute is through our structured issue form:
 
 ## What Happens After You Submit
 
-Your submission is applied the next time someone runs `python main.py --entry-level` on a machine that has `GITHUB_TOKEN` set:
+Your submission is applied the next time someone runs `python main.py` on a machine that has `GITHUB_TOKEN` set:
 
 1. **Parsing** — The pipeline reads the structured fields from your issue
 2. **Validation** — Heuristic title/description rules verify the listing matches active seasons and role filters
@@ -29,7 +29,7 @@ If everything checks out, the listing is added and your issue is closed with a c
 
 ## Update Cycle
 
-Run `python main.py --entry-level` locally to refresh full-time listings and regenerate the README. That command also processes open community submissions when `GITHUB_TOKEN` is set. It does not commit or push.
+Run `python main.py` locally to refresh full-time listings and regenerate the README. That command also processes open community submissions when `GITHUB_TOKEN` is set. It does not commit or push.
 
 ## Company coverage
 

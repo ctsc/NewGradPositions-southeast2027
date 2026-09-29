@@ -6,7 +6,8 @@ Supports running the full pipeline or individual stages:
     python main.py --readme-only      # Regenerate README only
     python main.py --check-links-only # Link checking only
     python main.py --clean            # Re-filter existing jobs.json
-    python main.py --entry-level      # Local entry-level update and README regeneration
+    python main.py                    # Local update and README regeneration
+    python main.py --entry-level      # Same local update
 """
 
 import argparse
