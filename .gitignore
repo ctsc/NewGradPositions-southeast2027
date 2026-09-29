@@ -23,6 +23,12 @@ env/
 CLAUDE.md
 progress.md
 issues.md
+plan.md
+_tail.txt
+
+# One-off URL probes and fix scripts. Not part of the scheduled job.
+data/_*
+scripts/_*
 
 # Pipeline debug + AI cache (regenerated each run)
 data/.cache/
