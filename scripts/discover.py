@@ -21,11 +21,16 @@ from scripts.utils.ats_clients import (
 )
 from scripts.utils.config import AppConfig, load_config, PROJECT_ROOT
 from scripts.utils.models import RawListing
-from scripts.utils.scraper import GenericScraper, monitor_github_repo
+from scripts.utils.scraper import SCRAPE_CONCURRENCY, GenericScraper, monitor_github_repo
 
 logger = logging.getLogger(__name__)
 
 DATA_DIR = PROJECT_ROOT / "data"
+
+
+# Cap concurrent ATS board fetches. An unbounded gather opens one request
+# per board (200+ Greenhouse boards) and stalls the run.
+ATS_BOARD_CONCURRENCY = 20
 
 
 async def gather_ats_results(
@@ -41,11 +46,19 @@ async def gather_ats_results(
     Returns:
         Combined list of all discovered RawListing objects.
     """
-    tasks = [client.fetch_listings(board) for board in boards]
-    if not tasks:
+    if not boards:
         return []
 
-    results_or_errors = await asyncio.gather(*tasks, return_exceptions=True)
+    sem = asyncio.Semaphore(ATS_BOARD_CONCURRENCY)
+
+    async def _one(board: object) -> list[RawListing]:
+        async with sem:
+            return await client.fetch_listings(board)
+
+    results_or_errors = await asyncio.gather(
+        *[_one(board) for board in boards],
+        return_exceptions=True,
+    )
 
     listings: list[RawListing] = []
     succeeded = 0
@@ -101,33 +114,19 @@ async def _run_smartrecruiters(config: AppConfig) -> list[RawListing]:
     )
 
 
-# Cap concurrent career-page scrapes. Unbounded gather over hundreds of
-# sources exhausts sockets/CPU on Windows and stalls the whole discovery run.
-SCRAPE_CONCURRENCY = 20
-
-
 async def _run_scraping(config: AppConfig) -> list[RawListing]:
-    """Scrape all configured career pages."""
+    """Scrape all configured career pages with one shared HTTP client."""
     if not config.scrape_sources:
         return []
 
     scraper = GenericScraper()
-    sem = asyncio.Semaphore(SCRAPE_CONCURRENCY)
     sources = list(config.scrape_sources)
-
-    async def _one(source):
-        async with sem:
-            return await scraper.scrape_career_page(source)
-
     logger.info(
         "Scraping %d career pages (concurrency=%d)",
         len(sources),
         SCRAPE_CONCURRENCY,
     )
-    results_or_errors = await asyncio.gather(
-        *[_one(source) for source in sources],
-        return_exceptions=True,
-    )
+    results_or_errors = await scraper.scrape_career_pages(sources)
 
     listings: list[RawListing] = []
     succeeded = 0

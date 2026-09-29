@@ -7,7 +7,6 @@ and monitor_github_repo for tracking new listings from other GitHub repos.
 import asyncio
 import json
 import logging
-import random
 import re
 import time
 from datetime import datetime, timezone
@@ -16,16 +15,11 @@ from urllib.parse import urljoin, urlparse
 
 import httpx
 from bs4 import BeautifulSoup
-from tenacity import (
-    retry,
-    retry_if_exception_type,
-    stop_after_attempt,
-    wait_exponential,
-)
 
 from scripts.utils.config import GitHubMonitor, ScrapeSource, get_config, PROJECT_ROOT
 from scripts.utils.models import RawListing
 from scripts.utils.posting_age import is_within_max_age, parse_simplify_age
+from scripts.utils.url_normalize import normalize_apply_url
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +30,12 @@ USER_AGENT = (
 
 # Default intern-related keywords used to identify internship links/titles.
 INTERN_KEYWORDS = ("intern", "internship", "co-op", "coop")
+
+# Career-page fetches. One retry and a short timeout so a dead host cannot
+# hold a concurrency slot for tens of seconds.
+SCRAPE_CONCURRENCY = 40
+PAGE_TIMEOUT = 8.0
+PAGE_ATTEMPTS = 2
 
 
 class _DomainRateLimiter:
@@ -70,6 +70,9 @@ class GenericScraper:
     ) -> None:
         self._rate_limiter = _DomainRateLimiter(max_per_second=2.0)
         self._config = get_config()
+        self._client: httpx.AsyncClient | None = None
+        self._robots_cache: dict[str, bool] = {}
+        self._known_urls: set[str] = set()
         if keywords_include is not None:
             self._intern_keywords = list(keywords_include) or list(INTERN_KEYWORDS)
         else:
@@ -129,9 +132,6 @@ class GenericScraper:
             logger.warning("Empty response from %s", source.url)
             return []
 
-        # Randomized delay between scrapes
-        await asyncio.sleep(random.uniform(1, 3))
-
         soup = BeautifulSoup(html, "lxml")
         listings = self._extract_listings(soup, source)
         logger.info(
@@ -151,58 +151,105 @@ class GenericScraper:
             True if scraping is allowed or robots.txt doesn't exist.
         """
         parsed = urlparse(base_url)
-        robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
         domain = parsed.netloc
+        cached = self._robots_cache.get(domain)
+        if cached is not None:
+            return cached
 
+        robots_url = f"{parsed.scheme}://{domain}/robots.txt"
         await self._rate_limiter.wait(domain)
 
         try:
-            async with httpx.AsyncClient(
-                headers={"User-Agent": USER_AGENT},
-                timeout=10.0,
-                follow_redirects=True,
-            ) as client:
-                resp = await client.get(robots_url)
-
+            resp = await self._get(robots_url, timeout=PAGE_TIMEOUT)
             if resp.status_code != 200:
-                # No robots.txt or error fetching — allow by default
-                return True
-
-            return self._parse_robots_txt(resp.text)
-
+                allowed = True
+            else:
+                allowed = self._parse_robots_txt(resp.text)
         except (httpx.HTTPError, httpx.TimeoutException):
-            # If we can't fetch robots.txt, assume allowed
             logger.debug(
                 "Could not fetch robots.txt for %s — assuming allowed", domain
             )
-            return True
+            allowed = True
+
+        self._robots_cache[domain] = allowed
+        return allowed
 
     # ------------------------------------------------------------------
     # Internal helpers
     # ------------------------------------------------------------------
 
-    @retry(
-        retry=retry_if_exception_type((httpx.HTTPError, httpx.TimeoutException)),
-        stop=stop_after_attempt(3),
-        wait=wait_exponential(multiplier=1, min=2, max=10),
-        reraise=True,
-    )
+    async def _get(self, url: str, timeout: float) -> httpx.Response:
+        """GET via the shared client when a batch scrape is in progress."""
+        if self._client is not None:
+            return await self._client.get(url, timeout=timeout)
+        async with httpx.AsyncClient(
+            headers={"User-Agent": USER_AGENT},
+            timeout=timeout,
+            follow_redirects=True,
+        ) as client:
+            return await client.get(url)
+
     async def _fetch_page(self, url: str) -> str:
-        """Fetch a URL with retries and rate limiting.
+        """Fetch a URL with one retry and rate limiting.
 
         Returns the response text body.
         """
         domain = urlparse(url).netloc
         await self._rate_limiter.wait(domain)
 
+        last_error: Exception | None = None
+        for attempt in range(PAGE_ATTEMPTS):
+            try:
+                resp = await self._get(url, timeout=PAGE_TIMEOUT)
+                resp.raise_for_status()
+                return resp.text
+            except (httpx.HTTPError, httpx.TimeoutException) as exc:
+                last_error = exc
+                if attempt + 1 < PAGE_ATTEMPTS:
+                    await asyncio.sleep(0.5)
+        assert last_error is not None
+        raise last_error
+
+    def set_known_urls(self, urls: set[str]) -> None:
+        """Skip listings whose normalized apply URL is already stored."""
+        self._known_urls = set(urls)
+
+    def _is_known_url(self, url: str) -> bool:
+        known = getattr(self, "_known_urls", None)
+        if not known:
+            return False
+        return normalize_apply_url(url) in known
+
+    async def scrape_career_pages(
+        self, sources: list[ScrapeSource]
+    ) -> list[list[RawListing] | BaseException]:
+        """Scrape many career pages with one HTTP client."""
+        if not sources:
+            return []
+        limits = httpx.Limits(
+            max_connections=SCRAPE_CONCURRENCY * 2,
+            max_keepalive_connections=SCRAPE_CONCURRENCY,
+        )
         async with httpx.AsyncClient(
             headers={"User-Agent": USER_AGENT},
-            timeout=15.0,
+            timeout=PAGE_TIMEOUT,
             follow_redirects=True,
+            limits=limits,
         ) as client:
-            resp = await client.get(url)
-            resp.raise_for_status()
-            return resp.text
+            self._client = client
+            sem = asyncio.Semaphore(SCRAPE_CONCURRENCY)
+
+            async def _one(source: ScrapeSource) -> list[RawListing] | BaseException:
+                async with sem:
+                    try:
+                        return await self.scrape_career_page(source)
+                    except Exception as exc:
+                        return exc
+
+            try:
+                return list(await asyncio.gather(*[_one(source) for source in sources]))
+            finally:
+                self._client = None
 
     def _extract_listings(
         self, soup: BeautifulSoup, source: ScrapeSource
@@ -232,7 +279,7 @@ class GenericScraper:
             # Resolve relative URLs
             full_url = urljoin(base_url, href)
 
-            if full_url in seen_urls:
+            if full_url in seen_urls or self._is_known_url(full_url):
                 continue
             seen_urls.add(full_url)
 
@@ -272,7 +319,7 @@ class GenericScraper:
                 continue
 
             full_url = urljoin(base_url, link["href"])
-            if full_url in seen_urls:
+            if full_url in seen_urls or self._is_known_url(full_url):
                 continue
             seen_urls.add(full_url)
 
@@ -475,15 +522,12 @@ async def monitor_github_repo(monitor: GitHubMonitor) -> list[RawListing]:
         logger.exception("Error fetching GitHub repo %s", monitor.repo)
         return []
 
-    # Parse markdown tables for job listings
+    # Parse markdown tables for job listings. Jobright is a national board;
+    # Southeast filtering happens when the README is rendered, not here.
     if "jobright-ai" in monitor.repo.lower():
-        from scripts.utils.jobright_monitor import (
-            filter_georgia_entries,
-            jobright_raw_meta,
-            parse_jobright_readme,
-        )
+        from scripts.utils.jobright_monitor import parse_jobright_readme
 
-        current_entries = filter_georgia_entries(parse_jobright_readme(content))
+        current_entries = parse_jobright_readme(content)
     else:
         current_entries = _parse_readme_table(content, monitor.repo)
 

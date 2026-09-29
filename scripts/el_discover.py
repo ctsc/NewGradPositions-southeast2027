@@ -138,9 +138,61 @@ async def _run_smartrecruiters(config: AppConfig, filters: object) -> list[RawLi
     )
 
 
+def ats_company_names(config: AppConfig) -> set[str]:
+    """Lowercased company names that already have an ATS API board."""
+    names: set[str] = set()
+    for boards in (
+        config.greenhouse_boards,
+        config.lever_boards,
+        config.ashby_boards,
+        config.workday_boards,
+        config.smartrecruiters_boards,
+    ):
+        for board in boards:
+            company = (board.company or "").strip().lower()
+            if company:
+                names.add(company)
+    return names
+
+
+def scrape_only_sources(config: AppConfig) -> list[ScrapeSource]:
+    """Career pages for companies that have no ATS API board."""
+    tracked = ats_company_names(config)
+    return [
+        source
+        for source in config.scrape_sources
+        if source.company.strip().lower() not in tracked
+    ]
+
+
+def load_known_apply_urls() -> set[str]:
+    """Normalized apply URLs already stored or archived for entry-level roles."""
+    from scripts.utils.url_normalize import normalize_apply_url
+
+    urls: set[str] = set()
+    for name in ("entry_level_jobs.json", "entry_level_archived.json"):
+        path = DATA_DIR / name
+        if not path.exists():
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                payload = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            continue
+        for listing in payload.get("listings") or []:
+            apply_url = listing.get("apply_url")
+            if apply_url:
+                urls.add(normalize_apply_url(str(apply_url)))
+    return urls
+
+
 async def _run_scraping(config: AppConfig) -> list[RawListing]:
-    """Scrape career pages using entry-level URLs / rewritten queries."""
-    if not config.scrape_sources:
+    """Scrape career pages that have no ATS API, using entry-level URLs."""
+    sources = [
+        resolve_entry_level_scrape_source(source)
+        for source in scrape_only_sources(config)
+    ]
+    if not sources:
         return []
 
     from scripts.discover import SCRAPE_CONCURRENCY
@@ -152,22 +204,13 @@ async def _run_scraping(config: AppConfig) -> list[RawListing]:
         role_categories=config.filters.role_categories,
         require_tech_signal=False,
     )
-    sources = [resolve_entry_level_scrape_source(s) for s in config.scrape_sources]
-    sem = asyncio.Semaphore(SCRAPE_CONCURRENCY)
-
-    async def _one(source: ScrapeSource):
-        async with sem:
-            return await scraper.scrape_career_page(source)
-
+    scraper.set_known_urls(load_known_apply_urls())
     logger.info(
-        "Scraping %d entry-level career pages (concurrency=%d)",
+        "Scraping %d scrape-only career pages (concurrency=%d)",
         len(sources),
         SCRAPE_CONCURRENCY,
     )
-    results_or_errors = await asyncio.gather(
-        *[_one(source) for source in sources],
-        return_exceptions=True,
-    )
+    results_or_errors = await scraper.scrape_career_pages(sources)
 
     listings: list[RawListing] = []
     succeeded = 0
@@ -240,53 +283,65 @@ def _save_raw_results(listings: list[RawListing]) -> Path:
     return output_path
 
 
-async def discover_entry_level() -> list[RawListing]:
-    """Run all discovery sources for entry-level jobs and return combined results.
+async def _safe_source(name: str, coro) -> list[RawListing] | BaseException:
+    """Run one discovery source and return listings, or the exception."""
+    try:
+        result = await coro
+        logger.info("Source category %s returned %d listings", name, len(result))
+        return result
+    except Exception as exc:
+        logger.error("Source category %s failed entirely: %s", name, exc)
+        return exc
 
-    Uses entry_level_filters from config.yaml instead of internship filters.
-    Tags all discovered listings with listing_type="entry_level".
 
-    Returns:
-        Combined list of all discovered RawListing objects.
+async def discover_entry_level(sources: str = "all") -> list[RawListing]:
+    """Discover entry-level jobs and return combined results.
+
+    Order is fixed so fast sources finish before career-page scraping:
+
+    1. GitHub job boards (Simplify New Grad + jobright new-grad)
+    2. ATS APIs (Greenhouse, Lever, Ashby, Workday, SmartRecruiters)
+    3. Career pages for companies that have no ATS API
+
+    ``sources`` is ``all``, ``github``, ``ats``, or ``scrape``.
     """
+    if sources not in {"all", "github", "ats", "scrape"}:
+        raise ValueError(f"Unknown discovery sources: {sources}")
+
     config = load_config()
     filters = _EntryLevelFilters(config)
 
     logger.info(
-        "Starting entry-level discovery across %d configured sources",
+        "Starting entry-level discovery (%s) across %d configured sources",
+        sources,
         config.total_sources,
     )
 
-    source_tasks = [
-        _run_greenhouse(config, filters),
-        _run_lever(config, filters),
-        _run_ashby(config, filters),
-        _run_workday(config, filters),
-        _run_smartrecruiters(config, filters),
-        _run_scraping(config),
-        _run_github_monitors(config),
-    ]
-
-    results = await asyncio.gather(*source_tasks, return_exceptions=True)
+    ordered: list[tuple[str, object]] = []
+    if sources in {"all", "github"}:
+        ordered.append(("GitHub Monitors", _run_github_monitors(config)))
+    if sources in {"all", "ats"}:
+        ordered.extend([
+            ("Greenhouse", _run_greenhouse(config, filters)),
+            ("Lever", _run_lever(config, filters)),
+            ("Ashby", _run_ashby(config, filters)),
+            ("Workday", _run_workday(config, filters)),
+            ("SmartRecruiters", _run_smartrecruiters(config, filters)),
+        ])
+    if sources in {"all", "scrape"}:
+        ordered.append(("Scraping", _run_scraping(config)))
 
     all_listings: list[RawListing] = []
-    source_names = [
-        "Greenhouse", "Lever", "Ashby", "Workday",
-        "SmartRecruiters", "Scraping", "GitHub Monitors",
-    ]
-
     sources_succeeded = 0
     sources_failed = 0
-
-    for name, result in zip(source_names, results):
+    for name, coro in ordered:
+        result = await _safe_source(name, coro)
         if isinstance(result, BaseException):
-            logger.error("Source category %s failed entirely: %s", name, result)
             sources_failed += 1
         else:
             all_listings.extend(result)
             sources_succeeded += 1
 
-    # Tag all listings as entry-level
     for listing in all_listings:
         listing.listing_type = "entry_level"
 
@@ -295,12 +350,15 @@ async def discover_entry_level() -> list[RawListing]:
         len(all_listings), sources_succeeded, sources_succeeded + sources_failed,
     )
 
-    try:
-        from scripts.discover_ga_companies import run_ga_company_discovery
+    if sources in {"all", "github"}:
+        try:
+            from scripts.discover_ga_companies import run_ga_company_discovery
 
-        await run_ga_company_discovery(apply=True)
-    except Exception:
-        logger.exception("GA company discovery failed (non-fatal)")
+            # Log new Georgia names. Do not append scrape targets during the
+            # timed run; that grows config.yaml and the next scrape.
+            await run_ga_company_discovery(apply=False)
+        except Exception:
+            logger.exception("GA company discovery failed (non-fatal)")
 
     if all_listings:
         _save_raw_results(all_listings)
@@ -311,9 +369,19 @@ async def discover_entry_level() -> list[RawListing]:
 
 
 if __name__ == "__main__":
+    import argparse
+
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(name)s %(levelname)s %(message)s",
     )
-    results = asyncio.run(discover_entry_level())
+    parser = argparse.ArgumentParser(description="Entry-level discovery")
+    parser.add_argument(
+        "--sources",
+        choices=["all", "github", "ats", "scrape"],
+        default="all",
+        help="github = GitHub boards; ats = ATS APIs; scrape = career pages with no API",
+    )
+    args = parser.parse_args()
+    results = asyncio.run(discover_entry_level(sources=args.sources))
     logging.getLogger(__name__).info("Discovered %d raw entry-level listings", len(results))

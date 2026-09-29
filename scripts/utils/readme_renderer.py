@@ -472,6 +472,7 @@ def render_readme(
         stamp_source = jobs_db
     el_listings = [x for x in raw_el if _is_displayable_listing(x)]
 
+    from datetime import date as _date
     from datetime import timezone, timedelta
 
     stamp_source.compute_stats()
@@ -546,8 +547,37 @@ def render_readme(
             continue
         anchor = _EL_STAT_ANCHORS[cat]
         parts.append(f"| {emoji} [{title}](#{anchor}) | {count} |")
-    parts.append(f"| **Total Open** | **{el_total}** |")
+    board_cutoff = _date.today() - timedelta(days=7)
+    github_recent = [
+        x for x in el_listings
+        if x.status == ListingStatus.OPEN
+        and x.source == "github_monitor"
+        and x.date_posted is not None
+        and x.date_posted >= board_cutoff
+    ]
+    parts.append(
+        f"| 🗂️ [GitHub boards (last 7 days)](#-tracked-github-boards-posted-in-the-last-7-days) | {len(github_recent)} |"
+    )
+    parts.append(f"| **Total Open (Southeast)** | **{el_total}** |")
     parts.append("")
+    parts.append(
+        "The GitHub-boards table is every role those boards posted in the last 7 days, "
+        "any location. The tables under it stay Georgia / Southeast only."
+    )
+    parts.append("")
+    parts.append("---")
+    parts.append("")
+    parts.append("")
+    github_section = _render_category_section(
+        RoleCategory.SWE,
+        "🗂️",
+        "Tracked GitHub boards posted in the last 7 days",
+        github_recent,
+        include_season=False,
+        include_level=False,
+        include_seniority=True,
+    )
+    parts.append(github_section)
     parts.append("---")
     parts.append("")
 
@@ -624,10 +654,12 @@ def render_readme(
     parts.append("## How This Works")
     parts.append("")
     parts.append("This repo is **automatically maintained**. Every 6 hours:")
-    parts.append("1. Scripts scan company career pages and job board APIs for new-grad / early-career full-time roles")
-    parts.append("2. Title and description rules filter mid/senior/internship listings and build listing metadata")
-    parts.append("3. Dead links are detected and removed")
-    parts.append("4. This README is regenerated and committed")
+    parts.append("1. Read the tracked GitHub job boards and add roles from the last 7 days that are not already listed")
+    parts.append("2. Query Greenhouse, Lever, Ashby, Workday, and SmartRecruiters")
+    parts.append("3. Scrape career pages for companies that have no ATS API")
+    parts.append("4. Title rules drop mid-level, senior, and internship listings")
+    parts.append("5. Dead links are removed and stale roles are archived")
+    parts.append("6. This README is regenerated and committed")
     parts.append("")
     parts.append("## Contributing")
     parts.append("")

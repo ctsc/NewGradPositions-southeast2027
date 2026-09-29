@@ -991,6 +991,33 @@ class TestGenericScraper:
 
         assert results == []
 
+    @pytest.mark.asyncio
+    async def test_scrape_skips_known_apply_url(self, scrape_source):
+        """A URL already on the board is not returned again."""
+        html = """
+        <html><body>
+            <a href="https://scrapeinc.com/jobs/123">Software Engineering Intern</a>
+            <a href="/jobs/999">New Grad Software Engineer</a>
+        </body></html>
+        """
+        with patch.object(GenericScraper, "__init__", lambda self: None):
+            scraper = GenericScraper()
+            scraper._rate_limiter = MagicMock()
+            scraper._intern_keywords = ["intern", "engineer", "new grad", "software"]
+            scraper._exclude_keywords = []
+            scraper._role_categories = {}
+            scraper._require_tech_signal = False
+            scraper._config = MagicMock()
+            scraper._known_urls = {"https://scrapeinc.com/jobs/123"}
+
+        with patch.object(scraper, "check_robots_txt", new_callable=AsyncMock, return_value=True), \
+             patch.object(scraper, "_fetch_page", new_callable=AsyncMock, return_value=html):
+            results = await scraper.scrape_career_page(scrape_source)
+
+        urls = [str(item.url) for item in results]
+        assert "https://scrapeinc.com/jobs/123" not in urls
+        assert any(url.endswith("/jobs/999") for url in urls)
+
 
 # ======================================================================
 # Markdown table parsing (used by GitHub monitor)

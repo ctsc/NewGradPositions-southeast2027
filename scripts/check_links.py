@@ -8,7 +8,7 @@ Tracks consecutive failures in data/link_health.json; a listing must fail
 import asyncio
 import json
 import logging
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +26,8 @@ LINK_HEALTH_PATH = DATA_DIR / "link_health.json"
 
 MAX_CONCURRENT = 10
 REQUEST_TIMEOUT = 10.0
+LINK_CHECK_BUDGET = 500
+LINK_CHECK_STALE_DAYS = 1
 USER_AGENT = "InternshipTracker/1.0 (github.com/ctsc/atlanta-tech-internships-2026)"
 
 # Status code classifications
@@ -160,12 +162,40 @@ async def _check_single_link(
             return (listing_id, "error", None, str(exc))
 
 
-async def check_all_links(jobs_path: Path | None = None) -> dict[str, int]:
-    """Check all open listing URLs and update their status.
+def select_listings_for_check(
+    listings: list,
+    *,
+    today: date | None = None,
+    budget: int = LINK_CHECK_BUDGET,
+    stale_days: int = LINK_CHECK_STALE_DAYS,
+) -> list:
+    """Pick open listings to HEAD this run.
 
-    Loads the jobs database and link_health.json, checks every OPEN listing
-    concurrently (max 10 at a time), tracks consecutive failures,
-    and marks listings as CLOSED after 2 consecutive failures.
+    Listings added today are first. Then listings last verified more than
+    ``stale_days`` ago, oldest first. The result is capped at ``budget``.
+    """
+    today = today or date.today()
+    cutoff = today - timedelta(days=stale_days)
+    fresh: list = []
+    stale: list = []
+    for listing in listings:
+        if listing.status != ListingStatus.OPEN:
+            continue
+        if listing.date_added >= today:
+            fresh.append(listing)
+        elif listing.date_last_verified <= cutoff:
+            stale.append(listing)
+    fresh.sort(key=lambda item: item.date_added, reverse=True)
+    stale.sort(key=lambda item: (item.date_last_verified, item.date_added))
+    return (fresh + stale)[:budget]
+
+
+async def check_all_links(jobs_path: Path | None = None) -> dict[str, int]:
+    """Check a budgeted set of open listing URLs and update their status.
+
+    New listings from today are checked first, then listings not verified in
+    the last day, oldest first, up to LINK_CHECK_BUDGET. A listing is marked
+    CLOSED after 2 consecutive failures.
 
     Args:
         jobs_path: Optional path to the jobs JSON file. Defaults to data/jobs.json.
@@ -178,11 +208,8 @@ async def check_all_links(jobs_path: Path | None = None) -> dict[str, int]:
     health = _load_link_health()
     today_str = date.today().isoformat()
 
-    # Filter to only OPEN listings
-    open_listings = [
-        listing for listing in db.listings
-        if listing.status == ListingStatus.OPEN
-    ]
+    open_count = sum(1 for listing in db.listings if listing.status == ListingStatus.OPEN)
+    to_check = select_listings_for_check(db.listings)
 
     stats = {
         "checked": 0,
@@ -192,11 +219,16 @@ async def check_all_links(jobs_path: Path | None = None) -> dict[str, int]:
         "unknown": 0,
     }
 
-    if not open_listings:
-        logger.info("No open listings to check")
+    if not to_check:
+        logger.info("No open listings due for a link check (%d open)", open_count)
         return stats
 
-    logger.info("Checking %d open listing links", len(open_listings))
+    logger.info(
+        "Checking %d of %d open listing links (budget=%d)",
+        len(to_check),
+        open_count,
+        LINK_CHECK_BUDGET,
+    )
 
     # Build a lookup by ID for quick access
     listing_by_id = {listing.id: listing for listing in db.listings}
@@ -216,7 +248,7 @@ async def check_all_links(jobs_path: Path | None = None) -> dict[str, int]:
                 listing.company,
                 listing.role,
             )
-            for listing in open_listings
+            for listing in to_check
         ]
         results = await asyncio.gather(*tasks, return_exceptions=True)
 

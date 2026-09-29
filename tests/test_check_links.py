@@ -19,6 +19,7 @@ from scripts.check_links import (
     _save_database,
     _save_link_health,
     check_all_links,
+    select_listings_for_check,
 )
 from scripts.utils.models import (
     JobListing,
@@ -881,3 +882,36 @@ class TestSaveDatabase:
         saved = json.loads(jobs_path.read_text())
         assert saved["total_open"] == 1
         assert len(saved["listings"]) == 1
+
+
+class TestSelectListingsForCheck:
+    def test_new_listings_first_then_oldest_within_budget(self):
+        today = date(2026, 9, 28)
+        listings = [
+            _make_listing(
+                listing_id="new",
+                date_added=today,
+                date_last_verified=today,
+                url="https://example.com/new",
+            ),
+            _make_listing(
+                listing_id="fresh",
+                date_added=date(2026, 9, 27),
+                date_last_verified=today,
+                url="https://example.com/fresh",
+            ),
+            _make_listing(
+                listing_id="old-b",
+                date_added=date(2026, 1, 1),
+                date_last_verified=date(2026, 1, 3),
+                url="https://example.com/old-b",
+            ),
+            _make_listing(
+                listing_id="old-a",
+                date_added=date(2026, 1, 1),
+                date_last_verified=date(2026, 1, 2),
+                url="https://example.com/old-a",
+            ),
+        ]
+        selected = select_listings_for_check(listings, today=today, budget=2)
+        assert [item.id for item in selected] == ["new", "old-a"]

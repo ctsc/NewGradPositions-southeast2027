@@ -356,3 +356,24 @@ class TestEntryLevelConfig:
         assert config.entry_level_filters.keywords_include == []
         assert config.entry_level_filters.keywords_exclude == []
 
+
+class TestScrapeOnlySources:
+    def test_drops_companies_that_have_an_ats_board(self):
+        from scripts.el_discover import scrape_only_sources
+        from scripts.utils.config import AppConfig
+
+        config = AppConfig.model_validate({
+            "project": {
+                "name": "Test",
+                "season": "spring_2027",
+                "github_repo": "test/repo",
+            },
+            "greenhouse_boards": [{"token": "acme", "company": "Acme"}],
+            "scrape_sources": [
+                {"company": "acme", "url": "https://acme.com/careers"},
+                {"company": "Beta Co", "url": "https://beta.example/careers"},
+            ],
+        })
+        names = [source.company for source in scrape_only_sources(config)]
+        assert names == ["Beta Co"]
+

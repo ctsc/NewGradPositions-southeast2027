@@ -352,7 +352,7 @@ class TestBigTechSection:
         db = _make_db(listings)
         readme = render_readme(db)
         # 1 SWE + 1 ML_AI = 2 total (Big Tech count is separate)
-        assert "**Total Open** | **2**" in readme
+        assert "**Total Open (Southeast)** | **2**" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_empty_section_shows_placeholder(self, mock_config):
@@ -443,7 +443,7 @@ class TestRenderReadme:
         assert "### 📊 Stats" in readme
         assert "### Legend" not in readme
         assert "## How This Works" in readme
-        assert "**Total Open** | **0**" in readme
+        assert "**Total Open (Southeast)** | **0**" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_se_listing_appears_in_category(self, mock_config):
@@ -501,7 +501,7 @@ class TestRenderReadme:
         db = _make_db(listings)
         readme = render_readme(db)
         # Total should be 2 (only SE listings: Atlanta + Miami)
-        assert "**Total Open** | **2**" in readme
+        assert "**Total Open (Southeast)** | **2**" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_header_with_timestamp(self, mock_config):
@@ -632,7 +632,7 @@ class TestRenderReadme:
         readme = render_readme(db)
         assert "## How This Works" in readme
         assert "automatically maintained" in readme
-        assert "Title and description rules" in readme
+        assert "Title rules drop mid-level" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_company_names_bold(self, mock_config):

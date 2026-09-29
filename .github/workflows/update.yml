@@ -6,6 +6,10 @@ on:
   issues:
     types: [opened, labeled]
 
+concurrency:
+  group: update-listings
+  cancel-in-progress: false
+
 permissions:
   contents: write
   issues: write
@@ -13,7 +17,9 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # Longer than the sum of the discovery and link-check step timeouts
+    # (10 + 15 + 20 + 15) so a hung scrape fails that step and the commit still runs.
+    timeout-minutes: 80
 
     steps:
       - uses: actions/checkout@v4
@@ -33,11 +39,30 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Discover entry-level listings
-        run: python -m scripts.el_discover
+      - name: Consolidate GitHub job boards
+        timeout-minutes: 10
+        run: python -m scripts.el_discover --sources github
         continue-on-error: true
 
-      - name: Validate entry-level listings
+      - name: Validate GitHub board listings
+        run: python -m scripts.el_validate
+        continue-on-error: true
+
+      - name: Query ATS APIs
+        timeout-minutes: 15
+        run: python -m scripts.el_discover --sources ats
+        continue-on-error: true
+
+      - name: Validate ATS listings
+        run: python -m scripts.el_validate
+        continue-on-error: true
+
+      - name: Scrape career pages without an ATS API
+        timeout-minutes: 20
+        run: python -m scripts.el_discover --sources scrape
+        continue-on-error: true
+
+      - name: Validate scraped listings
         run: python -m scripts.el_validate
         continue-on-error: true
 
@@ -46,6 +71,7 @@ jobs:
         continue-on-error: true
 
       - name: Check entry-level link health
+        timeout-minutes: 15
         run: python -c "from pathlib import Path; from scripts.utils.config import PROJECT_ROOT; from scripts.check_links import check_all_links; import asyncio; asyncio.run(check_all_links(PROJECT_ROOT / 'data' / 'entry_level_jobs.json'))"
         continue-on-error: true
 
@@ -62,7 +88,6 @@ jobs:
 
       - name: Generate README
         run: python -m scripts.generate_readme
-        continue-on-error: true
 
       - name: Commit & push
         if: always()
