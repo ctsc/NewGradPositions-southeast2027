@@ -485,7 +485,6 @@ def render_readme(
         x for x in el_listings
         if x.status == ListingStatus.OPEN and _is_southeast_listing(x)
     ])
-    el_big_tech_count = _count_open_faang(el_listings)
 
     el_category_counts: dict[RoleCategory, int] = {}
     for cat, _, _, _ in CATEGORY_INFO:
@@ -502,6 +501,10 @@ def render_readme(
     parts.append("")
     parts.append(
         f"> **Updated locally** with `python main.py` | Last updated: {timestamp}"
+    )
+    parts.append(">")
+    parts.append(
+        "> Feel free to git clone the repo and run it yourself or modify it how you want."
     )
     parts.append(">")
     parts.append("> Catered to Georgia / Southeast ⭐ Leave a star on the repo if you enjoy this project :)")
@@ -531,10 +534,9 @@ def render_readme(
     parts.append("")
     parts.append("| Category | Open Roles |")
     parts.append("|----------|-----------|")
-    parts.append(f"| 💼 [Full-Time (Southeast)](#-entry-level-roles) | {el_total} |")
-    parts.append(f"| 💼 [Roles in GA](#-entry-level-roles-in-ga) | {el_ga_count} |")
+    parts.append(f"| 💼 [Roles in GA](#-full-time-roles-in-georgia) | {el_ga_count} |")
     parts.append(
-        f"| 🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | {el_big_tech_count} |"
+        f"| 💼 [Full-Time (Southeast)](#-full-time-roles-in-the-southeast) | {el_total} |"
     )
     _EL_STAT_ANCHORS: dict[RoleCategory, str] = {
         RoleCategory.SWE: "-entry-level-software-engineering",
@@ -562,54 +564,24 @@ def render_readme(
     )
     parts.append(f"| **Total Open (Southeast)** | **{el_total}** |")
     parts.append("")
-    parts.append(
-        "The GitHub-boards table is every role those boards posted in the last 7 days, "
-        "any location. The tables under it stay Georgia / Southeast only."
-    )
-    parts.append("")
     parts.append("---")
-    parts.append("")
-    parts.append("")
-    github_section = _render_category_section(
-        RoleCategory.SWE,
-        "🗂️",
-        "Tracked GitHub boards posted in the last 7 days",
-        github_recent,
-        include_season=False,
-        include_level=False,
-        include_seniority=True,
-    )
-    parts.append(github_section)
-    parts.append("---")
-    parts.append("")
-
-    parts.append("## 💼 Entry-Level Roles")
-    parts.append("")
-    parts.append(
-        "Full-time new-grad and early-career roles "
-        "(software engineering, product management, program management, business analyst — "
-        "roughly 0–2 years). Georgia and Southeast focused."
-    )
     parts.append("")
 
     el_ga = [x for x in el_listings if _is_georgia_listing(x)]
     el_ga_section = _render_category_section(
-        RoleCategory.OTHER, "💼", "Entry-Level Roles in GA", el_ga,
+        RoleCategory.OTHER, "💼", "Full-Time Roles in Georgia", el_ga,
         include_season=False, include_level=False, include_seniority=True,
     )
     parts.append(el_ga_section)
     parts.append("---")
     parts.append("")
 
-    el_big_tech = [
-        x for x in el_listings
-        if x.is_faang_plus and _is_southeast_listing(x)
-    ]
-    el_big_tech_section = _render_category_section(
-        RoleCategory.SWE, "🔥", "Entry-Level Big Tech in the Southeast", el_big_tech,
+    el_southeast = [x for x in el_listings if _is_southeast_listing(x)]
+    el_southeast_section = _render_category_section(
+        RoleCategory.OTHER, "💼", "Full-Time Roles in the Southeast", el_southeast,
         include_season=False, include_level=False, include_seniority=True,
     )
-    parts.append(el_big_tech_section)
+    parts.append(el_southeast_section)
     parts.append("---")
     parts.append("")
 
@@ -652,6 +624,24 @@ def render_readme(
         parts.append(section)
         parts.append("---")
         parts.append("")
+
+    parts.append(
+        "The GitHub-boards table is every role those boards posted in the last 7 days, "
+        "any location. The tables above stay Georgia and Southeast only."
+    )
+    parts.append("")
+    github_section = _render_category_section(
+        RoleCategory.SWE,
+        "🗂️",
+        "Tracked GitHub boards posted in the last 7 days",
+        github_recent,
+        include_season=False,
+        include_level=False,
+        include_seniority=True,
+    )
+    parts.append(github_section)
+    parts.append("---")
+    parts.append("")
 
     parts.append("## How This Works")
     parts.append("")

@@ -300,107 +300,35 @@ class TestCountOpenFaang:
 
 class TestBigTechSection:
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_section_heading_present(self, mock_config):
-        """Big Tech section heading appears when FAANG+ SE listings exist."""
+    def test_no_separate_big_tech_section(self, mock_config):
         db = _make_db([_make_listing(is_faang_plus=True, locations=["Atlanta, GA"])])
         readme = render_readme(db)
-        assert "## 🔥 Entry-Level Big Tech in the Southeast" in readme
+        assert "## 🔥 Entry-Level Big Tech in the Southeast" not in readme
+        assert "Big Tech" not in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_section_before_first_category(self, mock_config):
-        """Big Tech section appears before the first category section."""
-        db = _make_db([_make_listing(is_faang_plus=True, locations=["Atlanta, GA"])])
-        readme = render_readme(db)
-        big_tech_pos = readme.index("## 🔥 Entry-Level Big Tech in the Southeast")
-        swe_pos = readme.index("## 💻 Entry-Level Software Engineering")
-        assert big_tech_pos < swe_pos
-
-    @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_listing_in_both_sections(self, mock_config):
-        """FAANG+ listing appears in Big Tech AND its category section."""
+    def test_faang_listing_stays_in_georgia_and_category(self, mock_config):
         listing = _make_listing(
             company="Google", is_faang_plus=True,
             category=RoleCategory.SWE, locations=["Atlanta, GA"],
         )
-        db = _make_db([listing])
-        readme = render_readme(db)
-        # Split at first category section to isolate Big Tech section
-        big_tech_end = readme.index("## 💻 Entry-Level Software Engineering")
-        big_tech_part = readme[:big_tech_end]
-        category_part = readme[big_tech_end:]
-        assert "**Google**" in big_tech_part
-        assert "**Google**" in category_part
-
-    @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_stats_row_present(self, mock_config):
-        """Stats table has a Big Tech row with correct count."""
-        listings = [
-            _make_listing(id="f1", is_faang_plus=True, locations=["Atlanta, GA"]),
-            _make_listing(id="f2", is_faang_plus=True, locations=["Miami, FL"]),
-        ]
-        db = _make_db(listings)
-        readme = render_readme(db)
-        assert "🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 2 |" in readme
+        readme = render_readme(_make_db([listing]))
+        georgia = readme.index("## 💼 Full-Time Roles in Georgia")
+        southeast = readme.index("## 💼 Full-Time Roles in the Southeast")
+        swe = readme.index("## 💻 Entry-Level Software Engineering")
+        assert georgia < southeast < swe
+        assert "**Google**" in readme[georgia:swe]
+        assert "**Google**" in readme[swe:]
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
     def test_total_not_double_counted(self, mock_config):
-        """Total should equal sum of category counts, not inflated by Big Tech."""
+        """Total should equal Southeast open roles, not a separate Big Tech count."""
         listings = [
             _make_listing(id="f1", is_faang_plus=True, category=RoleCategory.SWE, locations=["Atlanta, GA"]),
             _make_listing(id="f2", is_faang_plus=False, category=RoleCategory.PM, locations=["Miami, FL"]),
         ]
-        db = _make_db(listings)
-        readme = render_readme(db)
-        # 1 SWE + 1 ML_AI = 2 total (Big Tech count is separate)
+        readme = render_readme(_make_db(listings))
         assert "**Total Open (Southeast)** | **2**" in readme
-
-    @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_empty_section_shows_placeholder(self, mock_config):
-        """Big Tech section with no FAANG+ SE listings shows placeholder."""
-        db = _make_db([_make_listing(is_faang_plus=False, locations=["Atlanta, GA"])])
-        readme = render_readme(db)
-        assert "## 🔥 Entry-Level Big Tech in the Southeast" in readme
-        # Find placeholder in the Big Tech section
-        big_tech_start = readme.index("## 🔥 Entry-Level Big Tech in the Southeast")
-        swe_start = readme.index("## 💻 Entry-Level Software Engineering")
-        big_tech_section = readme[big_tech_start:swe_start]
-        assert "No listings yet" in big_tech_section
-
-    @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_non_se_faang_excluded(self, mock_config):
-        """Non-SE FAANG+ listings should not appear in Big Tech section."""
-        listing = _make_listing(
-            is_faang_plus=True, locations=["San Francisco, CA"],
-        )
-        db = _make_db([listing])
-        readme = render_readme(db)
-        big_tech_start = readme.index("## 🔥 Entry-Level Big Tech in the Southeast")
-        # Non-SE FAANG roles must not appear in the Big Tech section.
-        big_tech_section = readme[big_tech_start: big_tech_start + 500]
-        assert "[Apply](" not in big_tech_section
-
-    @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_stats_row_shown_when_zero(self, mock_config):
-        """Stats Big Tech row is always present even with 0 count."""
-        db = _make_db([])
-        readme = render_readme(db)
-        assert "🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 0 |" in readme
-
-    @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
-    def test_closed_faang_in_section_not_in_stats(self, mock_config):
-        """Closed FAANG+ listings appear in section but not counted in stats."""
-        listing = _make_listing(
-            is_faang_plus=True, status=ListingStatus.CLOSED, locations=["Atlanta, GA"],
-        )
-        db = _make_db([listing])
-        readme = render_readme(db)
-        # Stats count should be 0 (closed not counted)
-        assert "🔥 [Big Tech](#-entry-level-big-tech-in-the-southeast) | 0 |" in readme
-        # But the listing should appear in the section
-        big_tech_start = readme.index("## 🔥 Entry-Level Big Tech in the Southeast")
-        swe_start = readme.index("## 💻 Entry-Level Software Engineering")
-        big_tech_section = readme[big_tech_start:swe_start]
-        assert "🔒 Closed" in big_tech_section
 
 
 # ---------------------------------------------------------------------------
@@ -564,7 +492,7 @@ class TestRenderReadme:
         db = _make_db([])
         el_db = _make_db([el])
         readme = render_readme(db, entry_level_db=el_db)
-        assert "## 💼 Entry-Level Roles in GA" in readme
+        assert "## 💼 Full-Time Roles in Georgia" in readme
         assert "SWE I" in readme
         assert "Software Engineer I" in readme
 
@@ -585,7 +513,10 @@ class TestRenderReadme:
         prod = readme.index("### Product & Business")
         assert eng < prod
 
-        assert "## 🔥 Entry-Level Big Tech in the Southeast" in readme
+        georgia = readme.index("## 💼 Full-Time Roles in Georgia")
+        southeast = readme.index("## 💼 Full-Time Roles in the Southeast")
+        github = readme.index("## 🗂️ Tracked GitHub boards posted in the last 7 days")
+        assert georgia < southeast < eng < prod < github
         assert "Full-Time (Southeast)" in readme
         assert "May 2027" in readme
 
@@ -632,6 +563,7 @@ class TestRenderReadme:
         readme = render_readme(db)
         assert "## How This Works" in readme
         assert "python main.py" in readme
+        assert "git clone the repo and run it yourself" in readme
         assert "Title rules drop mid-level" in readme
 
     @patch("scripts.utils.readme_renderer.get_config", return_value=_MOCK_CONFIG)
