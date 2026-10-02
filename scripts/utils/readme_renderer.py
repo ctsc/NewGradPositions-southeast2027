@@ -460,7 +460,7 @@ def render_readme(
         repo = config.project.github_repo
     except Exception:
         logger.warning("Could not load config, using defaults for README rendering")
-        repo = "ctsc/atlanta-tech-internships-2026"
+        repo = "ctsc/southeast-tech-internships-2026-2027"
 
     # Prefer entry_level_db; fall back to jobs_db for callers/tests that only
     # pass a single database of full-time listings.
@@ -497,7 +497,7 @@ def render_readme(
     issue_url = f"https://github.com/{repo}/issues/new?template=new-internship.yml"
 
     parts: list[str] = []
-    parts.append("# Atlanta Tech Full-Time Roles 🚀")
+    parts.append("# Southeast Tech Full-Time Roles 🚀")
     parts.append("")
     parts.append(
         f"> **Updated locally** with `python main.py` | Last updated: {timestamp}"

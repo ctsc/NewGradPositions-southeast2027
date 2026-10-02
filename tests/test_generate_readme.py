@@ -73,7 +73,7 @@ _MOCK_CONFIG = MagicMock()
 _MOCK_CONFIG.georgia_focus.georgia_section_in_readme = True
 _MOCK_CONFIG.georgia_focus.priority_locations = ["Atlanta, GA", "Alpharetta, GA"]
 _MOCK_CONFIG.georgia_focus.highlight_georgia = True
-_MOCK_CONFIG.project.github_repo = "ctsc/atlanta-tech-internships-2026"
+_MOCK_CONFIG.project.github_repo = "ctsc/southeast-tech-internships-2026-2027"
 _MOCK_CONFIG.project.active_seasons = ["spring_2027", "summer_2027"]
 
 
@@ -367,7 +367,7 @@ class TestRenderReadme:
     def test_empty_database(self, mock_config):
         db = _make_db([])
         readme = render_readme(db)
-        assert "# Atlanta Tech Full-Time Roles" in readme
+        assert "# Southeast Tech Full-Time Roles" in readme
         assert "### 📊 Stats" in readme
         assert "### Legend" not in readme
         assert "## How This Works" in readme
@@ -619,7 +619,7 @@ class TestRenderReadme:
         with patch("scripts.utils.readme_renderer.get_config", side_effect=Exception("no config")):
             db = _make_db([])
             readme = render_readme(db)
-            assert "# Atlanta Tech Full-Time Roles" in readme
+            assert "# Southeast Tech Full-Time Roles" in readme
 
 
 # ---------------------------------------------------------------------------
@@ -644,12 +644,12 @@ class TestValidateMarkdown:
         assert validate_markdown(content) is False
 
     def test_missing_how_this_works_fails(self):
-        content = "# Atlanta Tech Full-Time Roles\n"
+        content = "# Southeast Tech Full-Time Roles\n"
         assert validate_markdown(content) is False
 
     def test_inconsistent_table_pipes_fails(self):
         content = (
-            "# Atlanta Tech Full-Time Roles\n"
+            "# Southeast Tech Full-Time Roles\n"
             "## How This Works\n"
             "| A | B | C |\n"
             "| D | E |\n"
@@ -703,7 +703,7 @@ class TestGenerateReadme:
     def test_writes_file(self, mock_render, mock_load, tmp_path):
         mock_load.return_value = _make_db([])
         mock_render.return_value = (
-            "# Atlanta Tech Full-Time Roles\n## How This Works\n"
+            "# Southeast Tech Full-Time Roles\n## How This Works\n"
         )
         readme_path = tmp_path / "README.md"
         generate_readme(
@@ -711,13 +711,13 @@ class TestGenerateReadme:
             readme_path=readme_path,
         )
         assert readme_path.exists()
-        assert "Atlanta Tech Full-Time Roles" in readme_path.read_text(encoding="utf-8")
+        assert "Southeast Tech Full-Time Roles" in readme_path.read_text(encoding="utf-8")
 
     @patch("scripts.generate_readme.render_readme")
     @patch("scripts.generate_readme.load_database")
     def test_returns_content(self, mock_load, mock_render, tmp_path):
         mock_load.return_value = _make_db([])
-        expected = "# Atlanta Tech Full-Time Roles\n## How This Works\n"
+        expected = "# Southeast Tech Full-Time Roles\n## How This Works\n"
         mock_render.return_value = expected
         result = generate_readme(
             jobs_path=tmp_path / "jobs.json",
@@ -758,7 +758,7 @@ class TestGenerateReadme:
         )
 
         assert "**Stripe**" in result
-        assert "Atlanta Tech Full-Time Roles" in result
+        assert "Southeast Tech Full-Time Roles" in result
         assert "[Apply](https://stripe.com/apply)" in result
         assert readme_path.exists()
         assert validate_markdown(result) is True

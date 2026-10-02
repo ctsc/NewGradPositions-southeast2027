@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 USER_AGENT = (
     "InternshipTracker/1.0 "
-    "(github.com/ctsc/atlanta-tech-internships-2026)"
+    "(github.com/ctsc/southeast-tech-internships-2026-2027)"
 )
 
 # Default intern-related keywords used to identify internship links/titles.

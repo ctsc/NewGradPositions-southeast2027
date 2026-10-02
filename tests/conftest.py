@@ -72,9 +72,9 @@ def full_config_dict():
     """A full config dict with all sections populated."""
     return {
         "project": {
-            "name": "Atlanta Tech Internships",
+            "name": "Southeast Tech Internships",
             "season": "spring_2027",
-            "github_repo": "ctsc/atlanta-tech-internships-2026",
+            "github_repo": "ctsc/southeast-tech-internships-2026-2027",
             "active_seasons": ["spring_2027", "summer_2027"],
         },
         "georgia_focus": {

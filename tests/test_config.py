@@ -201,7 +201,7 @@ class TestAppConfig:
 
     def test_full_config(self, full_config_dict):
         config = AppConfig.model_validate(full_config_dict)
-        assert config.project.github_repo == "ctsc/atlanta-tech-internships-2026"
+        assert config.project.github_repo == "ctsc/southeast-tech-internships-2026-2027"
         assert len(config.greenhouse_boards) == 2
         assert len(config.lever_boards) == 1
         assert len(config.ashby_boards) == 1
@@ -257,7 +257,7 @@ class TestAppConfig:
 class TestLoadConfig:
     def test_load_valid_config(self, config_yaml_file):
         config = load_config(config_path=config_yaml_file)
-        assert config.project.name == "Atlanta Tech Internships"
+        assert config.project.name == "Southeast Tech Internships"
         assert len(config.greenhouse_boards) == 2
 
     def test_load_minimal_config(self, minimal_config_yaml_file):
@@ -293,7 +293,7 @@ class TestLoadConfig:
         if not real_config.exists():
             pytest.skip("Real config.yaml not found")
         config = load_config(config_path=real_config)
-        assert config.project.github_repo == "ctsc/atlanta-tech-internships-2026"
+        assert config.project.github_repo == "ctsc/southeast-tech-internships-2026-2027"
         assert len(config.greenhouse_boards) >= 80
         assert len(config.lever_boards) >= 20
         assert len(config.ashby_boards) >= 15

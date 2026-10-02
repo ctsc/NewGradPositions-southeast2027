@@ -1,4 +1,4 @@
-"""CLI entry point for the Atlanta Tech Internships pipeline.
+"""CLI entry point for the Southeast Tech Internships pipeline.
 
 Supports running the full pipeline or individual stages:
     python main.py --full             # Run complete pipeline (default)
@@ -387,7 +387,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         Parsed namespace with the selected mode.
     """
     parser = argparse.ArgumentParser(
-        description="Atlanta Tech Internships — automated pipeline",
+        description="Southeast Tech Internships — automated pipeline",
     )
 
     group = parser.add_mutually_exclusive_group()
@@ -425,29 +425,78 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def main(argv: list[str] | None = None) -> None:
+def _commit_and_push() -> None:
+    """Commit board files and push them to the Southeast repo."""
+    import json
+    import subprocess
+    from scripts.utils.config import PROJECT_ROOT
+
+    def git(*args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["git", *args],
+            cwd=PROJECT_ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+
+    added = git("add", "data/", "README.md")
+    if added.returncode != 0:
+        logger.error("git add failed: %s", added.stderr.strip())
+        sys.exit(added.returncode)
+    staged = git("diff", "--staged", "--quiet")
+    if staged.returncode == 0:
+        logger.info("No board changes to commit")
+        return
+    jobs_path = PROJECT_ROOT / "data" / "entry_level_jobs.json"
+    open_count = 0
+    if jobs_path.exists():
+        data = json.loads(jobs_path.read_text(encoding="utf-8"))
+        open_count = len([j for j in data.get("listings", []) if j.get("status") == "open"])
+    message = f"Update listings — {open_count} open full-time roles"
+    committed = git("commit", "-m", message)
+    if committed.returncode != 0:
+        logger.error("git commit failed: %s", committed.stderr.strip())
+        sys.exit(committed.returncode)
+    pushed = git("push")
+    if pushed.returncode != 0:
+        logger.error("git push failed: %s", pushed.stderr.strip())
+        sys.exit(pushed.returncode)
+    logger.info("Committed and pushed board update")
+
+
+def main(argv: list[str] | None = None) -> bool:
     """Entry point that dispatches to the selected pipeline mode.
 
     Args:
         argv: Argument list (defaults to sys.argv[1:]).
+
+    Returns:
+        True when this run should commit and push the board files.
     """
     _setup_logging()
     args = parse_args(argv)
 
     if args.discover_only:
         run_discover_only()
-    elif args.readme_only:
+        return False
+    if args.readme_only:
         run_readme_only()
-    elif args.check_links_only:
+        return False
+    if args.check_links_only:
         run_check_links_only()
-    elif args.clean:
+        return False
+    if args.clean:
         run_clean()
-    elif args.entry_level:
+        return False
+    if args.entry_level:
         run_entry_level_pipeline()
-    else:
-        # Default to full pipeline (covers --full and no args)
-        run_full_pipeline()
+        return True
+    # Default to full pipeline (covers --full and no args)
+    run_full_pipeline()
+    return True
 
 
 if __name__ == "__main__":
-    main()
+    if main():
+        _commit_and_push()

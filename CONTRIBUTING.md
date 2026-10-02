@@ -1,4 +1,4 @@
-# Contributing to Atlanta Tech Internships
+# Contributing to Southeast Tech Internships
 
 Thanks for helping make this resource better for everyone! Listings are refreshed by running the pipeline on a local machine. We rely on the community to catch listings we miss.
 
@@ -6,7 +6,7 @@ Thanks for helping make this resource better for everyone! Listings are refreshe
 
 The easiest way to contribute is through our structured issue form:
 
-1. Go to [Submit a New Internship](https://github.com/ctsc/atlanta-tech-internships-2026/issues/new?template=new-internship.yml)
+1. Go to [Submit a New Internship](https://github.com/ctsc/southeast-tech-internships-2026-2027/issues/new?template=new-internship.yml)
 2. Fill out the required fields:
    - **Company Name** — The company offering the internship
    - **Role Title** — The exact title of the position

@@ -28,7 +28,7 @@ MAX_CONCURRENT = 10
 REQUEST_TIMEOUT = 10.0
 LINK_CHECK_BUDGET = 500
 LINK_CHECK_STALE_DAYS = 1
-USER_AGENT = "InternshipTracker/1.0 (github.com/ctsc/atlanta-tech-internships-2026)"
+USER_AGENT = "InternshipTracker/1.0 (github.com/ctsc/southeast-tech-internships-2026-2027)"
 
 # Status code classifications
 DEAD_STATUSES = {404, 410, 403}
