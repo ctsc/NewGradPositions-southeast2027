@@ -1,5 +1,7 @@
 # Southeast Tech Full-Time Roles 🚀
 
+NOTICE: Github banned me for abusing their platform for web scraping so this project is on pause for now
+
 > **Updated locally** with `python main.py` | Last updated: October 02, 2026 at 08:58 AM EST
 >
 > Feel free to git clone the repo and run it yourself or modify it how you want.
