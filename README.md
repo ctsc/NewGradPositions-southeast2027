@@ -240,7 +240,7 @@ This board is updated on your computer with `python main.py`:
 
 ## Contributing
 
-Found a role we missed? [Submit an issue](https://github.com/ctsc/southeast-tech-internships-2026-2027/issues/new?template=new-grad-position.yml)!
+Found a role we missed? [Submit an issue](https://github.com/ctsc/NewGradPositions-southeast2027/issues/new?template=new-grad-position.yml)!
 
 ---
 
