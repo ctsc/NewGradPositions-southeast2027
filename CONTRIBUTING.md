@@ -39,7 +39,7 @@ The Atlanta Top 500 seed is used only to **append** employers we did not already
 
 ## What We're Looking For
 
-**Geography:** Atlanta, Georgia, Southeast US, and Texas. Fully remote roles only count when a Georgia / Southeast / Texas location is also listed. Nationwide-only roles belong on SimplifyJobs, not here.
+**Geography:** Atlanta, Georgia, Southeast US, Texas, and Chicago. Fully remote roles only count when a covered-location signal is also listed. Nationwide-only roles belong on SimplifyJobs, not here.
 
 **Freshness:** We keep roles posted within the current posting window (shown in the README header). Roles with no detectable post date are kept and flagged `no post state detected`.
 
