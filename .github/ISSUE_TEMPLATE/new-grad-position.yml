@@ -1,7 +1,7 @@
-name: New Internship Submission
-description: Submit an internship listing we missed
+name: New Grad Position Submission
+description: Submit a new-grad / early-career listing we missed
 title: "[New] {Company} — {Role}"
-labels: ["new-internship"]
+labels: ["new-grad-position"]
 body:
   - type: input
     id: company
@@ -14,7 +14,7 @@ body:
     id: role
     attributes:
       label: Role Title
-      placeholder: e.g., Software Engineer Intern
+      placeholder: e.g., Software Engineer I
     validations:
       required: true
   - type: input
@@ -54,4 +54,3 @@ body:
         - label: Remote friendly
         - label: Requires advanced degree (Master's/PhD)
         - label: Open to international students
-        - label: Graduate / master's friendly
