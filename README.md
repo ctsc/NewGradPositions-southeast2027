@@ -1,6 +1,6 @@
 # Southeast Tech New Grad Roles 🚀
 
-> **Updated locally** with `python main.py` | Last updated: December 18, 2026 at 05:04 PM EST
+> **Updated locally** with `python main.py` | Last updated: December 18, 2026 at 05:07 PM EST
 >
 > Listings are refreshed regularly. Spot something missing? Use the issue form to submit it.
 >
@@ -21,13 +21,13 @@ Table columns: **Added** is when we listed the role on this board; **Posted** is
 | Category | Open Roles |
 |----------|-----------|
 | 💼 [Roles in GA](#-full-time-roles-in-georgia) | 9 |
-| 💼 [Full-Time (Southeast)](#-full-time-roles-in-the-southeast) | 51 |
-| 💻 [Software Engineering](#-entry-level-software-engineering) | 34 |
+| 💼 [Full-Time (Southeast)](#-full-time-roles-in-the-southeast) | 47 |
+| 💻 [Software Engineering](#-entry-level-software-engineering) | 31 |
 | 🗂️ [Program Management](#-entry-level-program-management) | 3 |
 | 📈 [Business Analyst](#-entry-level-business-analyst) | 1 |
-| 🔹 [Other](#-entry-level-other) | 13 |
+| 🔹 [Other](#-entry-level-other) | 12 |
 | 🗂️ [GitHub boards (last 7 days)](#-tracked-github-boards-posted-in-the-last-7-days) | 31 |
-| **Total Open (Southeast)** | **51** |
+| **Total Open (Southeast)** | **47** |
 
 ---
 
@@ -53,8 +53,6 @@ Table columns: **Added** is when we listed the role on this board; **Posted** is
 |---------|------|-----------|----------|-------|-------|--------|
 | **Capgemini** | Junior AI-Native Software Engineer | SWE I | NYCAtlanta, GA | [Apply](https://careers.capgemini.com/job/New-York-Junior-AI-Native-Software-Engineer/1466031033/?ats=successfactors&utm_source=Simplify&ref=Simplify) | today | 3d ago |
 | **Built Technologies** | Software Engineer 1 - Internal Tooling | New Grad | Nashville, TN | [Apply](https://job-boards.greenhouse.io/getbuilt/jobs/4761399005?utm_source=Simplify&ref=Simplify) | today | 1w ago |
-| **Sparksoft** | Junior Software Engineer | SWE I | Columbia, MD | [Apply](https://job-boards.greenhouse.io/sparksoftcorporation/jobs/5310840007?utm_source=Simplify&ref=Simplify) | today | 2w ago |
-| **CTG** | Junior Software Developer | SWE I | Dallas, TXVirginia | [Apply](https://simplify.jobs/c/CTG?utm_source=GHList&utm_medium=company) | today | 1w ago |
 | **VAST Data** | Software Engineer New Grad | New Grad | Raleigh, NC | [Apply](https://simplify.jobs/c/VAST-Data?utm_source=GHList&utm_medium=company) | today | 2w ago |
 | **Fortegra** | Junior Data Analyst | SWE I | Jacksonville, FL | [Apply](https://recruiting.ultipro.com/for1024frtf/JobBoard/10967d5b-ac04-43a2-81f2-e75751559c2c/OpportunityDetail?opportunityId=601c6970-e03c-4729-a394-2b475070fa7b&utm_source=Simplify&ref=Simplify) | today | today |
 | **NationsBenefits** | Data Engineer 1 | New Grad | Plantation, FL | [Apply](https://nationsbenefits.breezy.hr/p/d667fdca1c59/apply?utm_source=Simplify&ref=Simplify) | today | 1d ago |
@@ -88,13 +86,11 @@ Table columns: **Added** is when we listed the role on this board; **Posted** is
 | **Rivian** | Early Career - Cloud Engineer, Cloud Operations | New Grad | Atlanta, GA, United States | [Apply](https://jobright.ai/jobs/info/6aade07c6956574eac8b7e11?utm_campaign=Software%20Engineering&utm_source=1103) | today | 6d ago |
 | 🔥 **Oracle** | Spring 2027 Start - Undergrad Software Engineer - Oracle Cloud Infrastructure (OCI) - Nashville, TN | New Grad | Nashville, TN, United States | [Apply](https://jobright.ai/jobs/info/6b00888a0f536e0ba7274c59?utm_campaign=Software%20Engineering&utm_source=1103) | today | 6d ago |
 | **DigitalOcean** | Associate Cloud Support Engineer | New Grad | Austin, TX, United States | [Apply](https://jobright.ai/jobs/info/6b1c6fca5ce7b69084d9de3e?utm_campaign=Software%20Engineering&utm_source=1103) | today | 1w ago |
-| 🔥 **Brex** | GRC Engineer II 🌍🏠 | SWE II | Vancouver, British Columbia, Canada | [Apply](https://www.brex.com/careers/8980165002?gh_jid=8980165002) | today | 1w ago |
 | **Relativity Space** | Power Systems Engineer II 🌍🏠 | SWE II | Cape Canaveral, Florida, United States | [Apply](https://boards.greenhouse.io/relativity/jobs/8987510002?gh_jid=8987510002) | today | 2d ago |
 | **FanDuel** | Software Engineer 🌍🏠 | New Grad | Atlanta, Georgia, United States | [Apply](https://www.fanduel.careers/open-positions?gh_jid=8430228) | today | 1w ago |
 | **Bandwidth** | Software Engineer (Developer Relations, SI Integrations) 🌍 | New Grad | Raleigh, NC | [Apply](https://job-boards.greenhouse.io/bandwidth/jobs/8448193) | today | 1w ago |
 | **Hermeus** | Propulsion Test Engineer 🌍 | New Grad | Jacksonville, FL | [Apply](https://jobs.lever.co/hermeus/4f047379-db81-4003-ae65-2a0bdf037694) | today | 1w ago |
 | **Applied Materials** | Manager, NPC New Product Transition Project Manager | New Grad | Austin,TX | [Apply](https://amat.wd1.myworkdayjobs.com/External/job/AustinTX/Manager--NPC-New-Product-Transition-Project-Manager_R2627283) | today | 1w ago |
-| **Expedia Group** | Mobile Engineer II | SWE II | Austin Domain 11 - HomeAway | [Apply](https://expedia.wd108.myworkdayjobs.com/private/job/Austin-Domain-11---HomeAway/Mobile-Engineer-II_R-111960) | today | 2d ago |
 | **NCR Voyix** | Project Manager for Service Delivery - Atlanta, GA | New Grad | TEXAS VIRTUAL, USA | [Apply](https://ncr.wd1.myworkdayjobs.com/ext_us/job/TEXAS-VIRTUAL-USA/Project-Manager-for-Service-Delivery---Atlanta--GA_R0157711) | today | no post state detected |
 | **NCR Voyix** | SW Engineer II | SWE II | ATLANTA, GA, USA | [Apply](https://ncr.wd1.myworkdayjobs.com/ext_us/job/ATLANTA-GA-USA/SW-Engineer-II_R0157597-1) | today | no post state detected |
 | **NCR Voyix** | Software Engineer II | SWE II | ATLANTA, GA, USA | [Apply](https://ncr.wd1.myworkdayjobs.com/ext_us/job/ATLANTA-GA-USA/Software-Engineer-II_R0158433-3) | today | no post state detected |
@@ -113,8 +109,6 @@ Table columns: **Added** is when we listed the role on this board; **Posted** is
 |---------|------|-----------|----------|-------|-------|--------|
 | **Capgemini** | Junior AI-Native Software Engineer | SWE I | NYCAtlanta, GA | [Apply](https://careers.capgemini.com/job/New-York-Junior-AI-Native-Software-Engineer/1466031033/?ats=successfactors&utm_source=Simplify&ref=Simplify) | today | 3d ago |
 | **Built Technologies** | Software Engineer 1 - Internal Tooling | New Grad | Nashville, TN | [Apply](https://job-boards.greenhouse.io/getbuilt/jobs/4761399005?utm_source=Simplify&ref=Simplify) | today | 1w ago |
-| **Sparksoft** | Junior Software Engineer | SWE I | Columbia, MD | [Apply](https://job-boards.greenhouse.io/sparksoftcorporation/jobs/5310840007?utm_source=Simplify&ref=Simplify) | today | 2w ago |
-| **CTG** | Junior Software Developer | SWE I | Dallas, TXVirginia | [Apply](https://simplify.jobs/c/CTG?utm_source=GHList&utm_medium=company) | today | 1w ago |
 | **VAST Data** | Software Engineer New Grad | New Grad | Raleigh, NC | [Apply](https://simplify.jobs/c/VAST-Data?utm_source=GHList&utm_medium=company) | today | 2w ago |
 | **NationsBenefits** | Data Engineer 1 | New Grad | Plantation, FL | [Apply](https://nationsbenefits.breezy.hr/p/d667fdca1c59/apply?utm_source=Simplify&ref=Simplify) | today | 1d ago |
 | **Invesco** | Early Career Analyst - Real Estate - Data Science | New Grad | Dallas, TX | [Apply](https://invesco.wd1.myworkdayjobs.com/en-US/IVZ/job/Dallas-Texas/Early-Career-Analyst---Real-Estate--Data-Science-_R-15938-2?utm_source=Simplify&ref=Simplify) | today | 2w ago |
@@ -141,7 +135,6 @@ Table columns: **Added** is when we listed the role on this board; **Posted** is
 | **FanDuel** | Software Engineer 🌍🏠 | New Grad | Atlanta, Georgia, United States | [Apply](https://www.fanduel.careers/open-positions?gh_jid=8430228) | today | 1w ago |
 | **Bandwidth** | Software Engineer (Developer Relations, SI Integrations) 🌍 | New Grad | Raleigh, NC | [Apply](https://job-boards.greenhouse.io/bandwidth/jobs/8448193) | today | 1w ago |
 | **Hermeus** | Propulsion Test Engineer 🌍 | New Grad | Jacksonville, FL | [Apply](https://jobs.lever.co/hermeus/4f047379-db81-4003-ae65-2a0bdf037694) | today | 1w ago |
-| **Expedia Group** | Mobile Engineer II | SWE II | Austin Domain 11 - HomeAway | [Apply](https://expedia.wd108.myworkdayjobs.com/private/job/Austin-Domain-11---HomeAway/Mobile-Engineer-II_R-111960) | today | 2d ago |
 | **NCR Voyix** | Software Engineer II | SWE II | ATLANTA, GA, USA | [Apply](https://ncr.wd1.myworkdayjobs.com/ext_us/job/ATLANTA-GA-USA/Software-Engineer-II_R0158433-3) | today | no post state detected |
 | **Arista Networks** | Direct Fulfillment Program ManagerManufacturingHouston, TX | New Grad | Direct Fulfillment Program Manager Manufacturing Houston, TX | [Apply](https://jobs.smartrecruiters.com/AristaNetworks/744000167903849-direct-fulfillment-program-manager) | today | no post state detected |
 | **Deere & Company** | Part-Time Student - Software Engineer, Embedded OS - Cary, NC | New Grad | Cary, North Carolina, US and 1 more | [Apply](https://jobs.deere.com/eightfold/job/Cary-Part-Time-Student-Software-Engineer%2C-Embedded-OS-Cary%2C-NC-Nort-27511/1442461300/) | today | no post state detected |
@@ -182,7 +175,6 @@ Table columns: **Added** is when we listed the role on this board; **Posted** is
 | **Capgemini** | Java Developer | New Grad | Dallas, TX, United States | [Apply](https://jobright.ai/jobs/info/6af7ebf1c7349029d7099829?utm_campaign=Software%20Engineering&utm_source=1103) | today | 5d ago |
 | **Capgemini** | Java Developer Job Details / Capgemini | New Grad | Dallas, TX, United States | [Apply](https://jobright.ai/jobs/info/6b11db74cb4e76ecee63bada?utm_campaign=Software%20Engineering&utm_source=1103) | today | 5d ago |
 | **DigitalOcean** | Associate Cloud Support Engineer | New Grad | Austin, TX, United States | [Apply](https://jobright.ai/jobs/info/6b1c6fca5ce7b69084d9de3e?utm_campaign=Software%20Engineering&utm_source=1103) | today | 1w ago |
-| 🔥 **Brex** | GRC Engineer II 🌍🏠 | SWE II | Vancouver, British Columbia, Canada | [Apply](https://www.brex.com/careers/8980165002?gh_jid=8980165002) | today | 1w ago |
 | **NCR Voyix** | SW Engineer II | SWE II | ATLANTA, GA, USA | [Apply](https://ncr.wd1.myworkdayjobs.com/ext_us/job/ATLANTA-GA-USA/SW-Engineer-II_R0157597-1) | today | no post state detected |
 | **Continental** | New Graduate/Entry Level – Manufacturing & Engineering Development Program (eXplore Tires) | New Grad | Sumter, SC | [Apply](https://jobs.smartrecruiters.com/Continental/744000165759694) | today | 1w ago |
 
