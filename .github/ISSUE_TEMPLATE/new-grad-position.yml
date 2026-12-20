@@ -38,9 +38,13 @@ body:
       label: Role Category
       options:
         - Software Engineering
+        - Cloud, Platform & Network
+        - Security
         - Product Management
         - Program Management
         - Business Analyst
+        - Technical Sales
+        - Quant & Finance
         - Other
     validations:
       required: true
